@@ -23,6 +23,7 @@
 <link rel="alternate" hreflang="en" href="https://capas.dev/">
 <link rel="alternate" hreflang="es" href="https://capas.dev/es/">
 <link rel="alternate" hreflang="x-default" href="https://capas.dev/">
+<link rel="stylesheet" href="../dive.css">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"CAPAS","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, Linux, macOS","softwareVersion":"0.1.6","description":"Layered file decompiler and analyzer. Decompiles .NET/C#, Java, Python, Lua, Android DEX, WebAssembly and SPIR-V shaders, unpacks ZIP/RAR/7z/CAB/ISO, dumps Unity IL2CPP and scans for secrets. Identifies 729 file formats by content, offline, and never runs what it inspects.","featureList":["Layer-by-layer extraction and decompilation","Content-based detection of 729 formats in 11 categories","Confidence levels with evidence","SQLite index and version comparison","Package audit (approve / quarantine / reject)","Engine bundle unpacking (Unity, Godot)","Built-in 7z/RAR/CAB/MSI/CHD extraction","Native Java, Python, .NET/C#, Lua, SPIR-V and Unity IL2CPP decompilers","x86, ARM64, ARM and MIPS disassembly","GPU-accelerated ZipCrypto brute force","Embedded secret/credential scanner","Global search across all extracted layers","UI in English, Spanish, Chinese, Russian and Portuguese","Offline, never executes inspected files"],"screenshot":"https://capas.dev/capas-app.png","downloadUrl":"https://capas.dev/capas.exe","author":{"@type":"Person","name":"@angelazo"},"offers":{"@type":"AggregateOffer","lowPrice":"0","highPrice":"79","priceCurrency":"USD","offerCount":3},"url":"https://capas.dev/"}
@@ -275,6 +276,30 @@ summary{font-family:"Inter",sans-serif;font-weight:700}
   </div>
 </section>
 
+<section id="dive" class="dive">
+  <h2 class="dv-sr" data-es="Cómo abre CAPAS un archivo, capa a capa" data-en="How CAPAS opens a file, layer by layer">Cómo abre CAPAS un archivo, capa a capa</h2>
+  <div class="dv-stage">
+    <canvas aria-hidden="true"></canvas>
+    <div class="dv-caps">
+      <div class="dv-cap"><span class="k" data-es="01 · EL ARCHIVO" data-en="01 · THE FILE">01 · EL ARCHIVO</span><h3 data-es="Todo archivo es una caja cerrada." data-en="Every file is a sealed box.">Todo archivo es una caja cerrada.</h3><p data-es="La extensión es solo un nombre. Lo que hay dentro de verdad — código, archivos, claves — no se ve." data-en="An extension is just a name. What is really inside — code, archives, keys — stays out of sight.">La extensión es solo un nombre. Lo que hay dentro de verdad — código, archivos, claves — no se ve.</p>
+      </div>
+      <div class="dv-cap"><span class="k" data-es="02 · ENTRAR" data-en="02 · ENTER">02 · ENTRAR</span><h3 data-es="CAPAS entra por los bytes." data-en="CAPAS goes in through the bytes.">CAPAS entra por los bytes.</h3><p data-es-html="Lee la firma, no el nombre: &lt;b&gt;50 4B 03 04&lt;/b&gt; es un ZIP, diga lo que diga el archivo. Lee — nunca ejecuta." data-en-html="It reads the signature, not the name: &lt;b&gt;50 4B 03 04&lt;/b&gt; means ZIP, whatever the file claims to be. It reads — it never runs.">Lee la firma, no el nombre: <b>50 4B 03 04</b> es un ZIP, diga lo que diga el archivo. Lee — nunca ejecuta.</p>
+      </div>
+      <div class="dv-cap"><span class="k" data-es="03 · PELAR" data-en="03 · PEEL">03 · PELAR</span><h3 data-es="Capa a capa, hasta el fondo." data-en="Layer by layer, down to the bottom.">Capa a capa, hasta el fondo.</h3><p data-es="Detectar, extraer, repetir. Un archivo dentro de un bundle dentro de otro archivo — cada capa se identifica con evidencia y se abre a su vez." data-en="Detect, extract, repeat. An archive inside a bundle inside an archive — each layer is identified with evidence and opened in turn.">Detectar, extraer, repetir. Un archivo dentro de un bundle dentro de otro archivo — cada capa se identifica con evidencia y se abre a su vez.</p>
+      </div>
+      <div class="dv-cap"><span class="k" data-es="04 · DESCIFRAR" data-en="04 · DECODE">04 · DESCIFRAR</span><h3 data-es="Los bytes se vuelven código legible." data-en="Bytes become code you can read.">Los bytes se vuelven código legible.</h3><p data-es="Sus propios decompiladores devuelven el bytecode a código fuente — y señalan lo que no debería estar ahí, como una clave incrustada. Siempre censurada." data-en="Its own decompilers turn bytecode back into source — and flag what should not be there, like a hard-coded key. Always redacted.">Sus propios decompiladores devuelven el bytecode a código fuente — y señalan lo que no debería estar ahí, como una clave incrustada. Siempre censurada.</p>
+      </div>
+      <div class="dv-cap"><span class="k" data-es="05 · HECHO" data-en="05 · DONE">05 · HECHO</span><h3 data-es="Nada queda sin explicar." data-en="Nothing left unexplained.">Nada queda sin explicar.</h3><p data-es="El archivo entero, cartografiado — en tu equipo, sin conexión." data-en="The whole file, mapped — on your machine, offline.">El archivo entero, cartografiado — en tu equipo, sin conexión.</p>
+        <div class="dv-stats"><div><b data-n="5">5</b><span data-es="capas" data-en="layers">capas</span></div><div><b data-n="1284">1,284</b><span data-es="archivos" data-en="files">archivos</span></div><div><b data-n="0">0</b><span data-es="ejecutado" data-en="executed">ejecutado</span></div></div>
+        <div class="dv-cta"><a class="btn btn-pri" href="https://capas.dev/capas.exe" data-es="↓ Descargar gratis" data-en="↓ Download free">↓ Descargar gratis</a><a class="btn btn-am" href="#caps" data-es="Ver capacidades" data-en="See capabilities">Ver capacidades</a></div>
+      </div>
+    </div>
+    <div class="dv-rail" aria-hidden="true"><span data-es="ARCHIVO" data-en="FILE">ARCHIVO</span><span data-es="ENTRAR" data-en="ENTER">ENTRAR</span><span data-es="PELAR" data-en="PEEL">PELAR</span><span data-es="DESCIFRAR" data-en="DECODE">DESCIFRAR</span><span data-es="HECHO" data-en="DONE">HECHO</span></div>
+    <div class="dv-hint" aria-hidden="true" data-es="DESLIZA ↓" data-en="SCROLL ↓">DESLIZA ↓</div>
+    <div class="dv-bar"></div>
+  </div>
+</section>
+
 <section id="caps" class="band">
   <div class="wrap">
     <div class="lead">
@@ -517,4 +542,5 @@ summary{font-family:"Inter",sans-serif;font-weight:700}
 
 
 
+<script src="../dive.js" defer></script>
 </body></html>
