@@ -1,0 +1,332 @@
+<!doctype html>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;800&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>html,body{margin:0;background:#090a11;overflow:hidden}canvas{display:block}</style>
+<canvas id="c"></canvas>
+<script>
+// Vídeo promocional de CAPAS: render(t) es determinista (t en segundos, 0..32),
+// así que render.cjs lo recorre fotograma a fotograma. ?lang=es|en  ?w=1080&h=1920
+var Q = new URLSearchParams(location.search), LANG = Q.get('lang') || 'en';
+var W = +Q.get('w') || 1080, H = +Q.get('h') || 1920, U = Math.min(W, H) / 1080, TALL = H > W;
+var cv = document.getElementById('c'); cv.width = W; cv.height = H;
+var ctx = cv.getContext('2d');
+var MONO = '"IBM Plex Mono",monospace', SANS = 'Inter,system-ui,sans-serif';
+var IND = '124,108,255', LAV = '169,155,255', AMB = '240,184,78', OK = '53,212,154', INK = '233,235,242', SLATE = '154,163,183', GREY = '107,114,128';
+var HEX = '0123456789ABCDEF', BAR = 2.4, DUR = 32;
+// Compases: A archivo 0-2, B entrar 2-3, C pelar 3-5, D una capa por compás 5-10, E resumen 10-11, F cierre 11-
+var tA = 0, tB = 2 * BAR, tC = 3 * BAR, tD = 5 * BAR, tE = 10 * BAR, tF = 11 * BAR;
+var ES = LANG === 'es';
+var TXT = ES ? {
+  a: '¿Qué hay de verdad dentro de un archivo?', b: 'CAPAS entra por los bytes.', c: 'Y lo abre capa a capa.',
+  e: 'Nada sin explicar. Nada se ejecuta.', st: ['capas', 'archivos', 'ejecutado'],
+  f1: 'Abre cualquier archivo.', f2: 'Lee todas sus capas.', f3: 'Gratis · Sin conexión · Windows', secret: '⚠ SECRETO · CENSURADO', more: '… y 1.278 más'
+} : {
+  a: "What's really inside a file?", b: 'CAPAS goes in through the bytes.', c: 'And opens it layer by layer.',
+  e: 'Nothing left unexplained. Nothing ever executed.', st: ['layers', 'files', 'executed'],
+  f1: 'Open any file.', f2: 'Read every layer.', f3: 'Free · Offline · Windows', secret: '⚠ SECRET · REDACTED', more: '… and 1,278 more'
+};
+var LAYERS = [
+  ['game.apk', 'APK · ZIP container', '50 4B 03 04'], ['classes.dex', 'Dalvik bytecode', '64 65 78 0A'],
+  ['data.unity3d', 'UnityFS · LZ4HC', '55 6E 69 74'], ['global-metadata.dat', 'IL2CPP · 4,812 types', 'AF 1B B1 FA'],
+  ['config.luac', 'Lua 5.4 bytecode', '1B 4C 75 61']
+];
+var TOPS = ['#9a8cff', '#8b7bff', '#7c6cff', '#6d5cf5', '#5f4fe0'];
+// Lo que CAPAS hace dentro de cada capa: [verbo, subtítulo, título del panel, líneas]
+var FN = [
+  [ES ? 'EXTRAE' : 'EXTRACT', ES ? 'ZIP · 7z · RAR · ISO · CAB — todo integrado' : 'ZIP · 7z · RAR · ISO · CAB — all built in', 'game.apk › 1,284 files', [
+    'AndroidManifest.xml         binary XML  12 KB', 'classes.dex                 Dalvik     8.4 MB', 'lib/arm64/libil2cpp.so      ELF ARM64   31 MB',
+    'assets/data.unity3d         UnityFS    6.1 MB', 'assets/global-metadata.dat  IL2CPP     2.9 MB', 'assets/config.luac          Lua 5.4      4 KB', '// ' + TXT.more]],
+  [ES ? 'DECOMPILA' : 'DECOMPILE', ES ? 'Java · .NET · Python · Lua · WASM — a código legible' : 'Java · .NET · Python · Lua · WASM — to readable source', 'classes.dex → LoginActivity.java', [
+    '// classes.dex → Java', 'public class LoginActivity extends Activity {', '  private String token;', '',
+    '  void onLogin(String user, String pass) {', '    if (Auth.check(user, pass)) {', '      open(new Intent(this, Home.class));', '    }', '  }', '}']],
+  [ES ? 'DESEMPAQUETA' : 'UNPACK', ES ? 'Bundles de Unity y Godot, bloque a bloque' : 'Unity and Godot bundles, block by block', 'data.unity3d › UnityFS', [
+    '// UnityFS 2022.3 · LZ4HC · 148 blocks', '', '', '', '› hero_diffuse.png      2048×2048', '› level_01.mesh         84,112 tris', '› theme_battle.ogg      2:41', '› PlayerController      MonoBehaviour']],
+  [ES ? 'RECONSTRUYE' : 'REBUILD', ES ? 'Metadatos IL2CPP → firmas C#' : 'IL2CPP metadata → C# signatures', 'global-metadata.dat → C#', [
+    '// global-metadata.dat · 4,812 types', 'class PlayerController : MonoBehaviour {', '  int   health;', '  float moveSpeed;',
+    '  void  TakeDamage(int amount);', '  void  Respawn(Vector3 point);', '  bool  IsGrounded();', '}']],
+  [ES ? 'AUDITA' : 'AUDIT', ES ? 'Encuentra secretos incrustados — siempre censurados' : 'Finds hard-coded secrets — always redacted', 'config.luac → config.lua', [
+    '-- config.lua · recovered from bytecode', 'local Game = {}', 'Game.title   = "Starfall Arena"', 'Game.version = "2.4.1"', 'Game.api_key = "AKIA••••••••••3F9Q"', '',
+    'function Game.start(player)', '  if player.level >= 10 then', '    unlock("ranked")', '  end', 'end']]
+];
+var KW = /^(public|private|class|extends|void|if|new|this|local|function|then|end|return|int|float|bool|String)$/;
+function tokens(line) { // -> [[texto, tipo]]
+  if (/^\s*(\/\/|--)/.test(line)) return [[line, 'c']];
+  var out = [], re = /("[^"]*")|([A-Za-z_]+)|([^A-Za-z_"]+)/g, m;
+  while ((m = re.exec(line))) out.push([m[0], m[1] ? (m[1].indexOf('AKIA') > 0 ? 'a' : 's') : m[2] && KW.test(m[2]) ? 'k' : 'n']);
+  return out;
+}
+var COL = { c: GREY, k: LAV, s: OK, n: INK, a: AMB };
+
+function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+function seg(x, a, b) { return clamp((x - a) / (b - a)); }
+function ease(x) { return x * x * (3 - 2 * x); }
+function out3(x) { return 1 - Math.pow(1 - x, 3); }
+function mix(a, b, t) { return a + (b - a) * t; }
+function hash(n) { var s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); }
+function rgba(c, a) { return 'rgba(' + c + ',' + a + ')'; }
+function rrect(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+
+function rain(t, rt, alpha, zoom, vx, vy) {
+  if (alpha <= 0.01) return;
+  var cs = 34 * U, rs = 28 * U, cols = Math.ceil(W / cs) + 1;
+  ctx.save();
+  if (zoom !== 1) { ctx.translate(vx, vy); ctx.scale(zoom, zoom); ctx.translate(-vx, -vy); }
+  ctx.font = (20 * U) + 'px ' + MONO; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  var fl = Math.floor(t * 3);
+  for (var c = 0; c < cols; c++) {
+    var h = hash(c + 1), len = 8 + Math.floor(hash(c + 77) * 12), span = Math.ceil(H / rs) + len + 4;
+    var head = Math.floor((rt * (3 + h * 7) + h * 400) % span);
+    for (var k = 0; k < len; k++) {
+      var row = head - k; if (row < -1 || row * rs > H + rs) continue;
+      var g = hash(c * 131 + row * 17); if (hash(c * 7 + row * 3 + fl) < 0.05) g = hash(g + fl);
+      var f = 1 - k / len; ctx.globalAlpha = alpha * f * f; ctx.fillStyle = k === 0 ? '#e4e0ff' : rgba(IND, 1);
+      ctx.fillText(HEX[(g * 16) | 0] + HEX[(hash(g * 9.3) * 16) | 0], c * cs + cs / 2, row * rs + rs / 2);
+    }
+  }
+  ctx.restore(); ctx.globalAlpha = 1;
+}
+
+function fileIcon(t, vx, vy, sA, sB) {
+  var sc = 1 + Math.pow(sB, 3) * 18, al = (1 - seg(sB, 0.45, 0.8)) * seg(t, 0.15, 0.9);
+  if (al <= 0) return;
+  var w = 380 * U * mix(0.8, 1, out3(seg(t, 0.15, 1.2))), h = w * 1.28, f = w * 0.24, bob = Math.sin(t * 1.3) * 8 * U * (1 - sB);
+  ctx.save(); ctx.translate(vx, vy + bob); ctx.scale(sc, sc); ctx.globalAlpha = al;
+  var x = -w / 2, y = -h / 2;
+  ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + w - f, y); ctx.lineTo(x + w, y + f); ctx.lineTo(x + w, y + h); ctx.lineTo(x, y + h); ctx.closePath();
+  var gr = ctx.createLinearGradient(0, y, 0, y + h); gr.addColorStop(0, '#1b1e30'); gr.addColorStop(1, '#0e1019');
+  ctx.shadowColor = rgba(IND, 0.8); ctx.shadowBlur = 80 * U; ctx.fillStyle = gr; ctx.fill(); ctx.shadowBlur = 0;
+  ctx.lineWidth = 2.5 * U / sc; ctx.strokeStyle = rgba(LAV, 0.95); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x + w - f, y); ctx.lineTo(x + w - f, y + f); ctx.lineTo(x + w, y + f); ctx.stroke();
+  var fs = w * 0.078, lit = seg(sA, 0.6, 0.85), sig = ['50', '4B', '03', '04'], fl = Math.floor(t * 4);
+  ctx.font = fs + 'px ' + MONO; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  for (var r = 0; r < 9; r++) for (var c = 0; c < 6; c++) {
+    var bx = x + w * 0.1 + c * fs * 1.72, by = y + f + h * 0.06 + r * fs * 1.75;
+    if (r === 0 && c < 4) { ctx.fillStyle = lit > 0 ? rgba(AMB, 0.35 + 0.65 * lit) : rgba(LAV, 0.5); ctx.fillText(sig[c], bx, by); continue; }
+    var g = hash(r * 31 + c * 7 + (hash(r * 5 + c + fl) < 0.08 ? fl : 0));
+    ctx.fillStyle = rgba(LAV, 0.16 + 0.3 * hash(r + c * 3)); ctx.fillText(HEX[(g * 16) | 0] + HEX[(hash(g * 5) * 16) | 0], bx, by);
+  }
+  var sy = y + ((t * 0.35) % 1) * h, sg = ctx.createLinearGradient(0, sy - 40 * U, 0, sy);
+  sg.addColorStop(0, rgba(LAV, 0)); sg.addColorStop(1, rgba(LAV, 0.22)); ctx.fillStyle = sg; ctx.fillRect(x, Math.max(y, sy - 40 * U), w, Math.min(40 * U, sy - y));
+  ctx.restore();
+  var la = (1 - seg(sB, 0, 0.3)) * seg(t, 0.6, 1.2);
+  if (la > 0) {
+    var ly = vy + h / 2 + 50 * U; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = '600 ' + 30 * U + 'px ' + MONO; ctx.fillStyle = rgba(INK, la); ctx.fillText('game.apk', vx, ly);
+    ctx.font = 22 * U + 'px ' + MONO;
+    if (lit > 0.5) { ctx.fillStyle = rgba(AMB, la * seg(lit, 0.5, 1)); ctx.fillText('50 4B 03 04  →  ZIP ✓', vx, ly + 40 * U); }
+    else { ctx.fillStyle = rgba(SLATE, la * 0.9); ctx.fillText('48.2 MB · unknown', vx, ly + 40 * U); }
+  }
+}
+
+function tunnel(vx, vy, sB) {
+  if (sB <= 0 || sB >= 1) return;
+  var env = Math.sin(Math.PI * sB), bw = 380 * U, bh = bw * 1.28;
+  for (var i = 0; i < 12; i++) {
+    var d = (i + 1) * 0.42 - sB * 5; if (d <= 0.05) continue;
+    var s = 1 / d; if (s > 10) continue;
+    ctx.globalAlpha = env * Math.min(1, s * 0.7) * (1 - s / 10);
+    ctx.strokeStyle = i % 3 ? rgba(IND, 1) : rgba(LAV, 1); ctx.lineWidth = Math.min(5, 1.2 + s * 0.8) * U;
+    rrect(vx - bw * s / 2, vy - bh * s / 2, bw * s, bh * s, 8 * s * U); ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+}
+
+function rhombus(x, y, a) { var b = a * 0.5; ctx.beginPath(); ctx.moveTo(x, y - b); ctx.lineTo(x + a, y); ctx.lineTo(x, y + b); ctx.lineTo(x - a, y); ctx.closePath(); }
+function slab(x, y, a, th, top, al, glow) {
+  var b = a * 0.5; if (al <= 0.01) return;
+  ctx.globalAlpha = al; ctx.lineJoin = 'round'; ctx.lineWidth = 2 * U; ctx.strokeStyle = '#0b0d12';
+  if (glow > 0) { ctx.shadowColor = rgba(LAV, 0.9 * glow); ctx.shadowBlur = 60 * U * glow; }
+  ctx.beginPath(); ctx.moveTo(x - a, y); ctx.lineTo(x, y + b); ctx.lineTo(x, y + b + th); ctx.lineTo(x - a, y + th); ctx.closePath(); ctx.fillStyle = '#3d3397'; ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x, y + b); ctx.lineTo(x + a, y); ctx.lineTo(x + a, y + th); ctx.lineTo(x, y + b + th); ctx.closePath(); ctx.fillStyle = '#2c2568'; ctx.fill(); ctx.stroke();
+  rhombus(x, y, a); ctx.fillStyle = top; ctx.fill(); ctx.shadowBlur = 0; ctx.strokeStyle = rgba('228,224,255', 0.55); ctx.stroke();
+  ctx.globalAlpha = 1;
+}
+// o: x, cy, a, q (apertura), al, lab, act (capa activa o -1), glow, ring (0..1 anillos al entrar), t
+function stack(o) {
+  var a = o.a, b = a * 0.5, th = a * 0.16, G = a * 0.42, n = 5, ys = [], e = [], y = 0, i;
+  for (i = 0; i < n; i++) { ys.push(y); e.push(ease(clamp(o.q * 4.3 - i))); y += th + e[i] * G; }
+  var y0 = o.cy - (ys[4] + th + 2 * b) / 2 + b, lit = Math.min(4, Math.floor(o.q * 4.3) + 1);
+  if (o.q > 0.02 && o.al > 0.3) {
+    ctx.save(); ctx.globalAlpha = o.al * 0.7; ctx.setLineDash([5 * U, 10 * U]); ctx.lineDashOffset = -o.t * 40 * U;
+    ctx.strokeStyle = rgba(LAV, 0.9); ctx.lineWidth = 2 * U; ctx.beginPath(); ctx.moveTo(o.x, y0); ctx.lineTo(o.x, y0 + ys[4]); ctx.stroke(); ctx.restore();
+  }
+  for (i = n - 1; i >= 0; i--) {
+    var ly = y0 + ys[i], isAct = o.act >= 0 ? i === o.act : (i === lit && o.q > 0 && o.q < 1);
+    slab(o.x, ly, a, th, TOPS[i], o.al * (o.act >= 0 && i !== o.act ? 0.2 : 1), isAct ? 1 : (o.glow || 0));
+    if (isAct && o.al > 0.5) {
+      var s = (o.t * 0.8) % 1; ctx.strokeStyle = rgba('255,255,255', 0.8 * (1 - s)); ctx.lineWidth = 2.5 * U;
+      ctx.beginPath(); ctx.moveTo(o.x - a + a * s, ly - b * s); ctx.lineTo(o.x + a * s, ly + b - b * s); ctx.stroke();
+    }
+    var la = o.lab * (i === 0 ? seg(o.q, 0, 0.06) : seg(e[i - 1], 0.5, 1));
+    if (la > 0.02) label(i, o.x + a, ly + th / 2, la);
+  }
+  if (o.act >= 0 && o.ring > 0 && o.ring < 1) { // anillos que salen de la capa: "entras" en ella
+    var ry = y0 + ys[o.act];
+    for (var k = 0; k < 4; k++) {
+      var rr = clamp(o.ring * 1.5 - k * 0.14); if (rr <= 0 || rr >= 1) continue;
+      ctx.globalAlpha = (1 - rr) * 0.9; ctx.strokeStyle = k % 2 ? rgba(LAV, 1) : '#fff'; ctx.lineWidth = (1 + rr * 5) * U;
+      rhombus(o.x, ry, a * (1 + out3(rr) * 14)); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+}
+function label(i, x, y, al) {
+  var fs = 26 * U, lx = x + 44 * U, L = LAYERS[i];
+  ctx.strokeStyle = rgba(LAV, 0.55 * al); ctx.lineWidth = 1.5 * U; ctx.beginPath(); ctx.moveTo(x + 5 * U, y); ctx.lineTo(lx - 10 * U, y); ctx.stroke();
+  ctx.fillStyle = rgba(LAV, al); ctx.beginPath(); ctx.arc(x + 5 * U, y, 4 * U, 0, 7); ctx.fill();
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; var ty = y - fs * 1.25;
+  ctx.fillStyle = rgba(IND, al); ctx.fillRect(lx, ty - fs * 0.62, fs * 1.75, fs * 1.24);
+  ctx.font = '600 ' + (fs - 4 * U) + 'px ' + MONO; ctx.fillStyle = rgba('255,255,255', al); ctx.fillText('L' + i, lx + fs * 0.34, ty + 1);
+  ctx.font = '600 ' + fs + 'px ' + MONO; ctx.fillStyle = rgba(INK, al); ctx.fillText(L[0], lx + fs * 2.2, ty + 1);
+  ctx.font = (fs - 4 * U) + 'px ' + MONO; ctx.fillStyle = rgba(LAV, al); ctx.fillText(L[1], lx, y + 2);
+  ctx.fillStyle = rgba(GREY, al); ctx.fillText(L[2], lx, y + fs * 1.3);
+  ctx.fillStyle = rgba(OK, al); ctx.fillText('✓', lx + ctx.measureText(L[2] + ' ').width + 4 * U, y + fs * 1.3);
+}
+
+// Panel "dentro de la capa": cabecera con el verbo y un visor donde el hex se resuelve en el resultado.
+function panel(t, i, s, x, y, w, h, hx, hy) {
+  var F = FN[i], inn = out3(seg(s, 0.02, 0.2)), outt = seg(s, 0.9, 1), al = inn * (1 - outt), r = seg(s, 0.14, 0.72);
+  if (al <= 0.01) return;
+  ctx.save(); ctx.globalAlpha = al;
+  var dx = (1 - inn) * 60 * U - outt * 60 * U;
+  // cabecera
+  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  ctx.font = '600 ' + 24 * U + 'px ' + MONO; ctx.fillStyle = rgba(LAV, 1); ctx.fillText('L' + i + ' · ' + LAYERS[i][0], hx + dx, hy);
+  ctx.font = '800 ' + 92 * U + 'px ' + SANS; ctx.fillStyle = '#fff'; ctx.fillText(F[0], hx + dx - 4 * U, hy + 98 * U);
+  ctx.font = '500 ' + 27 * U + 'px ' + SANS; ctx.fillStyle = rgba(SLATE, 1); ctx.fillText(F[1], hx + dx, hy + 146 * U);
+  // visor
+  y += (1 - inn) * 40 * U;
+  rrect(x, y, w, h, 14 * U); ctx.shadowColor = rgba(IND, 0.6); ctx.shadowBlur = 90 * U; ctx.fillStyle = 'rgba(12,14,23,.97)'; ctx.fill(); ctx.shadowBlur = 0;
+  ctx.strokeStyle = rgba(IND, 0.85); ctx.lineWidth = 2 * U; ctx.stroke();
+  var tb = 56 * U; ctx.beginPath(); ctx.moveTo(x, y + tb); ctx.lineTo(x + w, y + tb); ctx.strokeStyle = 'rgba(53,59,77,.9)'; ctx.stroke();
+  for (var d = 0; d < 3; d++) { ctx.fillStyle = 'rgba(53,59,77,1)'; ctx.beginPath(); ctx.arc(x + (28 + d * 22) * U, y + tb / 2, 6 * U, 0, 7); ctx.fill(); }
+  ctx.font = 20 * U + 'px ' + MONO; ctx.textBaseline = 'middle'; ctx.fillStyle = rgba(SLATE, 1); ctx.fillText(F[2], x + 104 * U, y + tb / 2 + 1);
+  ctx.textAlign = 'right'; ctx.fillStyle = r >= 1 ? rgba(OK, 1) : rgba(LAV, 1); ctx.fillText(r >= 1 ? '✓ 100%' : Math.floor(r * 100) + '%', x + w - 24 * U, y + tb / 2 + 1);
+  ctx.textAlign = 'left';
+  var lines = F[3], n = lines.length, cols = 48, fs = Math.min(30 * U, (w - 60 * U) / cols / 0.602), cw = fs * 0.602, lh = Math.min(fs * 1.62, (h - tb - 40 * U) / n), fl = Math.floor(t * 15);
+  ctx.font = fs + 'px ' + MONO;
+  for (var l = 0; l < n; l++) {
+    var cy = y + tb + 20 * U + lh * (l + 0.55), col = 0, tk = tokens(lines[l]);
+    for (var q = 0; q < tk.length; q++) {
+      var txt = tk[q][0], kind = tk[q][1];
+      for (var j = 0; j < txt.length; j++, col++) {
+        var ch = txt[j]; if (ch === ' ') continue;
+        var th = (l / n) * 0.74 + (col / cols) * 0.18, cx = x + 30 * U + col * cw;
+        if (r > th + 0.08) { ctx.fillStyle = rgba(COL[kind], 1); ctx.fillText(ch, cx, cy); }
+        else if (r > th - 0.1) { ctx.fillStyle = '#fff'; ctx.fillText(HEX[(hash(col * 13 + l * 7 + fl) * 16) | 0], cx, cy); }
+        else { ctx.fillStyle = rgba(IND, 0.38); ctx.fillText(HEX[(hash(col * 13 + l * 7 + Math.floor(fl / 5)) * 16) | 0], cx, cy); }
+      }
+      if (kind === 'a') {
+        var sa = seg(r, (l / n) * 0.74 + 0.3, (l / n) * 0.74 + 0.4);
+        if (sa > 0) {
+          var x0 = x + 30 * U + (col - txt.length) * cw - 8 * U, pulse = 0.75 + 0.25 * Math.sin(t * 9);
+          ctx.strokeStyle = rgba(AMB, sa * pulse); ctx.lineWidth = 2.5 * U; ctx.fillStyle = rgba(AMB, 0.13 * sa);
+          ctx.fillRect(x0, cy - lh * 0.45, txt.length * cw + 16 * U, lh * 0.9); ctx.strokeRect(x0, cy - lh * 0.45, txt.length * cw + 16 * U, lh * 0.9);
+          ctx.font = '600 ' + 20 * U + 'px ' + MONO; ctx.fillStyle = rgba(AMB, sa); ctx.textAlign = 'right'; ctx.fillText(TXT.secret, x + w - 24 * U, cy + lh);
+          ctx.textAlign = 'left'; ctx.font = fs + 'px ' + MONO;
+        }
+      }
+    }
+  }
+  if (i === 2) { // rejilla de bloques LZ4 que se van descomprimiendo
+    var gx = x + 30 * U, gy = y + tb + 20 * U + lh * 1.2, cell = Math.min((w - 60 * U) / 37, lh * 2.6 / 4), gr = seg(r, 0.05, 0.5);
+    for (var b2 = 0; b2 < 148; b2++) {
+      var done = b2 / 148 < gr; ctx.fillStyle = done ? rgba(b2 % 7 === 3 ? LAV : IND, 0.9) : 'rgba(53,59,77,.55)';
+      if (!done && (b2 - 1) / 148 < gr) ctx.fillStyle = '#fff';
+      ctx.fillRect(gx + (b2 % 37) * cell, gy + Math.floor(b2 / 37) * cell, cell * 0.78, cell * 0.78);
+    }
+  }
+  ctx.restore();
+}
+
+function wrap(text, maxW) { var ws = text.split(' '), ls = [], cur = ''; ws.forEach(function (w) { var n = cur ? cur + ' ' + w : w; if (ctx.measureText(n).width > maxW && cur) { ls.push(cur); cur = w; } else cur = n; }); ls.push(cur); return ls; }
+function caption(text, al, y, size) {
+  if (al <= 0.01) return;
+  ctx.save(); ctx.globalAlpha = al; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = '800 ' + size + 'px ' + SANS; ctx.fillStyle = '#fff'; ctx.shadowColor = 'rgba(9,10,17,.95)'; ctx.shadowBlur = 30 * U;
+  var ls = wrap(text, W * (TALL ? 0.84 : 0.7)), lh = size * 1.14;
+  ls.forEach(function (l, k) { ctx.fillText(l, W / 2, y + (k - (ls.length - 1) / 2) * lh + (1 - al) * 24 * U); });
+  ctx.restore();
+}
+function fade(t, a, b, f) { f = f || 0.35; return Math.min(seg(t, a, a + f), 1 - seg(t, b - f, b)); }
+
+function render(t) {
+  var vx = W / 2, vy = TALL ? H * 0.4 : H * 0.42, capY = TALL ? H * 0.73 : H * 0.88, capS = (TALL ? 76 : 62) * U;
+  var sA = seg(t, tA, tB), sB = seg(t, tB, tC);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.shadowBlur = 0;
+  ctx.fillStyle = '#090a11'; ctx.fillRect(0, 0, W, H);
+
+  var rAl = t < tB ? 0.55 * seg(t, 0, 0.8) : t < tC ? mix(0.55, 1, sB) * (1 - seg(sB, 0.82, 1)) : t < tD ? 0.22 * seg(t, tC, tC + 0.5) : t < tE ? 0.13 : mix(0.13, 0.34, seg(t, tE, tF + 1));
+  rain(t, t + 7 * ease(sB), rAl, t < tC ? 1 + sB * sB * 3 : 1, vx, vy);
+  var g = ctx.createRadialGradient(vx, vy, 0, vx, vy, 800 * U);
+  g.addColorStop(0, 'rgba(9,10,17,.92)'); g.addColorStop(0.55, 'rgba(9,10,17,.6)'); g.addColorStop(1, 'rgba(9,10,17,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  g = ctx.createRadialGradient(vx, vy, 0, vx, vy, 760 * U); g.addColorStop(0, rgba(IND, 0.17)); g.addColorStop(1, rgba(IND, 0)); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+  if (t < tC) { fileIcon(t, vx, vy, sA, sB); tunnel(vx, vy, sB); }
+
+  if (t >= tC - 0.05) {
+    var inA = seg(t, tC - 0.05, tC + 0.5), toD = ease(seg(t, tD - 0.5, tD + 0.1)), toE = ease(seg(t, tE - 0.15, tE + 0.6)), toF = ease(seg(t, tF - 0.1, tF + 0.8));
+    var li = Math.min(4, Math.max(0, Math.floor((t - tD) / BAR))), ls = (t - tD) / BAR - li, inD = t >= tD && t < tE;
+    // posiciones: centro (pelar) -> mini mapa (capas) -> centro compacta (resumen) -> logo (cierre)
+    var aC = (TALL ? 250 : 190) * U, xC = vx - (TALL ? 190 : 170) * U;
+    var aD = (TALL ? 120 : 150) * U, xD = TALL ? vx : W * 0.19, yD = TALL ? H * 0.235 : H * 0.5;
+    var aE = (TALL ? 230 : 170) * U, yE = TALL ? H * 0.36 : H * 0.36, aF = (TALL ? 170 : 130) * U, yF = TALL ? H * 0.33 : H * 0.3;
+    var x = mix(mix(xC, xD, toD), vx, toE), cy = mix(mix(mix(vy, yD, toD), yE, toE), yF, toF), a = mix(mix(mix(aC, aD, toD), aE, toE), aF, toF);
+    stack({ t: t, x: x, cy: cy, a: a * mix(0.86, 1, ease(inA)), q: ease(seg(t, tC + 0.3, tD - 1)) * (1 - toE), al: inA, lab: 1 - seg(t, tD - 0.7, tD - 0.3),
+      act: inD ? li : -1, ring: inD ? ls * BAR / 0.7 : 0, glow: toE * (0.7 + 0.25 * Math.sin(t * 2.6)) });
+    if (inD) {
+      if (TALL) panel(t, li, ls, W * 0.05, H * 0.5, W * 0.9, H * 0.3, W * 0.06, H * 0.385);
+      else panel(t, li, ls, W * 0.36, H * 0.4, W * 0.59, H * 0.5, W * 0.365, H * 0.17);
+    }
+  }
+
+  // destellos: al cruzar al interior y un golpe suave al entrar en cada capa y en el cierre
+  var fl = Math.max(0, 1 - Math.abs(t - tC) / 0.16) * 0.6;
+  for (var k = 0; k < 5; k++) fl = Math.max(fl, (t >= tD + k * BAR ? Math.max(0, 1 - (t - tD - k * BAR) / 0.25) : 0) * 0.16);
+  fl = Math.max(fl, (t >= tF ? Math.max(0, 1 - (t - tF) / 0.4) : 0) * 0.3);
+  if (fl > 0) { ctx.fillStyle = rgba('200,192,255', fl); ctx.fillRect(0, 0, W, H); }
+
+  caption(TXT.a, fade(t, 0.5, tB - 0.1), capY, capS);
+  caption(TXT.b, fade(t, tB + 0.1, tC - 0.15, 0.25), capY, capS);
+  caption(TXT.c, fade(t, tC + 0.4, tD - 0.5), TALL ? H * 0.75 : capY, capS);
+
+  if (t > tE && t < tF + 0.3) { // resumen: contadores
+    var al = fade(t, tE + 0.25, tF + 0.1, 0.3), cnt = ease(seg(t, tE + 0.3, tE + 1.5)), vals = [5, 1284, 0], y0 = TALL ? H * 0.585 : H * 0.66, gap = (TALL ? 300 : 320) * U;
+    ctx.save(); ctx.globalAlpha = al; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    for (var s2 = 0; s2 < 3; s2++) {
+      var sx = W / 2 + (s2 - 1) * gap;
+      ctx.font = '600 ' + 84 * U + 'px ' + MONO; ctx.fillStyle = s2 === 2 ? rgba(OK, 1) : '#fff'; ctx.fillText(Math.round(vals[s2] * cnt).toLocaleString(ES ? 'de-DE' : 'en-US'), sx, y0);
+      ctx.font = 22 * U + 'px ' + MONO; ctx.fillStyle = rgba(SLATE, 1); ctx.fillText(TXT.st[s2].toUpperCase(), sx, y0 + 70 * U);
+    }
+    ctx.restore();
+    caption(TXT.e, al, TALL ? H * 0.74 : H * 0.87, (TALL ? 64 : 52) * U);
+  }
+  if (t > tF) { // cierre: la pila queda como logo
+    var e1 = out3(seg(t, tF + 0.2, tF + 1)), e2 = out3(seg(t, tF + 0.7, tF + 1.5)), e3 = out3(seg(t, tF + 1.3, tF + 2.1)), by = TALL ? H * 0.47 : H * 0.52;
+    ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.globalAlpha = e1; ctx.font = '800 ' + 170 * U + 'px ' + SANS; ctx.fillStyle = '#fff'; ctx.shadowColor = rgba(IND, 0.9); ctx.shadowBlur = 70 * U;
+    ctx.fillText('CAPAS', W / 2, by + (1 - e1) * 30 * U); ctx.shadowBlur = 0;
+    ctx.globalAlpha = e2; ctx.font = '800 ' + 56 * U + 'px ' + SANS; ctx.fillStyle = '#fff'; ctx.fillText(TXT.f1, W / 2, by + 150 * U);
+    ctx.fillStyle = rgba(LAV, 1); ctx.fillText(TXT.f2, W / 2, by + 218 * U);
+    ctx.globalAlpha = e3; var bw = 420 * U, bh = 104 * U, bx = W / 2 - bw / 2, byy = by + 300 * U, pu = 1 + 0.03 * Math.sin(t * 4);
+    ctx.translate(W / 2, byy + bh / 2); ctx.scale(pu, pu); ctx.translate(-W / 2, -(byy + bh / 2));
+    rrect(bx, byy, bw, bh, 10 * U); ctx.shadowColor = rgba(IND, 0.9); ctx.shadowBlur = 50 * U; ctx.fillStyle = '#6d5cf5'; ctx.fill(); ctx.shadowBlur = 0;
+    ctx.font = '600 ' + 50 * U + 'px ' + MONO; ctx.fillStyle = '#fff'; ctx.fillText('capas.dev', W / 2, byy + bh / 2 + 2 * U);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.font = 26 * U + 'px ' + MONO; ctx.fillStyle = rgba(SLATE, 1); ctx.fillText(TXT.f3, W / 2, byy + bh + 62 * U);
+    ctx.restore();
+  }
+  // HUD
+  var depth = t < tD ? 0 : Math.min(5, 1 + Math.floor((t - tD) / BAR)), ha = seg(t, 0.4, 1) * (1 - seg(t, tF - 0.3, tF));
+  if (ha > 0) {
+    ctx.font = 22 * U + 'px ' + MONO; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.fillStyle = rgba(LAV, 0.85 * ha);
+    ctx.fillText('capas://game.apk' + (depth > 1 ? ' › ' + LAYERS[depth - 1][0] : ''), 60 * U, TALL ? H * 0.105 : 60 * U);
+    ctx.textAlign = 'right'; ctx.fillStyle = rgba(SLATE, 0.7 * ha);
+    ctx.fillText('0x' + ('0000000' + Math.floor(t / DUR * 0x2E1F000).toString(16).toUpperCase()).slice(-8), W - 60 * U, TALL ? H * 0.105 : 60 * U);
+  }
+  var fo = seg(t, DUR - 0.6, DUR); if (fo > 0) { ctx.fillStyle = 'rgba(9,10,17,' + fo + ')'; ctx.fillRect(0, 0, W, H); }
+}
+window.render = render;
+window.ready = Promise.all(['800 40px Inter', '500 40px Inter', '400 20px "IBM Plex Mono"', '600 20px "IBM Plex Mono"'].map(function (f) { return document.fonts.load(f, 'A✓›•'); })).then(function () { render(+Q.get('t') || 0); return document.fonts.check('800 40px Inter'); });
+if (Q.get('play')) { var t0 = performance.now(); (function loop(n) { render(((n - t0) / 1000) % DUR); requestAnimationFrame(loop); })(t0); }
+</script>
