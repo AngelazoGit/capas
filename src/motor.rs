@@ -423,6 +423,15 @@ impl Motor {
                 ));
             }
         }
+        // Metadatos de documentos y medios (EXIF/GPS, autor, software…).
+        let metas = crate::metadatos::leer(d);
+        if !metas.is_empty() {
+            self.guardar(an, "metadatos.txt", crate::metadatos::informe(&metas).as_bytes(), nodo);
+            let s = crate::metadatos::sensibles(&metas);
+            if !s.is_empty() {
+                nodo.notas.push(tfmt(tr("⚠ identifying metadata: {} (see metadatos.txt)", "⚠ metadatos identificativos: {} (ver metadatos.txt)"), &[s]));
+            }
+        }
         // Firmas incrustadas (payloads, instaladores, recursos).
         if self.cfg.tallar && !tipo.es_contenedor() && tipo != Tipo::Texto {
             let t = extraer::tallar(d, lim);

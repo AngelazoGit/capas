@@ -117,6 +117,12 @@ const TRAD: &[(&str, &str, &str, &str)] = &[
     ("Open output", "打开输出", "Открыть результат", "Abrir saída"),
     ("▶ Extract", "▶ 提取", "▶ Извлечь", "▶ Extrair"),
     ("Preview", "预览", "Просмотр", "Pré-visualizar"),
+    // 中文 queda en inglés aquí: la fuente CJK embebida no cubre estos caracteres.
+    ("Result", "Result", "Результат", "Resultado"),
+    ("Metadata", "Metadata", "Метаданные", "Metadados"),
+    ("Clean copy", "Clean copy", "Чистая копия", "Cópia limpa"),
+    ("Open externally", "Open externally", "Открыть снаружи", "Abrir fora"),
+    ("Save as ZIP", "Save as ZIP", "Сохранить как ZIP", "Salvar como ZIP"),
     ("Ask an AI", "询问 AI", "Спросить ИИ", "Perguntar a uma IA"),
     ("Search all", "全局搜索", "Искать во всём", "Buscar em tudo"),
     ("Search", "搜索", "Искать", "Buscar"),

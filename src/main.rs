@@ -34,9 +34,11 @@ mod indice;
 mod licencia;
 mod localizar;
 mod mcp;
+mod metadatos;
 mod motor;
 mod zipcrypto;
 mod nativo;
+mod previa;
 mod pyc_tablas;
 mod plugins;
 mod politica;
@@ -270,6 +272,14 @@ struct Args {
     #[arg(long, value_name = "KEY")]
     licencia_clave: Option<String>,
 
+    /// Print the metadata of a file (EXIF/GPS, author, software…) and exit
+    #[arg(long, value_name = "FILE")]
+    metadatos: Option<PathBuf>,
+
+    /// Write a copy of the file WITHOUT metadata next to it (the original is untouched) and exit
+    #[arg(long, value_name = "FILE")]
+    limpiar_metadatos: Option<PathBuf>,
+
     /// Print the native listing of a code file (.class, .dex, .pyc, .wasm, ELF/PE/Mach-O) and exit
     #[arg(long, value_name = "FILE")]
     listar_codigo: Option<PathBuf>,
@@ -377,6 +387,25 @@ fn main() -> Result<()> {
             ));
             std::process::exit(2);
         }
+    }
+    // Metadatos: ver, o escribir una copia limpia, y salir.
+    if let Some(p) = &a.metadatos {
+        let ms = metadatos::leer(&std::fs::read(p)?);
+        if ms.is_empty() {
+            println!("{}", idioma::tr("no metadata found (or format not supported)", "sin metadatos (o formato no compatible)"));
+        } else {
+            print!("{}", metadatos::informe(&ms));
+        }
+        return Ok(());
+    }
+    if let Some(p) = &a.limpiar_metadatos {
+        let Some((limpio, nota)) = metadatos::limpiar(&std::fs::read(p)?) else {
+            anyhow::bail!("{}", idioma::tr("nothing to remove, or format not supported for cleaning", "nada que quitar, o formato no compatible con la limpieza"));
+        };
+        let destino = metadatos::ruta_limpia(p);
+        std::fs::write(&destino, limpio)?;
+        println!("{}\n{nota}", destino.display());
+        return Ok(());
     }
     // Listado nativo de código (sin herramientas externas) y salir.
     if let Some(p) = &a.listar_codigo {

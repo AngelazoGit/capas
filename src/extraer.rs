@@ -1196,3 +1196,46 @@ mod pruebas_particiones {
         assert_eq!(hijos[0].datos.len(), 3 * S);
     }
 }
+
+/// Reempaqueta archivos ya extraídos en un ZIP nuevo: (nombre dentro del ZIP,
+/// ruta en disco). Los nombres se sanean (sin rutas absolutas ni "..").
+pub fn zip_de(archivos: &[(String, std::path::PathBuf)], destino: &std::path::Path) -> Result<usize> {
+    let mut w = zip::ZipWriter::new(std::io::BufWriter::new(std::fs::File::create(destino)?));
+    let op = zip::write::SimpleFileOptions::default().compression_method(zip::CompressionMethod::Deflated).large_file(true);
+    let mut usados = std::collections::HashSet::new();
+    let mut n = 0;
+    for (nombre, ruta) in archivos {
+        let limpio: Vec<&str> = nombre.split(['/', '\\']).filter(|c| !c.is_empty() && *c != "." && *c != ".." && !c.ends_with(':')).collect();
+        let mut dentro = if limpio.is_empty() { "datos".to_string() } else { limpio.join("/") };
+        while !usados.insert(dentro.clone()) {
+            dentro.push('~');
+        }
+        let Ok(mut f) = std::fs::File::open(ruta) else { continue };
+        w.start_file(dentro, op)?;
+        std::io::copy(&mut f, &mut w)?;
+        n += 1;
+    }
+    w.finish()?;
+    Ok(n)
+}
+
+#[cfg(test)]
+mod pruebas_zip_de {
+    #[test]
+    fn reempaqueta_y_sanea_nombres() {
+        let dir = std::env::temp_dir().join(format!("capas_zipde_{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let a = dir.join("a.bin");
+        std::fs::write(&a, b"hola").unwrap();
+        let z = dir.join("s.zip");
+        let n = super::zip_de(&[("../../etc/x.txt".into(), a.clone()), ("C:\\dir\\y.txt".into(), a.clone()), ("dir/y.txt".into(), a.clone())], &z).unwrap();
+        assert_eq!(n, 3);
+        let mut ar = zip::ZipArchive::new(std::fs::File::open(&z).unwrap()).unwrap();
+        let nombres: Vec<String> = (0..ar.len()).map(|i| ar.by_index(i).unwrap().name().to_string()).collect();
+        assert_eq!(nombres, ["etc/x.txt", "dir/y.txt", "dir/y.txt~"]);
+        let mut s = String::new();
+        std::io::Read::read_to_string(&mut ar.by_index(0).unwrap(), &mut s).unwrap();
+        assert_eq!(s, "hola");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+}

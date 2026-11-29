@@ -301,6 +301,8 @@ pub struct App {
     raiz: Option<PathBuf>,
     seleccion: Option<Vec<usize>>,
     visor: Option<Visor>,
+    /// Imagen de la vista previa (textura + "PNG · 1920×1080"); va con `visor`.
+    visor_img: Option<(egui::TextureHandle, String)>,
     auto_iniciar: bool,
     tema: u8,
     // Rediseño "Serio": vista activa de la barra lateral y filtro de bloques.
@@ -479,6 +481,7 @@ impl App {
             raiz: None,
             seleccion: None,
             visor: None,
+            visor_img: None,
             auto_iniciar: false,
             tema: 4,
             vista: Vista::Analisis,
@@ -725,8 +728,67 @@ impl App {
         }
     }
 
+    /// Vista previa integrada: imagen, tabla o texto según el contenido.
+    fn abrir_previa(&mut self, ctx: &egui::Context, ruta: &Path, titulo: &str) {
+        self.visor_img = None;
+        let lineas = match crate::previa::generar(ruta) {
+            crate::previa::Previa::Imagen { ancho, alto, rgba, info } => {
+                let img = egui::ColorImage::from_rgba_unmultiplied([ancho, alto], &rgba);
+                self.visor_img = Some((ctx.load_texture("previa", img, egui::TextureOptions::LINEAR), info));
+                Vec::new()
+            }
+            crate::previa::Previa::Texto(l) => l,
+            crate::previa::Previa::Nada => vec![tr("No built-in preview for this format. Use “Open externally”, or the Hex / Strings views.", "No hay vista previa integrada para este formato. Usa «Abrir fuera», o las vistas Hex / Cadenas.").into()],
+        };
+        self.visor = Some(Visor { titulo: format!("{} · {titulo}", tr("PREVIEW", "VISTA PREVIA")), lineas, truncado: false });
+    }
+
+    /// Metadatos del bloque (EXIF/GPS, autor, software…) en el visor.
+    fn abrir_metadatos(&mut self, ruta: &Path, titulo: &str) {
+        self.visor_img = None;
+        let lineas = match fs::read(ruta) {
+            Ok(b) => {
+                let ms = crate::metadatos::leer(&b);
+                if ms.is_empty() {
+                    vec![tr("No metadata found in this file (or the format is not supported).", "No se han encontrado metadatos en este archivo (o el formato no es compatible).").into()]
+                } else {
+                    crate::metadatos::informe(&ms).lines().map(|l| l.to_string()).collect()
+                }
+            }
+            Err(e) => vec![tfmt(tr("could not read: {}", "no se pudo leer: {}"), &[e.to_string()])],
+        };
+        self.visor = Some(Visor { titulo: format!("{} · {titulo}", tr("METADATA", "METADATOS")), lineas, truncado: false });
+    }
+
+    /// Guarda una copia del bloque sin metadatos (el original no se toca).
+    fn guardar_copia_limpia(&mut self, ahora: f64, ruta: &Path, nombre: &str) {
+        let limpio = fs::read(ruta).ok().and_then(|b| crate::metadatos::limpiar(&b));
+        let Some((datos, nota)) = limpio else {
+            self.log(ahora, tr("Clean copy: nothing to remove, or this format cannot be cleaned.", "Copia limpia: nada que quitar, o este formato no se puede limpiar.").into(), naranja());
+            return;
+        };
+        let sugerido = crate::metadatos::ruta_limpia(Path::new(nombre.rsplit(['/', '\\']).next().unwrap_or("archivo")));
+        let Some(destino) = rfd::FileDialog::new().set_file_name(sugerido.to_string_lossy()).save_file() else { return };
+        match fs::write(&destino, datos) {
+            Ok(()) => self.log(ahora, format!("{} {} — {nota}", tr("Clean copy saved:", "Copia limpia guardada:"), destino.display()), acento()),
+            Err(e) => self.log(ahora, tfmt(tr("could not write '{}'", "no se pudo escribir '{}'"), &[e.to_string()]), rojo()),
+        }
+    }
+
+    /// Reempaqueta los archivos de un contenedor (RAR, 7z, CAB, ISO…) como ZIP.
+    fn guardar_como_zip(&mut self, ahora: f64, n: &Nodo) {
+        let archivos: Vec<(String, PathBuf)> = n.hijos.iter().filter(|h| h.ruta_fisica.is_file()).map(|h| (h.nombre.clone(), h.ruta_fisica.clone())).collect();
+        let base = n.nombre.rsplit(['/', '\\']).next().unwrap_or("archivo");
+        let Some(destino) = rfd::FileDialog::new().set_file_name(format!("{base}.zip")).save_file() else { return };
+        match crate::extraer::zip_de(&archivos, &destino) {
+            Ok(k) => self.log(ahora, format!("{} {} ({k} {})", tr("ZIP saved:", "ZIP guardado:"), destino.display(), tr("files", "archivos")), acento()),
+            Err(e) => self.log(ahora, tfmt(tr("could not write '{}'", "no se pudo escribir '{}'"), &[e.to_string()]), rojo()),
+        }
+    }
+
     /// Visor HEX del fichero de un bloque (volcado offset/hex/ASCII).
     fn abrir_hex(&mut self, ruta: &Path, titulo: &str) {
+        self.visor_img = None;
         const MAX: usize = 512 * 1024; // 512 KiB de volcado
         match fs::read(ruta) {
             Ok(b) => {
@@ -746,6 +808,7 @@ impl App {
 
     /// Visor de cadenas (ASCII + UTF-16) del fichero de un bloque.
     fn abrir_cadenas_de(&mut self, ruta: &Path, titulo: &str) {
+        self.visor_img = None;
         match fs::read(ruta) {
             Ok(b) => {
                 let s = crate::extraer::cadenas(&b, 4, 2 << 20);
@@ -761,6 +824,7 @@ impl App {
     }
 
     fn abrir_resultado(&mut self, rel: &str) {
+        self.visor_img = None;
         let Some(raiz) = &self.raiz else { return };
         let p = raiz.join(rel);
         if p.is_dir() {
@@ -1959,7 +2023,7 @@ impl App {
             }
             if n.tipo == Tipo::Texto || !n.resultados.is_empty() {
                 if ui
-                    .add(boton_sec(tr("Preview", "Vista previa")))
+                    .add(boton_sec(tr("Result", "Resultado")))
                     .on_hover_text(tr("Open the generated file for this layer (decompiled code, disassembly, readable strings…) in your default app.", "Abre el archivo generado para esta capa (código decompilado, desensamblado, cadenas legibles…) en tu aplicación por defecto."))
                     .clicked()
                 {
@@ -1973,7 +2037,43 @@ impl App {
         ui.add_space(4.0);
         if n.ruta_fisica.is_file() {
             let titulo = n.nombre.clone();
-            ui.horizontal(|ui| {
+            let ahora = ui.input(|i| i.time);
+            ui.horizontal_wrapped(|ui| {
+                if ui.add(boton_sec(tr("Preview", "Vista previa")))
+                    .on_hover_text(tr("See this file inside the app: images, spreadsheets, Word/PowerPoint and PDF text, plain text. It only decodes — nothing is executed.", "Ver este archivo dentro de la app: imágenes, hojas de cálculo, texto de Word/PowerPoint y PDF, texto plano. Solo decodifica — no se ejecuta nada."))
+                    .clicked()
+                {
+                    let ruta = n.ruta_fisica.clone();
+                    self.abrir_previa(ui.ctx(), &ruta, &titulo);
+                }
+                if ui.add(boton_sec(tr("Metadata", "Metadatos")))
+                    .on_hover_text(tr("Show the hidden metadata of this file: GPS location, author, camera, software, dates…", "Muestra los metadatos ocultos de este archivo: ubicación GPS, autor, cámara, software, fechas…"))
+                    .clicked()
+                {
+                    let ruta = n.ruta_fisica.clone();
+                    self.abrir_metadatos(&ruta, &titulo);
+                }
+                if ui.add(boton_sec(tr("Clean copy", "Copia limpia")))
+                    .on_hover_text(tr("Save a copy of this file WITHOUT metadata (JPEG, PNG, WebP, PDF, Office, MP3). The original is never modified.", "Guarda una copia de este archivo SIN metadatos (JPEG, PNG, WebP, PDF, Office, MP3). El original nunca se modifica."))
+                    .clicked()
+                {
+                    let ruta = n.ruta_fisica.clone();
+                    self.guardar_copia_limpia(ahora, &ruta, &titulo);
+                }
+                if ui.add(boton_sec(tr("Open externally", "Abrir fuera")))
+                    .on_hover_text(tr("Open this file with your system's default app (video, audio and anything the built-in preview doesn't cover). Only do this with files you trust.", "Abre este archivo con la aplicación por defecto del sistema (vídeo, audio y todo lo que la vista previa integrada no cubre). Hazlo solo con archivos de confianza."))
+                    .clicked()
+                {
+                    abrir_en_sistema(&n.ruta_fisica);
+                }
+                if n.tipo.es_contenedor() && n.hijos.iter().any(|h| h.ruta_fisica.is_file()) {
+                    if ui.add(boton_sec(tr("Save as ZIP", "Guardar como ZIP")))
+                        .on_hover_text(tr("Repack the files of this archive (RAR, 7z, CAB, ISO, TAR…) into a new standard ZIP.", "Reempaqueta los archivos de este contenedor (RAR, 7z, CAB, ISO, TAR…) en un ZIP estándar nuevo."))
+                        .clicked()
+                    {
+                        self.guardar_como_zip(ahora, &n);
+                    }
+                }
                 if ui.add(boton_sec(tr("Hex", "Hex")))
                     .on_hover_text(tr("View the raw bytes of this block (offset / hex / ASCII) in the app.", "Ver los bytes crudos de este bloque (offset / hex / ASCII) en la app."))
                     .clicked()
@@ -2542,6 +2642,7 @@ impl App {
             .show(ctx, |ui| self.visor_ui(ui));
         if !abierta {
             self.visor = None;
+            self.visor_img = None;
         }
     }
 
@@ -2561,13 +2662,26 @@ impl App {
                     if ui.add(boton(tr("CLOSE", "CERRAR"), naranja())).clicked() {
                         cerrar = true;
                     }
-                    ui.label(
+                    if self.visor_img.is_none() { ui.label(
                         RichText::new(tfmt(tr("{} LINES{}","{} LÍNEAS{}"), &[v.lineas.len().to_string(), if v.truncado { tr(" · TRUNCATED AT 4 MiB", " · TRUNCADO A 4 MiB").to_string() } else { String::new() }]))
                             .font(mono(10.0))
                             .color(morado_claro()),
                     );
+                    }
                 });
             });
+            if let Some((tex, info)) = &self.visor_img {
+                ui.label(RichText::new(info).font(mono(10.0)).color(morado_claro()));
+                egui::Frame::new().fill(hondo()).inner_margin(Margin::same(6)).show(ui, |ui| {
+                    egui::ScrollArea::both().id_salt("visor_img").auto_shrink([false, false]).show(ui, |ui| {
+                        // Ajustada al hueco sin ampliar por encima de su tamaño real.
+                        let (t, hueco) = (tex.size_vec2(), ui.available_size());
+                        let k = (hueco.x / t.x).min(hueco.y / t.y).min(1.0).max(0.01);
+                        ui.centered_and_justified(|ui| ui.add(egui::Image::new(tex).fit_to_exact_size(t * k)));
+                    });
+                });
+                return;
+            }
             let alto_fila = 16.0;
             egui::Frame::new().fill(hondo()).inner_margin(Margin::same(6)).show(ui, |ui| {
                 egui::ScrollArea::both().id_salt("visor").auto_shrink([false, false]).show_rows(
@@ -2589,6 +2703,7 @@ impl App {
         });
         if cerrar {
             self.visor = None;
+            self.visor_img = None;
         }
     }
 

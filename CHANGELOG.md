@@ -4,6 +4,28 @@ Todas las novedades relevantes de CAPAS. El formato sigue
 [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/)
 y el versionado [SemVer](https://semver.org/lang/es/).
 
+## [Sin publicar]
+
+### Añadido
+- **Metadatos**: lee EXIF/GPS/XMP (JPEG, PNG, WebP), la ficha de PDF, las
+  propiedades de Office/OpenDocument y las etiquetas ID3 de MP3. Cada bloque
+  guarda `metadatos.txt` y avisa si hay datos identificativos (ubicación GPS,
+  autor, nº de serie…). Botón **Metadatos** y opción `--metadatos ARCHIVO`.
+- **Copia limpia**: guarda una copia SIN metadatos (el original no se toca).
+  Sin pérdida en imágenes y MP3; en PDF y Office se vacían la ficha y las
+  propiedades y se avisa de lo que puede quedar. Botón **Copia limpia** y
+  opción `--limpiar-metadatos ARCHIVO`.
+- **Vista previa integrada**: imágenes (PNG, JPEG, GIF, WebP, BMP, ICO), hojas
+  de cálculo (xlsx, xls, xlsb, ods) como tabla, texto de Word/PowerPoint/
+  OpenDocument y de PDF, y texto plano. Solo decodifica: no ejecuta nada.
+- **Abrir fuera**: abre el bloque con la aplicación del sistema (vídeo, audio…).
+- **Guardar como ZIP**: reempaqueta un contenedor (RAR, 7z, CAB, ISO, TAR…)
+  en un ZIP estándar.
+
+### Cambiado
+- El botón que abre el archivo generado de una capa pasa a llamarse
+  **Resultado**; **Vista previa** es ahora la vista previa del propio archivo.
+
 ## [0.1.6] — 2026-11-27
 
 ### Añadido — más idiomas (中文 / Русский / Português)

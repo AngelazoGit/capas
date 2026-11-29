@@ -53,6 +53,10 @@ yaxpeax-arm = "0.5"
 yaxpeax-mips = "0.1"
 yaxpeax-arch02 = { package = "yaxpeax-arch", version = "0.2" }
 wasmprinter = "0.263"
+# Vista previa integrada: imágenes, hojas de cálculo y texto de PDF (Rust puro).
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp", "bmp", "ico"] }
+calamine = "0.38"
+pdf-extract = "0.12"
 zip = { version = "2", default-features = false, features = ["deflate", "bzip2", "aes-crypto"] }
 # Aceleración por GPU (opcional, activada por defecto): fuerza bruta ZipCrypto.
 # Se puede desactivar con --no-default-features si un target da problemas; el
