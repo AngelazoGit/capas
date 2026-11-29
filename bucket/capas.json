@@ -1,0 +1,29 @@
+{
+    "version": "0.1.7",
+    "description": "Layered file decompiler and analyzer: unpack, decompile and inspect any file offline, without running it.",
+    "homepage": "https://capas.dev",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/AngelazoGit/capas/releases/download/v0.1.7/capas.exe",
+            "hash": "c6c9b77f9a510c37b147d0bf0aa360bef706e55f1aa55ab64a9b4acccb022cb9"
+        }
+    },
+    "bin": "capas.exe",
+    "shortcuts": [
+        [
+            "capas.exe",
+            "CAPAS"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/AngelazoGit/capas"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/AngelazoGit/capas/releases/download/v$version/capas.exe"
+            }
+        }
+    }
+}

@@ -1,0 +1,31 @@
+name: Bug report
+description: Something crashes, hangs or gives a wrong result
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: CAPAS version
+      description: Shown in the window title or with `capas --version`
+      placeholder: 0.1.7
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected and what you got. Paste the log if there is one.
+    validations:
+      required: true
+  - type: textarea
+    id: file
+    attributes:
+      label: The file
+      description: The type of file (and a sample, if you can share it). Never attach anything private.

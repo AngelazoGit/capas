@@ -60,6 +60,21 @@ jobs:
           $sha = (Get-FileHash $zip -Algorithm SHA256).Hash
           "ZIP=$zip"        | Out-File -FilePath $env:GITHUB_ENV -Append
           "SHA256=$sha"     | Out-File -FilePath $env:GITHUB_ENV -Append
+      - name: Notas de la versión desde el CHANGELOG
+        shell: bash
+        run: |
+          V="${VERSION#v}"
+          {
+            awk -v v="$V" '$0 ~ "^## \\[" v "\\]" {on=1; next} on && /^## \[/ {exit} on' CHANGELOG.md
+            echo
+            echo "---"
+            echo "**[⬇ capas.exe](https://github.com/AngelazoGit/capas/releases/download/${VERSION}/capas.exe)** — portable Windows build: double-click, no install, no account, 100% offline. SmartScreen: \"More info\" → \"Run anyway\"."
+            echo
+            echo "Scoop: \`scoop bucket add capas https://github.com/AngelazoGit/capas\` then \`scoop install capas\`"
+            echo
+            echo "SHA-256 (zip): \`${SHA256}\`"
+          } > notas.md
+          cat notas.md
       - name: Release
         uses: softprops/action-gh-release@v2
         with:
@@ -72,10 +87,17 @@ jobs:
           files: |
             ${{ env.ZIP }}
             target/release/capas.exe
-          body: |
-            CAPAS ${{ env.VERSION }} — portable Windows build.
-
-            - Doble clic en `capas.exe` (no instala nada). SmartScreen: "Más información" → "Ejecutar de todas formas".
-            - 100% local, sin cuenta ni conexión. GUI + consola, inglés/español.
-
-            SHA-256 (zip): `${{ env.SHA256 }}`
+          body_path: notas.md
+      # El repo hace de "bucket" de Scoop: se actualiza versión y hash en main.
+      - name: Actualizar el manifiesto de Scoop
+        shell: bash
+        run: |
+          HASH=$(sha256sum target/release/capas.exe | cut -d' ' -f1)
+          V="${VERSION#v}"
+          git stash -u || true
+          git fetch origin main
+          git checkout -B main origin/main
+          sed -i -E "s|\"version\": \"[^\"]*\"|\"version\": \"$V\"|; s|/download/v[0-9][^/]*/capas.exe|/download/v$V/capas.exe|; s|\"hash\": \"[^\"]*\"|\"hash\": \"$HASH\"|" bucket/capas.json
+          git config user.name "angelazo"
+          git config user.email "AngelazoGit@users.noreply.github.com"
+          git diff --quiet -- bucket/capas.json || { git add bucket/capas.json; git commit -m "scoop: capas $V"; git push origin main; }

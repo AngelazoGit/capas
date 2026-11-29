@@ -1,0 +1,24 @@
+name: Format request
+description: A file CAPAS doesn't recognize or can't open
+labels: [enhancement]
+body:
+  - type: input
+    id: format
+    attributes:
+      label: Format
+      description: Extension and what produces it
+      placeholder: ".pak — Unreal Engine 4 archives"
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: What CAPAS does with it today
+      description: For example "detected as unknown" or "opens the first layer and stops".
+    validations:
+      required: true
+  - type: textarea
+    id: refs
+    attributes:
+      label: References
+      description: Format documentation, an open-source reader, or a public sample file.

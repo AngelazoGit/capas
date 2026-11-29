@@ -1,6 +1,10 @@
 # capas — take any file apart, layer by layer
 
-**by @angelazo** · [Español](README.es.md)
+**by @angelazo** · [Español](README.es.md) · [capas.dev](https://capas.dev)
+
+[![Download](https://img.shields.io/badge/⬇_Download_for_Windows-capas.exe-6d5cf5?style=for-the-badge)](https://capas.dev/capas.exe) [![Release](https://img.shields.io/github/v/release/AngelazoGit/capas?style=for-the-badge&color=6d5cf5)](https://github.com/AngelazoGit/capas/releases/latest) [![License](https://img.shields.io/badge/license-MIT-6d5cf5?style=for-the-badge)](LICENSE) [![Rust](https://img.shields.io/badge/Rust-2024-6d5cf5?style=for-the-badge)](Cargo.toml)
+
+**[⬇ Download `capas.exe`](https://capas.dev/capas.exe)** — one portable file, no install, no account. If CAPAS is useful to you, a ⭐ helps other people find it.
 
 > **See what's really inside a file.** Drop in an archive, an executable, a game
 > mod or a mystery blob and capas peels it open layer by layer — decompressing,
@@ -11,6 +15,11 @@
 
 ![capas analysis view](docs/capas-app.png)
 
+**New in 0.1.7** — read the hidden **metadata** of photos, PDFs, Office files and MP3s
+(GPS location, author, camera serial…), save a **clean copy** without it, **preview**
+images, spreadsheets and documents inside the app, and repack any archive as ZIP.
+[Full changelog](CHANGELOG.md).
+
 **Free and complete.** The whole analysis engine is free: 729 file formats across
 every platform, parallel layer extraction, confidence levels, family relations, a
 queryable SQLite index and full reports. Paid **Pro/Studio** editions add engine-bundle
@@ -19,11 +28,15 @@ understand a file.
 
 - 🧅 **Layer-by-layer** extraction and decompilation, in parallel across every core
 - 🔬 **Content-based detection** of **729 formats** in 11 categories (Windows, macOS, Linux, Android/iOS, consoles) — not just by extension
+- 🧩 **Built-in decompilers**: Java, Python `.pyc`, .NET/C# (CIL), Lua 5.4, Android DEX, WebAssembly, SPIR-V shaders, Unity IL2CPP metadata — plus x86/ARM/MIPS disassembly
+- 🔑 **Secret scanner**: API keys, private keys, JWTs and embedded passwords, always redacted
+- 🕵️ **Metadata**: see EXIF/GPS, author, software and dates in photos, PDFs, Office files and MP3s — and save a clean copy without them
+- 👁️ **Built-in preview** of images, spreadsheets, Word/PowerPoint and PDF text, plus global search across every extracted layer
 - 🏷️ **Confidence levels** (Confirmed / Compatible / Probable / Unknown) with the evidence behind each call
 - 🔗 **Family relations** + a **SQLite index** you can query and diff between versions
 - 🛡️ **Package audit** (APPROVED / QUARANTINE / REJECTED) for asset packs and mods — before a server ever loads them
 - 🎮 **Engine bundle unpacking** (Unity, Godot) — *Pro*
-- 🖥️ **GUI + console**, portable Windows `.exe`, **English/Spanish**, five masks
+- 🖥️ **GUI + console**, portable Windows `.exe`, **English, Spanish, Chinese, Russian and Portuguese**, five masks
 - 🧭 **Product UI**: sidebar (Home · Analysis · Explorer · Compare · Formats · Tools · Settings), stat cards, a three-pane analysis (layer tree · contents table · block details) and recent analyses
 - 🤖 **MCP bridge** (`capas --mcp`): let a local or cloud AI (Claude Desktop, Ollama, OpenAI clients) use CAPAS's analysis as tools — CAPAS stays offline — *Studio*. See [MCP.md](MCP.md)
 
@@ -62,6 +75,15 @@ Every file is a **block**. For each block, capas:
 
 Identical blocks (same SHA-256) are analyzed once. There are per-block and total
 limits to stop decompression bombs.
+
+## Install
+
+- **Direct download:** [capas.exe](https://capas.dev/capas.exe) (always the latest release).
+- **Scoop:**
+  ```
+  scoop bucket add capas https://github.com/AngelazoGit/capas
+  scoop install capas
+  ```
 
 ## Build
 
@@ -256,6 +278,12 @@ out/
 - The password module is for archives you are entitled to open (your own forgotten
   passwords, CTFs, authorized forensics). It works on a single file you give it, has
   an attempt cap, and does not brute-force strong crypto.
+
+## Contributing
+
+Bug reports and format requests are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
+Found a file CAPAS can't open? [Tell us which format](https://github.com/AngelazoGit/capas/issues/new?template=format_request.yml).
+Security issues: see [SECURITY.md](SECURITY.md).
 
 ## Author
 

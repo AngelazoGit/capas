@@ -2,7 +2,11 @@
 
 **por @angelazo**
 
-> 🇬🇧 English: [README.md](README.md)
+> 🇬🇧 English: [README.md](README.md) · [capas.dev/es](https://capas.dev/es/)
+
+[![Download](https://img.shields.io/badge/⬇_Descargar_para_Windows-capas.exe-6d5cf5?style=for-the-badge)](https://capas.dev/capas.exe) [![Release](https://img.shields.io/github/v/release/AngelazoGit/capas?style=for-the-badge&color=6d5cf5)](https://github.com/AngelazoGit/capas/releases/latest) [![License](https://img.shields.io/badge/license-MIT-6d5cf5?style=for-the-badge)](LICENSE) [![Rust](https://img.shields.io/badge/Rust-2024-6d5cf5?style=for-the-badge)](Cargo.toml)
+
+**[⬇ Descargar `capas.exe`](https://capas.dev/capas.exe)** — un solo archivo portable, sin instalar y sin cuenta. Si CAPAS te resulta útil, una ⭐ ayuda a que otros lo encuentren.
 
 > **Mira lo que hay de verdad dentro de un archivo.** Suéltale un comprimido, un
 > ejecutable, un mod de un juego o un binario misterioso y capas lo abre capa a
@@ -13,6 +17,11 @@
 
 ![vista de análisis de capas](docs/capas-app.png)
 
+**Nuevo en la 0.1.7** — lee los **metadatos** ocultos de fotos, PDF, documentos de Office
+y MP3 (ubicación GPS, autor, nº de serie de la cámara…), guarda una **copia limpia** sin
+ellos, **previsualiza** imágenes, hojas de cálculo y documentos dentro de la app, y
+reempaqueta cualquier contenedor como ZIP. [Historial completo](CHANGELOG.md).
+
 **Gratis y completo.** Todo el motor de análisis es gratuito: 729 formatos de
 todas las plataformas, extracción por capas en paralelo, niveles de confianza,
 relaciones de familia, un índice SQLite consultable e informes completos. Las ediciones
@@ -21,11 +30,15 @@ equipo/automatización, pero nunca te chocas con un muro solo por querer entende
 
 - 🧅 **Capa a capa**: extracción y decompilación en paralelo en todos los núcleos
 - 🔬 **Detección por contenido** de **729 formatos** en 11 categorías (Windows, macOS, Linux, Android/iOS, consolas), no solo por extensión
+- 🧩 **Decompiladores propios**: Java, Python `.pyc`, .NET/C# (CIL), Lua 5.4, Android DEX, WebAssembly, shaders SPIR-V, metadatos de Unity IL2CPP — y desensamblado x86/ARM/MIPS
+- 🔑 **Escáner de secretos**: claves API, claves privadas, JWT y contraseñas incrustadas, siempre censuradas
+- 🕵️ **Metadatos**: EXIF/GPS, autor, software y fechas de fotos, PDF, Office y MP3 — y una copia limpia sin ellos
+- 👁️ **Vista previa integrada** de imágenes, hojas de cálculo y texto de Word/PowerPoint/PDF, y búsqueda global en todas las capas
 - 🏷️ **Niveles de confianza** (Confirmado / Compatible / Probable / Desconocido) con la evidencia de cada decisión
 - 🔗 **Relaciones de familia** + **índice SQLite** que puedes consultar y comparar entre versiones
 - 🛡️ **Auditoría de paquetes** (APROBADO / CUARENTENA / RECHAZADO) para asset packs y mods, antes de que un servidor los cargue
 - 🎮 **Desempaquetado de bundles** de motor (Unity, Godot) — *Pro*
-- 🖥️ **Interfaz gráfica + consola**, `.exe` portable de Windows, **inglés/español**, cinco máscaras
+- 🖥️ **Interfaz gráfica + consola**, `.exe` portable de Windows, **inglés, español, chino, ruso y portugués**, cinco máscaras
 - 🧭 **Interfaz de producto**: barra lateral (Inicio · Análisis · Explorador · Comparar · Formatos · Herramientas · Ajustes), tarjetas de estado, análisis en tres paneles (árbol de capas · tabla de contenido · ficha del bloque) y análisis recientes
 - 🤖 **Puente MCP** (`capas --mcp`): deja que una IA local o en la nube (Claude Desktop, Ollama, clientes con OpenAI) use el análisis de CAPAS como herramientas — CAPAS sigue sin conexión — *Studio*. Ver [MCP.md](MCP.md)
 
