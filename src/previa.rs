@@ -16,7 +16,9 @@ pub enum Previa {
     Nada,
 }
 
-const MAX_ARCHIVO: u64 = 128 << 20;
+// shortcut: la vista previa se genera en el hilo de la interfaz, así que el tope es bajo;
+// subirlo cuando se genere en un hilo aparte.
+const MAX_ARCHIVO: u64 = 64 << 20;
 const MAX_LADO: u32 = 4096; // por encima se reduce: límite habitual de textura
 const MAX_FILAS: usize = 2000;
 const MAX_COLS: usize = 40;
@@ -24,7 +26,7 @@ const MAX_CELDA: usize = 28;
 
 pub fn generar(ruta: &Path) -> Previa {
     match std::fs::metadata(ruta) {
-        Ok(md) if md.len() > MAX_ARCHIVO => return Previa::Texto(vec![tr("File too large for the built-in preview (over 128 MiB). Use “Open externally”.", "Archivo demasiado grande para la vista previa integrada (más de 128 MiB). Usa «Abrir fuera».").into()]),
+        Ok(md) if md.len() > MAX_ARCHIVO => return Previa::Texto(vec![tr("File too large for the built-in preview (over 64 MiB). Use “Open externally”.", "Archivo demasiado grande para la vista previa integrada (más de 64 MiB). Usa «Abrir fuera».").into()]),
         Err(e) => return Previa::Texto(vec![tfmt(tr("could not read: {}", "no se pudo leer: {}"), &[e.to_string()])]),
         _ => {}
     }

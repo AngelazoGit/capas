@@ -4,7 +4,7 @@ Todas las novedades relevantes de CAPAS. El formato sigue
 [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/)
 y el versionado [SemVer](https://semver.org/lang/es/).
 
-## [Sin publicar]
+## [0.1.7] — 2026-11-29
 
 ### Añadido
 - **Metadatos**: lee EXIF/GPS/XMP (JPEG, PNG, WebP), la ficha de PDF, las
@@ -21,6 +21,11 @@ y el versionado [SemVer](https://semver.org/lang/es/).
 - **Abrir fuera**: abre el bloque con la aplicación del sistema (vídeo, audio…).
 - **Guardar como ZIP**: reempaqueta un contenedor (RAR, 7z, CAB, ISO, TAR…)
   en un ZIP estándar.
+
+### Seguridad
+- **Abrir fuera** solo lanza formatos de datos conocidos (imagen, audio, vídeo,
+  PDF, documentos); para ejecutables, scripts y accesos directos abre su
+  carpeta en vez de ejecutarlos.
 
 ### Cambiado
 - El botón que abre el archivo generado de una capa pasa a llamarse

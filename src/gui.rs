@@ -2061,10 +2061,23 @@ impl App {
                     self.guardar_copia_limpia(ahora, &ruta, &titulo);
                 }
                 if ui.add(boton_sec(tr("Open externally", "Abrir fuera")))
-                    .on_hover_text(tr("Open this file with your system's default app (video, audio and anything the built-in preview doesn't cover). Only do this with files you trust.", "Abre este archivo con la aplicación por defecto del sistema (vídeo, audio y todo lo que la vista previa integrada no cubre). Hazlo solo con archivos de confianza."))
+                    .on_hover_text(tr("Open this file with your system's default app (video, audio, documents). Anything that could run — programs, scripts, shortcuts — is never launched: its folder is shown instead.", "Abre este archivo con la aplicación por defecto del sistema (vídeo, audio, documentos). Lo que podría ejecutarse — programas, scripts, accesos directos — nunca se lanza: se muestra su carpeta."))
                     .clicked()
                 {
-                    abrir_en_sistema(&n.ruta_fisica);
+                    // CAPAS nunca ejecuta lo que lee: solo se abren directamente formatos de
+                    // datos conocidos; para el resto (ejecutables, scripts, accesos directos…)
+                    // se muestra su carpeta y decide el usuario.
+                    const SEGUROS: &[&str] = &["png", "jpg", "jpeg", "gif", "webp", "bmp", "ico", "tif", "tiff", "mp3", "wav", "ogg", "flac", "m4a", "opus",
+                        "mp4", "mkv", "avi", "mov", "webm", "pdf", "txt", "md", "csv", "json", "xml", "docx", "xlsx", "pptx", "odt", "ods", "odp"];
+                    let ext = n.ruta_fisica.extension().and_then(|e| e.to_str()).unwrap_or("").to_ascii_lowercase();
+                    if SEGUROS.contains(&ext.as_str()) {
+                        abrir_en_sistema(&n.ruta_fisica);
+                    } else {
+                        if let Some(dir) = n.ruta_fisica.parent() {
+                            abrir_en_sistema(dir);
+                        }
+                        self.log(ahora, tr("Not a plain media/document file: its folder was opened instead of running it.", "No es un archivo de medios/documento: se ha abierto su carpeta en lugar de ejecutarlo.").into(), naranja());
+                    }
                 }
                 if n.tipo.es_contenedor() && n.hijos.iter().any(|h| h.ruta_fisica.is_file()) {
                     if ui.add(boton_sec(tr("Save as ZIP", "Guardar como ZIP")))

@@ -87,7 +87,7 @@ pub fn limpiar(d: &[u8]) -> Option<(Vec<u8>, &'static str)> {
         pdf_limpiar(d).map(|v| (v, tr("Info record and XMP packet blanked. Metadata inside embedded images, attachments or compressed objects may remain.", "Ficha Info y paquete XMP vaciados. Pueden quedar metadatos dentro de imágenes incrustadas, adjuntos u objetos comprimidos.")))
     } else if d.starts_with(b"PK\x03\x04") {
         office_limpiar(d).map(|v| (v, tr("Document properties emptied. Comment and tracked-change authors inside the document, and metadata of embedded images, may remain.", "Propiedades del documento vaciadas. Pueden quedar autores de comentarios y de control de cambios dentro del documento, y metadatos de imágenes incrustadas.")))
-    } else if d.starts_with(b"ID3") || (d.len() > 128 && &d[d.len() - 128..d.len() - 125] == b"TAG") {
+    } else if d.starts_with(b"ID3") || (d.len() > 128 && &d[d.len() - 128..d.len() - 125] == b"TAG" && d[0] == 0xFF) {
         id3_limpiar(d).map(|v| (v, sin_perdida))
     } else {
         None
@@ -351,7 +351,11 @@ fn riff(d: &[u8]) -> Vec<([u8; 4], Range<usize>)> {
 }
 fn webp_limpiar(d: &[u8]) -> Option<Vec<u8>> {
     let mut o = d[..12].to_vec();
-    for (id, r) in riff(d) {
+    let trozos = riff(d);
+    if trozos.last().is_none_or(|(_, r)| r.end + (r.len() & 1) < d.len()) {
+        return None; // truncado o raro: copiarlo a medias perdería datos
+    }
+    for (id, r) in trozos {
         if matches!(&id, b"EXIF" | b"XMP ") {
             continue;
         }
@@ -526,6 +530,9 @@ fn pdf_leer(d: &[u8], out: &mut Vec<Meta>) {
     }
 }
 fn pdf_limpiar(d: &[u8]) -> Option<Vec<u8>> {
+    if buscar(d, b"/Encrypt", d.len().saturating_sub(4096)).is_some() {
+        return None; // cifrado: las cadenas son texto cifrado, pisarlas lo rompería
+    }
     // Se escribe encima sin mover ni un byte: las tablas de referencias siguen valiendo.
     let mut o = d.to_vec();
     for (_, _, _, r, hex) in pdf_info(d) {
@@ -575,13 +582,15 @@ fn office_leer(d: &[u8], out: &mut Vec<Meta>) {
 }
 fn office_limpiar(d: &[u8]) -> Option<Vec<u8>> {
     let mut z = zip::ZipArchive::new(Cursor::new(d)).ok()?;
-    if !OFFICE.iter().any(|(n, _)| z.index_for_name(n).is_some()) || z.len() > 20_000 {
+    let odf = z.index_for_name("mimetype").is_some();
+    let toca = |n: &str| OFFICE.iter().find(|(o, _)| *o == n && (odf || n != "meta.xml"));
+    if !z.file_names().any(|n| toca(n).is_some()) || z.len() > 20_000 {
         return None; // un ZIP cualquiera (apk, jar…): no es un documento
     }
     let mut w = zip::ZipWriter::new(Cursor::new(Vec::new()));
     for i in 0..z.len() {
         let f = z.by_index_raw(i).ok()?;
-        match OFFICE.iter().find(|(n, _)| *n == f.name()) {
+        match toca(f.name()) {
             Some((n, vacio)) => {
                 drop(f);
                 w.start_file(*n, zip::write::SimpleFileOptions::default()).ok()?;
@@ -688,6 +697,19 @@ mod pruebas {
         d.extend([b"TAG".to_vec(), vec![0; 125]].concat());
         assert!(leer(&d).iter().any(|x| x.valor == "Ana"));
         assert_eq!(limpiar(&d).unwrap().0, vec![0xFF, 0xFB, 1, 2]);
+    }
+
+    #[test]
+    fn no_toca_lo_que_no_debe() {
+        // ZIP cualquiera con un meta.xml (no es OpenDocument: no lleva "mimetype")
+        let mut w = zip::ZipWriter::new(Cursor::new(Vec::new()));
+        w.start_file("meta.xml", zip::write::SimpleFileOptions::default()).unwrap();
+        w.write_all(b"<datos-del-juego/>").unwrap();
+        assert!(limpiar(&w.finish().unwrap().into_inner()).is_none());
+        // WebP truncado, PDF cifrado y binario que acaba en "TAG…"
+        assert!(limpiar(b"RIFF\x20\0\0\0WEBPEXIF\x04\0\0\0abcdVP8 \xff\0\0\0xx").is_none());
+        assert!(limpiar(b"%PDF-1.4\n1 0 obj << /Author (Ana) >> endobj trailer << /Info 1 0 R /Encrypt 2 0 R >>").is_none());
+        assert!(limpiar(&[vec![1u8; 200], b"TAG".to_vec(), vec![0; 125]].concat()).is_none());
     }
 
     #[test]
