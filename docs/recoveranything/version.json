@@ -1,9 +1,9 @@
 {
   "beta": {
-    "version": "1.0.0-beta.4",
+    "version": "1.0.0-beta.5",
     "fecha": "2026-12-01",
-    "notas_es": "Cada disco muestra sus letras de unidad y el análisis dice qué disco está leyendo. Mapa del disco más claro en modo claro. En Windows, el programa lleva ficha de versión.",
-    "notas_en": "Each disk shows its drive letters and the scan says which disk it is reading. Clearer disk map in light mode. On Windows the program now carries version details.",
+    "notas_es": "«Detener» corta en uno o dos segundos en cualquier fase y conserva lo encontrado hasta ese momento.",
+    "notas_en": "“Stop” now takes effect within a second or two in any phase and keeps what was found so far.",
     "descarga": null
   }
 }
