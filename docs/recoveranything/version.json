@@ -1,9 +1,9 @@
 {
   "beta": {
-    "version": "1.0.0-beta.2",
+    "version": "1.0.0-beta.3",
     "fecha": "2026-12-01",
-    "notas_es": "Nueva pantalla Borrar: borrado seguro de un disco para venderlo o regalarlo (varios métodos con tiempo estimado, aviso y cuenta atrás).",
-    "notas_en": "New Wipe screen: secure erase of a whole disk before selling or giving it away (several methods with estimated time, warning and countdown).",
+    "notas_es": "Aspecto renovado: modo claro y oscuro (o el del sistema), letra más legible y un mapa del disco al recuperar y al borrar.",
+    "notas_en": "Refreshed look: light and dark mode (or the system's), a more legible typeface and a disk map while recovering and wiping.",
     "descarga": null
   }
 }
