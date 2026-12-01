@@ -1,9 +1,9 @@
 {
   "beta": {
-    "version": "1.0.0-beta.3",
+    "version": "1.0.0-beta.4",
     "fecha": "2026-12-01",
-    "notas_es": "Aspecto renovado: modo claro y oscuro (o el del sistema), letra más legible y un mapa del disco al recuperar y al borrar.",
-    "notas_en": "Refreshed look: light and dark mode (or the system's), a more legible typeface and a disk map while recovering and wiping.",
+    "notas_es": "Cada disco muestra sus letras de unidad y el análisis dice qué disco está leyendo. Mapa del disco más claro en modo claro. En Windows, el programa lleva ficha de versión.",
+    "notas_en": "Each disk shows its drive letters and the scan says which disk it is reading. Clearer disk map in light mode. On Windows the program now carries version details.",
     "descarga": null
   }
 }
