@@ -26,6 +26,10 @@
 # comodines que lo cubran. "clave" redirige a /recoveranything/api/recuperar,
 # que es del Worker (destino relativo: no lo intercepta ninguna regla de aqui).
 # ---------------------------------------------------------------------------
+# El aviso legal es de todo capas.dev (docs/aviso-legal/).
+/recoveranything/aviso-legal      /aviso-legal/                     301
+/es/recoveranything/aviso-legal   /es/aviso-legal/                  301
+
 /recoveranything/comprar            /recoveranything/pro/             302
 /recoveranything/comprar-tecnico    /recoveranything/pro/?plan=tecnico 302
 /es/recoveranything/comprar         /es/recoveranything/pro/          302

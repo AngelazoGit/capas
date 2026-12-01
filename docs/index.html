@@ -104,9 +104,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @media(min-width:760px){.wordmark .st{display:block}}
 .bar nav{margin-left:auto;display:flex;gap:.9rem;align-items:center}
 .bar nav a.nl{font-family:"IBM Plex Mono",monospace;font-size:.76rem;color:var(--slate);text-decoration:none;letter-spacing:.03em}
+.bar nav a.nl{white-space:nowrap}
 .bar nav a.nl:hover{color:var(--ink)}
 .nl{display:none}
 @media(min-width:880px){.nl{display:inline}}
+.bar nav a.nl.nl-ra{display:inline;color:var(--green-ink);font-weight:600}
+@media(max-width:560px){.bar nav{gap:.6rem}.bar nav a.nl.nl-ra{font-size:.7rem}.bar nav .btn{display:none}}
 .tbtn{background:none;border:1px solid var(--border-2);color:var(--slate);height:30px;padding:0 .5rem;min-width:30px;cursor:pointer;font-family:"IBM Plex Mono",monospace;font-size:.72rem;display:inline-flex;align-items:center;justify-content:center;gap:.15rem}
 .tbtn:hover{color:var(--ink);border-color:var(--green)}
 .lang span{color:var(--faint)}
@@ -242,6 +245,7 @@ summary{font-family:"Inter",sans-serif;font-weight:700}
       <a class="nl" href="#news" data-es="NOVEDADES">WHAT'S NEW</a>
       <a class="nl" href="#pricing" data-es="EDICIONES">EDITIONS</a>
       <a class="nl" href="https://github.com/AngelazoGit/capas" data-es="CÓDIGO">SOURCE</a>
+      <a class="nl nl-ra" href="/recoveranything/">RecoverAnything</a>
       <button class="tbtn lang" id="langBtn" title="English / Español"><span data-l="en" class="on">EN</span>/<span data-l="es">ES</span></button>
       <button class="tbtn" id="themeBtn" aria-label="Toggle theme" title="Light / Dark">◐</button>
       <a class="btn btn-pri btn-sm" href="https://capas.dev/capas.exe" data-es="Descargar">Download</a>
@@ -505,7 +509,7 @@ summary{font-family:"Inter",sans-serif;font-weight:700}
 <footer>
   <div class="wrap">
     <span data-es-html="CAPAS — por <a href=&quot;https://github.com/AngelazoGit&quot;>@angelazo</a> · núcleo MIT">CAPAS — by <a href="https://github.com/AngelazoGit">@angelazo</a> · MIT core</span>
-    <span><a href="https://github.com/AngelazoGit/capas">github.com/AngelazoGit/capas</a></span>
+    <span><a href="/terminos/" data-es="Términos de venta">Sales terms</a> · <a href="/aviso-legal/" data-es="Aviso legal">Legal notice</a> · <a href="https://github.com/AngelazoGit/capas">github.com/AngelazoGit/capas</a></span>
   </div>
 </footer>
 

@@ -69,9 +69,14 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @media(min-width:760px){.wordmark .st{display:block}}
 .bar nav{margin-left:auto;display:flex;gap:.9rem;align-items:center}
 .bar nav a.nl{font-family:"IBM Plex Mono",monospace;font-size:.76rem;color:var(--slate);text-decoration:none;letter-spacing:.03em}
+.bar nav a.nl{white-space:nowrap}
 .bar nav a.nl:hover{color:var(--ink)}
 .nl{display:none}
 @media(min-width:880px){.nl{display:inline}}
+.bar nav a.nl.nl-x{display:inline}
+.bar nav a.nl.nl-x:first-child{margin-left:.5rem}
+@media(max-width:559px){.bar nav a.nl.nl-tab{display:none}}
+.bar nav a.nl[aria-current]{color:var(--green-ink);font-weight:600;border-bottom:2px solid var(--green-ink);padding-bottom:2px}
 .tbtn{background:none;border:1px solid var(--border-2);color:var(--slate);height:30px;padding:0 .5rem;min-width:30px;cursor:pointer;font-family:"IBM Plex Mono",monospace;font-size:.72rem;display:inline-flex;align-items:center;justify-content:center;gap:.15rem}
 .tbtn:hover{color:var(--ink);border-color:var(--green)}
 .lang span{color:var(--faint)}
@@ -279,8 +284,8 @@ section[id]{scroll-margin-top:64px}
 .dl{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
 @media(max-width:560px){
   .bar nav .btn{display:none}
-  .wordmark .nm{font-size:.95rem}
+  .wordmark .nm{font-size:.86rem}
   .wordmark svg{width:24px;height:24px}
-  .bar .wrap{gap:.4rem}
+  .bar .wrap{gap:.7rem}
   .bar nav{gap:.5rem;margin-left:auto}
 }

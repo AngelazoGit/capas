@@ -32,7 +32,8 @@
   <div class="wrap">
     <a class="wordmark" href="/es/recoveranything/" aria-label="RecoverAnything"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12.5" fill="none" stroke="#7c6cff" stroke-width="2.6" stroke-dasharray="58 21" stroke-linecap="round"/><path d="M11 9.5h7l4 4V23H11z" fill="#6d5cf5"/><path d="M18 9.5v4h4" fill="#a99bff"/><path d="M27 6l-.6 4.4-4.4-.6" fill="none" stroke="#7c6cff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nm">RECOVER<b>ANYTHING</b></span></a>
     <nav aria-label="Principal">
-      <a class="nl" href="/es/recoveranything/">← RecoverAnything</a>
+      <a class="nl nl-x" href="/es/">CAPAS</a>
+      <a class="nl nl-x nl-tab" href="/es/recoveranything/" aria-current="page">RecoverAnything</a>
       <a class="tbtn lang" href="/recoveranything/privacidad/" hreflang="en" lang="en" title="English" aria-label="English"><span>EN</span>/<span class="on">ES</span></a>
       <button class="tbtn" id="themeBtn" type="button" aria-label="Cambiar tema claro/oscuro" title="Cambiar tema claro/oscuro">◐</button>
       <a class="btn btn-pri btn-sm" href="/es/recoveranything/#download">Descargar</a>
@@ -41,13 +42,13 @@
 </header>
 <main id="main">
 <div class="wrap doc">
-<div class="banner" role="note"><b>Plantilla pendiente de revisión.</b> Este texto es un borrador que el autor y un abogado deben revisar antes de que tenga efecto legal. Los datos entre corchetes están pendientes.</div>
+<div class="banner" role="note"><b>Plantilla pendiente de revisión.</b> Este texto es un borrador que el autor y un abogado deben revisar antes de que tenga efecto legal.</div>
 <h1>Política de privacidad de RecoverAnything</h1>
-<p>Versión 1.1 · Última actualización: <span class="pending">[fecha de publicación]</span></p>
+<p>Versión 1.1 · Última actualización: 1 de diciembre de 2026</p>
 <h2>Resumen</h2>
 <ul><li><strong>El programa no envía nada a ningún sitio.</strong> No tiene telemetría, estadísticas, anuncios, cuentas ni comprobación de actualizaciones.</li><li>Tus archivos y discos <strong>no salen de tu equipo</strong>, salvo que tú conectes un asistente de IA (ver más abajo).</li><li>Para comprar se usan <strong>Stripe</strong> (el pago) y el correo (la clave). La lista de espera de la web guarda tu correo solo si lo pides y lo confirmas.</li></ul>
 <h2>Responsable</h2>
-<p><span class="pending">[Nombre y apellidos o razón social, NIF y dirección del titular]</span> («el autor»), que publica RecoverAnything como @angelazo. Contacto: <strong>recoveranything@capas.dev</strong>.</p>
+<p><strong>@angelazo</strong> (titular de capas.dev, persona física) («el autor»). Contacto: <strong>recoveranything@capas.dev</strong>.</p>
 <h2>1. El programa</h2>
 <h3>Conexiones a la red</h3>
 <p>RecoverAnything <strong>no se conecta a Internet por sí mismo</strong>. Las únicas excepciones las inicias tú:</p>
@@ -63,13 +64,13 @@
 <p>Mientras la compra no esté abierta, puedes apuntarte a una lista de espera en la web.</p>
 <ul><li><strong>Datos:</strong> correo electrónico, plan de interés (Pro o Técnico), idioma y fechas (alta y confirmación).</li><li><strong>Finalidad:</strong> avisarte cuando se abra la compra. Nada más.</li><li><strong>Base jurídica:</strong> tu <strong>consentimiento</strong> (art. 6.1.a RGPD), con <strong>doble confirmación</strong>: recibes un correo y solo quedas apuntado si pulsas el enlace.</li><li><strong>Conservación:</strong> hasta que te des de baja o, como máximo, <strong>12 meses después del lanzamiento</strong>.</li><li><strong>Baja en un clic:</strong> cada correo lleva un enlace de baja; también puedes pedirla a recoveranything@capas.dev.</li><li><strong>Encargados del tratamiento:</strong> <strong>Cloudflare</strong> (almacenamiento en Workers KV) y <strong>Resend</strong> (envío de correos).</li></ul>
 <h2>3. La compra</h2>
-<ul><li><strong>Stripe</strong> procesa el pago (los datos de la tarjeta los recibe Stripe; el autor no los ve). Si Stripe actúa como vendedor (<em>merchant of record</em>), es además responsable de los datos de la compraventa. Política de Stripe: <a href="https://stripe.com/privacy">https://stripe.com/privacy</a>.</li><li><strong>Datos del comprador:</strong> correo, número de pedido (<code>pi_…</code>), producto, plan e importe, y los datos de facturación que gestione Stripe.</li><li><strong>Finalidad:</strong> <strong>entregarte la clave</strong> y poder <strong>volver a mandártela</strong>, atender reembolsos y soporte y cumplir las obligaciones fiscales y contables.</li><li><strong>Base jurídica:</strong> la <strong>ejecución del contrato</strong> (art. 6.1.b RGPD) y las <strong>obligaciones legales</strong> (art. 6.1.c).</li><li><strong>Conservación:</strong> mientras dure la relación y después los plazos de la normativa fiscal y mercantil (<strong>entre 4 y 6 años</strong>).</li><li><strong>Encargados del tratamiento:</strong> <strong>Stripe</strong>, <strong>Cloudflare</strong> (Workers y Email Routing) y <strong>Resend</strong> (correo desde una dirección de capas.dev). La clave se genera de forma determinista, <strong>sin base de datos de clientes</strong>. Estos proveedores pueden guardar registros técnicos durante un tiempo limitado. <span class="pending">[Completar con sus políticas.]</span></li></ul>
+<ul><li><strong>Stripe</strong> procesa el pago (los datos de la tarjeta los recibe Stripe; el autor no los ve). Si Stripe actúa como vendedor (<em>merchant of record</em>), es además responsable de los datos de la compraventa. Política de Stripe: <a href="https://stripe.com/privacy">https://stripe.com/privacy</a>.</li><li><strong>Datos del comprador:</strong> correo, número de pedido (<code>pi_…</code>), producto, plan e importe, y los datos de facturación que gestione Stripe.</li><li><strong>Finalidad:</strong> <strong>entregarte la clave</strong> y poder <strong>volver a mandártela</strong>, atender reembolsos y soporte y cumplir las obligaciones fiscales y contables.</li><li><strong>Base jurídica:</strong> la <strong>ejecución del contrato</strong> (art. 6.1.b RGPD) y las <strong>obligaciones legales</strong> (art. 6.1.c).</li><li><strong>Conservación:</strong> mientras dure la relación y después los plazos de la normativa fiscal y mercantil (<strong>entre 4 y 6 años</strong>).</li><li><strong>Encargados del tratamiento:</strong> <strong>Stripe</strong>, <strong>Cloudflare</strong> (Workers y Email Routing) y <strong>Resend</strong> (correo desde una dirección de capas.dev). La clave se genera de forma determinista, <strong>sin base de datos de clientes</strong>. Estos proveedores pueden guardar registros técnicos durante un tiempo limitado.</li></ul>
 <h2>4. Transferencias internacionales</h2>
 <p>Stripe, Cloudflare y Resend pueden tratar datos en <strong>Estados Unidos</strong>. Se apoyan en el <strong>Marco de Privacidad de Datos UE-EE. UU.</strong> (<em>EU-US Data Privacy Framework</em>) o, en su defecto, en las <strong>cláusulas contractuales tipo</strong> de la Comisión Europea.</p>
 <h2>5. Soporte</h2>
 <p>Si escribes a recoveranything@capas.dev, el mensaje se reenvía (Cloudflare Email Routing) al buzón del autor. Se usa solo para contestarte y se conserva lo necesario para atenderte. Si adjuntas un informe de fallo o archivos, los envías tú y solo se usan para resolver el problema.</p>
 <h2>6. La web</h2>
-<p>La web <a href="https://capas.dev/recoveranything/">https://capas.dev/recoveranything/</a> forma parte de capas.dev y tiene su propia información sobre privacidad y cookies. <span class="pending">[Enlazar o completar.]</span></p>
+<p>La web <a href="https://capas.dev/recoveranything/">https://capas.dev/recoveranything/</a> forma parte de capas.dev y tiene su propia información sobre privacidad y cookies.</p>
 <h2>7. Tus derechos</h2>
 <p>Puedes pedir acceso, rectificación, supresión, oposición, limitación y portabilidad de tus datos escribiendo a recoveranything@capas.dev, y reclamar ante la <strong>Agencia Española de Protección de Datos</strong> (AEPD, <a href="https://www.aepd.es">https://www.aepd.es</a>) o la autoridad de tu país. Borrar tus datos de compra no anula tu licencia, pero puede impedir que se te vuelva a mandar la clave.</p>
 <h2>8. Cambios</h2>
@@ -82,7 +83,8 @@
       <a href="/es/recoveranything/terminos/">Términos</a>
       <a href="/es/recoveranything/privacidad/">Privacidad</a>
       <a href="/es/recoveranything/reembolsos/">Reembolsos</a>
-      <a href="/es/recoveranything/aviso-legal/">Aviso legal</a>
+      <a href="/es/terminos/">Términos de venta</a>
+      <a href="/es/aviso-legal/">Aviso legal</a>
       <a href="/es/recoveranything/terceros/">Licencias de terceros</a>
       <a href="mailto:recoveranything@capas.dev">recoveranything@capas.dev</a>
       <a href="/es/">CAPAS</a>
