@@ -47,13 +47,13 @@
 <h1>RecoverAnything Privacy Policy</h1>
 <p>Version 1.1 · Last updated: 1 December 2026</p>
 <h2>Summary</h2>
-<ul><li><strong>The program sends nothing anywhere.</strong> No telemetry, statistics, ads, accounts or update checks.</li><li>Your files and disks <strong>never leave your computer</strong>, unless you connect an AI assistant (see below).</li><li>Buying uses <strong>Stripe</strong> (payment) and email (the key). The website's waiting list stores your email only if you ask and confirm.</li></ul>
+<ul><li><strong>The program sends nothing anywhere.</strong> No telemetry, statistics, ads or accounts, and it never checks for updates by itself (only if you press &quot;Check for updates&quot;: see below).</li><li>Your files and disks <strong>never leave your computer</strong>, unless you connect an AI assistant (see below).</li><li>Buying uses <strong>Stripe</strong> (payment) and email (the key). The website's waiting list stores your email only if you ask and confirm.</li></ul>
 <h2>Controller</h2>
 <p><strong>@angelazo</strong> (owner of capas.dev, an individual) (&quot;the author&quot;). Contact: <strong>recoveranything@capas.dev</strong>.</p>
 <h2>1. The program</h2>
 <h3>Network connections</h3>
 <p>RecoverAnything <strong>does not connect to the Internet on its own</strong>. The only exceptions are started by you:</p>
-<ul><li>When you click a link or a button to buy, recover your key, visit the website, read the legal texts or download tools, the program asks the system to open it in <strong>your browser</strong> (or your email program, for the support address). From then on, that website's policy applies.</li><li>The optional MCP server over HTTP (<code>RecoverAnything mcp --http</code>) listens <strong>only on this computer</strong> (127.0.0.1 or ::1) and requires a token; it does not accept connections from other computers. The normal way (stdio) opens no port.</li></ul>
+<ul><li>When you press <strong>&quot;Check for updates&quot;</strong> (Settings → About, or the <code>RecoverAnything actualizaciones</code> command), the program makes <strong>a single HTTPS request</strong> to <code>capas.dev/recoveranything/version.json</code> using your system's <code>curl</code> and compares the version. It sends no data of yours beyond what any web request carries (your IP address and curl's user agent), it downloads and installs nothing, and it never repeats by itself.</li><li>When you click a link or a button to buy, recover your key, visit the website, read the legal texts or download tools, the program asks the system to open it in <strong>your browser</strong> (or your email program, for the support address). From then on, that website's policy applies.</li><li>The optional MCP server over HTTP (<code>RecoverAnything mcp --http</code>) listens <strong>only on this computer</strong> (127.0.0.1 or ::1) and requires a token; it does not accept connections from other computers. The normal way (stdio) opens no port.</li></ul>
 <p>The license key is checked <strong>offline</strong>.</p>
 <h3>What it stores on your computer</h3>
 <p>None of this is sent anywhere:</p>
