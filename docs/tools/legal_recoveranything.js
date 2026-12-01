@@ -162,7 +162,7 @@ const MARK = '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16
 
 const L = {
   en: {
-    pre: '', alt: 'es', home: '← RecoverAnything', dl: 'Download', skip: 'Skip to content', theme: 'Toggle light/dark theme',
+    pre: '', alt: 'es', home: '← RecoverAnything', nav: 'Main', dl: 'Download', skip: 'Skip to content', theme: 'Toggle light/dark theme',
     terms: 'Terms', privacy: 'Privacy', refunds: 'Refunds', notice: 'Legal notice', third: 'Third-party licenses',
     copy: '© 2026 @angelazo · All rights reserved', other: 'Leer en español',
     banner: '<b>Template pending review.</b> This text is a draft that the author and a lawyer must review before it takes legal effect. Details in brackets are pending.',
@@ -171,7 +171,7 @@ const L = {
       terceros: ['Third-party licenses', 'Open-source libraries included in RecoverAnything and their licenses.'] },
   },
   es: {
-    pre: '/es', alt: 'en', home: '← RecoverAnything', dl: 'Descargar', skip: 'Saltar al contenido', theme: 'Cambiar tema claro/oscuro',
+    pre: '/es', alt: 'en', home: '← RecoverAnything', nav: 'Principal', dl: 'Descargar', skip: 'Saltar al contenido', theme: 'Cambiar tema claro/oscuro',
     terms: 'Términos', privacy: 'Privacidad', refunds: 'Reembolsos', notice: 'Aviso legal', third: 'Licencias de terceros',
     copy: '© 2026 @angelazo · Todos los derechos reservados', other: 'Read in English',
     banner: '<b>Plantilla pendiente de revisión.</b> Este texto es un borrador que el autor y un abogado deben revisar antes de que tenga efecto legal. Los datos entre corchetes están pendientes.',
@@ -219,7 +219,7 @@ ${PENDIENTE_REVISION ? '<meta name="robots" content="noindex,follow">\n' : ''}<l
 <header class="bar">
   <div class="wrap">
     <a class="wordmark" href="${t.pre}/recoveranything/" aria-label="RecoverAnything">${MARK}<span class="nm">RECOVER<b>ANYTHING</b></span></a>
-    <nav aria-label="Main">
+    <nav aria-label="${t.nav}">
       <a class="nl" href="${t.pre}/recoveranything/">${t.home}</a>
       <a class="tbtn lang" href="${o.pre}${p}" hreflang="${o === L.es ? 'es' : 'en'}" lang="${o === L.es ? 'es' : 'en'}" title="${lang === 'en' ? 'Español' : 'English'}" aria-label="${lang === 'en' ? 'Español' : 'English'}"><span${lang === 'en' ? ' class="on"' : ''}>EN</span>/<span${lang === 'es' ? ' class="on"' : ''}>ES</span></a>
       <button class="tbtn" id="themeBtn" type="button" aria-label="${t.theme}" title="${t.theme}">◐</button>
