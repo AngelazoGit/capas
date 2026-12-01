@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Política de privacidad — RecoverAnything</title>
+<meta name="description" content="Cómo tratan tus datos RecoverAnything y su web.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://capas.dev/es/recoveranything/privacidad/">
+<meta name="theme-color" content="#6d5cf5">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CAPAS">
+<meta property="og:title" content="Política de privacidad — RecoverAnything">
+<meta property="og:description" content="Cómo tratan tus datos RecoverAnything y su web.">
+<meta property="og:url" content="https://capas.dev/es/recoveranything/privacidad/">
+<meta property="og:image" content="https://capas.dev/recoveranything/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://capas.dev/recoveranything/privacidad/">
+<link rel="alternate" hreflang="es" href="https://capas.dev/es/recoveranything/privacidad/">
+<link rel="alternate" hreflang="x-default" href="https://capas.dev/recoveranything/privacidad/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/recoveranything/ra.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="wordmark" href="/es/recoveranything/" aria-label="RecoverAnything"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12.5" fill="none" stroke="#7c6cff" stroke-width="2.6" stroke-dasharray="58 21" stroke-linecap="round"/><path d="M11 9.5h7l4 4V23H11z" fill="#6d5cf5"/><path d="M18 9.5v4h4" fill="#a99bff"/><path d="M27 6l-.6 4.4-4.4-.6" fill="none" stroke="#7c6cff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nm">RECOVER<b>ANYTHING</b></span></a>
+    <nav aria-label="Main">
+      <a class="nl" href="/es/recoveranything/">← RecoverAnything</a>
+      <a class="tbtn lang" href="/recoveranything/privacidad/" hreflang="en" lang="en" title="English" aria-label="English"><span>EN</span>/<span class="on">ES</span></a>
+      <button class="tbtn" id="themeBtn" type="button" aria-label="Cambiar tema claro/oscuro" title="Cambiar tema claro/oscuro">◐</button>
+      <a class="btn btn-pri btn-sm" href="/es/recoveranything/#download">Descargar</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap doc">
+<div class="banner" role="note"><b>Plantilla pendiente de revisión.</b> Este texto es un borrador que el autor y un abogado deben revisar antes de que tenga efecto legal. Los datos entre corchetes están pendientes.</div>
+<h1>Política de privacidad de RecoverAnything</h1>
+<p>Versión 1.1 · Última actualización: <span class="pending">[fecha de publicación]</span></p>
+<h2>Resumen</h2>
+<ul><li><strong>El programa no envía nada a ningún sitio.</strong> No tiene telemetría, estadísticas, anuncios, cuentas ni comprobación de actualizaciones.</li><li>Tus archivos y discos <strong>no salen de tu equipo</strong>, salvo que tú conectes un asistente de IA (ver más abajo).</li><li>Para comprar se usan <strong>Stripe</strong> (el pago) y el correo (la clave). La lista de espera de la web guarda tu correo solo si lo pides y lo confirmas.</li></ul>
+<h2>Responsable</h2>
+<p><span class="pending">[Nombre y apellidos o razón social, NIF y dirección del titular]</span> («el autor»), que publica RecoverAnything como @angelazo. Contacto: <strong>recoveranything@capas.dev</strong>.</p>
+<h2>1. El programa</h2>
+<h3>Conexiones a la red</h3>
+<p>RecoverAnything <strong>no se conecta a Internet por sí mismo</strong>. Las únicas excepciones las inicias tú:</p>
+<ul><li>Al pulsar un enlace o un botón de compra, de recuperar la clave, de la web, de los textos legales o de descargar herramientas, el programa pide al sistema que lo abra en <strong>tu navegador</strong> (o en tu programa de correo, para la dirección de soporte). Desde ese momento se aplica la política de esa web.</li><li>El servidor MCP opcional por HTTP (<code>RecoverAnything mcp --http</code>) escucha <strong>solo en este equipo</strong> (127.0.0.1 o ::1) y exige un token; no acepta conexiones de otros equipos. Por la vía normal (stdio) no abre ningún puerto.</li></ul>
+<p>La clave de licencia se comprueba <strong>sin conexión</strong>.</p>
+<h3>Qué guarda en tu equipo</h3>
+<p>Nada de esto se envía a ningún sitio:</p>
+<ul><li><strong>Junto al programa</strong>, <code>recoveranything.json</code>: tus ajustes (tema, idioma, tamaño del texto, carpeta de destino, avisos y si ya viste el asistente).</li><li><strong>En la carpeta de configuración</strong> (Windows: <code>%APPDATA%\RecoverAnything</code>; macOS: <code>~/Library/Application Support/RecoverAnything</code>; Linux: <code>~/.config/RecoverAnything</code>):<ul><li><code>licencia.txt</code>: la clave activada, que lleva el plan, el correo de la compra, la fecha y el número de pedido;</li><li><code>gratis.txt</code>: lo guardado gratis de cada disco, por la <strong>huella</strong> del disco (un resumen de su tamaño y de dos trozos de datos, no su contenido);</li><li><code>visto.txt</code>: la fecha más reciente vista en este equipo (para que atrasar el reloj no reviva una licencia caducada);</li><li><code>firmas.json</code>, si creas firmas propias, y <code>fallo-pendiente.txt</code>, la ruta de un informe de fallo para avisarte al volver a abrir el programa.</li></ul></li><li><strong>Informes de fallo</strong> (<code>recoveranything-fallo-&lt;fecha&gt;.txt</code>), si el programa falla: junto al programa, en la carpeta de configuración o en la temporal, nunca en el disco que rescatas. Llevan la versión, el sistema, el error y su traza, los últimos mensajes de la búsqueda y la orden <strong>sin contraseñas ni la clave</strong>; pueden incluir rutas y nombres de archivo. <strong>No se envían</strong>: si quieres que lo arreglemos, nos lo mandas tú.</li><li><strong>En la carpeta de destino</strong> que elijas: lo recuperado, el catálogo, el informe (<code>informe.csv</code>, <code>informe.json</code>) y <code>sesion.json</code>.</li></ul>
+<p>Puedes borrar todo esto cuando quieras; «Quitar la licencia» borra la clave.</p>
+<h3>Puente con IAs (MCP)</h3>
+<p>Si conectas un asistente de IA (planes Pro y Técnico), ese asistente ve lo que lee a través del programa: listas de archivos, vistas previas y trozos de tus archivos. Lo procesa el proveedor que <strong>tú</strong> elijas, según su propia política; el autor no recibe nada. Para material privado, usa un modelo que funcione en tu equipo.</p>
+<h2>2. Lista de espera</h2>
+<p>Mientras la compra no esté abierta, puedes apuntarte a una lista de espera en la web.</p>
+<ul><li><strong>Datos:</strong> correo electrónico, plan de interés (Pro o Técnico), idioma y fechas (alta y confirmación).</li><li><strong>Finalidad:</strong> avisarte cuando se abra la compra. Nada más.</li><li><strong>Base jurídica:</strong> tu <strong>consentimiento</strong> (art. 6.1.a RGPD), con <strong>doble confirmación</strong>: recibes un correo y solo quedas apuntado si pulsas el enlace.</li><li><strong>Conservación:</strong> hasta que te des de baja o, como máximo, <strong>12 meses después del lanzamiento</strong>.</li><li><strong>Baja en un clic:</strong> cada correo lleva un enlace de baja; también puedes pedirla a recoveranything@capas.dev.</li><li><strong>Encargados del tratamiento:</strong> <strong>Cloudflare</strong> (almacenamiento en Workers KV) y <strong>Resend</strong> (envío de correos).</li></ul>
+<h2>3. La compra</h2>
+<ul><li><strong>Stripe</strong> procesa el pago (los datos de la tarjeta los recibe Stripe; el autor no los ve). Si Stripe actúa como vendedor (<em>merchant of record</em>), es además responsable de los datos de la compraventa. Política de Stripe: <a href="https://stripe.com/privacy">https://stripe.com/privacy</a>.</li><li><strong>Datos del comprador:</strong> correo, número de pedido (<code>pi_…</code>), producto, plan e importe, y los datos de facturación que gestione Stripe.</li><li><strong>Finalidad:</strong> <strong>entregarte la clave</strong> y poder <strong>volver a mandártela</strong>, atender reembolsos y soporte y cumplir las obligaciones fiscales y contables.</li><li><strong>Base jurídica:</strong> la <strong>ejecución del contrato</strong> (art. 6.1.b RGPD) y las <strong>obligaciones legales</strong> (art. 6.1.c).</li><li><strong>Conservación:</strong> mientras dure la relación y después los plazos de la normativa fiscal y mercantil (<strong>entre 4 y 6 años</strong>).</li><li><strong>Encargados del tratamiento:</strong> <strong>Stripe</strong>, <strong>Cloudflare</strong> (Workers y Email Routing) y <strong>Resend</strong> (correo desde una dirección de capas.dev). La clave se genera de forma determinista, <strong>sin base de datos de clientes</strong>. Estos proveedores pueden guardar registros técnicos durante un tiempo limitado. <span class="pending">[Completar con sus políticas.]</span></li></ul>
+<h2>4. Transferencias internacionales</h2>
+<p>Stripe, Cloudflare y Resend pueden tratar datos en <strong>Estados Unidos</strong>. Se apoyan en el <strong>Marco de Privacidad de Datos UE-EE. UU.</strong> (<em>EU-US Data Privacy Framework</em>) o, en su defecto, en las <strong>cláusulas contractuales tipo</strong> de la Comisión Europea.</p>
+<h2>5. Soporte</h2>
+<p>Si escribes a recoveranything@capas.dev, el mensaje se reenvía (Cloudflare Email Routing) al buzón del autor. Se usa solo para contestarte y se conserva lo necesario para atenderte. Si adjuntas un informe de fallo o archivos, los envías tú y solo se usan para resolver el problema.</p>
+<h2>6. La web</h2>
+<p>La web <a href="https://capas.dev/recoveranything/">https://capas.dev/recoveranything/</a> forma parte de capas.dev y tiene su propia información sobre privacidad y cookies. <span class="pending">[Enlazar o completar.]</span></p>
+<h2>7. Tus derechos</h2>
+<p>Puedes pedir acceso, rectificación, supresión, oposición, limitación y portabilidad de tus datos escribiendo a recoveranything@capas.dev, y reclamar ante la <strong>Agencia Española de Protección de Datos</strong> (AEPD, <a href="https://www.aepd.es">https://www.aepd.es</a>) o la autoridad de tu país. Borrar tus datos de compra no anula tu licencia, pero puede impedir que se te vuelva a mandar la clave.</p>
+<h2>8. Cambios</h2>
+<p>Si esta política cambia, la versión vigente estará en la web con su fecha.</p>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <span class="flinks">
+      <a href="/es/recoveranything/terminos/">Términos</a>
+      <a href="/es/recoveranything/privacidad/">Privacidad</a>
+      <a href="/es/recoveranything/reembolsos/">Reembolsos</a>
+      <a href="/es/recoveranything/aviso-legal/">Aviso legal</a>
+      <a href="/es/recoveranything/terceros/">Licencias de terceros</a>
+      <a href="mailto:recoveranything@capas.dev">recoveranything@capas.dev</a>
+      <a href="/es/">CAPAS</a>
+    </span>
+    <span class="copy">© 2026 @angelazo · Todos los derechos reservados</span>
+  </div>
+</footer>
+<script>
+(function(){var root=document.documentElement,TK="capas-theme",b=document.getElementById("themeBtn");
+try{var s=localStorage.getItem(TK);if(s)root.setAttribute("data-theme",s);}catch(e){}
+function cur(){return root.getAttribute("data-theme")||((window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches)?"dark":"light");}
+if(b)b.addEventListener("click",function(){var n=cur()==="dark"?"light":"dark";root.setAttribute("data-theme",n);try{localStorage.setItem(TK,n);}catch(e){}});}());
+</script>
+</body>
+</html>

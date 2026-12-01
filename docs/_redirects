@@ -2,3 +2,41 @@
 # "capas.exe" de la ULTIMA release en GitHub (descarga directa del .exe, siempre
 # la version mas reciente; el workflow de release lo sube con nombre estable).
 /capas.exe  https://github.com/AngelazoGit/capas/releases/latest/download/capas.exe  302
+
+# ---------------------------------------------------------------------------
+# RecoverAnything (capas.dev/recoveranything/)
+#
+# Estas direcciones estan fijadas dentro del programa (se compilan en el
+# binario), asi que NO deben cambiar de URL: solo cambia a donde apuntan.
+#
+# FASE 1 (lanzamiento: solo la version gratis, nada se cobra):
+#   /recoveranything/comprar y /comprar-tecnico llevan a la pagina "Proximamente"
+#   con la lista de espera (/recoveranything/pro/). El formulario envia a
+#   /recoveranything/api/avisame (Worker de Cloudflare).
+#
+# FASE 2 (cuando haya alta de autonomo y Stripe): sustituir las cuatro lineas
+#   "comprar" de abajo (en y es) por los Stripe Payment Links, con la metadata
+#   producto=recoveranything y plan=pro|tecnico, por ejemplo:
+#     /recoveranything/comprar          https://buy.stripe.com/<enlace-pro>      302
+#     /recoveranything/comprar-tecnico  https://buy.stripe.com/<enlace-tecnico>  302
+#   (y las mismas con el prefijo /es). No hace falta sacar otra version del programa.
+#
+# /recoveranything/api/* NO se define aqui: lo atiende el Worker (ruta de la zona),
+# que tiene prioridad. No anadir reglas que empiecen por /recoveranything/api/ ni
+# comodines que lo cubran. "clave" redirige a /recoveranything/api/recuperar,
+# que es del Worker (destino relativo: no lo intercepta ninguna regla de aqui).
+# ---------------------------------------------------------------------------
+/recoveranything/comprar            /recoveranything/pro/             302
+/recoveranything/comprar-tecnico    /recoveranything/pro/?plan=tecnico 302
+/es/recoveranything/comprar         /es/recoveranything/pro/          302
+/es/recoveranything/comprar-tecnico /es/recoveranything/pro/?plan=tecnico 302
+
+/recoveranything/clave              /recoveranything/api/recuperar    302
+/es/recoveranything/clave           /recoveranything/api/recuperar    302
+
+# Descargas: siempre la ultima release del repositorio publico de versiones.
+/recoveranything/descargar          https://github.com/AngelazoGit/RecoverAnything-releases/releases/latest 302
+/recoveranything/descargar/windows  https://github.com/AngelazoGit/RecoverAnything-releases/releases/latest/download/RecoverAnything-windows-x64.zip   302
+/recoveranything/descargar/macos    https://github.com/AngelazoGit/RecoverAnything-releases/releases/latest/download/RecoverAnything-macos-universal.zip 302
+/recoveranything/descargar/linux    https://github.com/AngelazoGit/RecoverAnything-releases/releases/latest/download/RecoverAnything-linux-x64.tar.gz   302
+/recoveranything/descargar/live     https://github.com/AngelazoGit/RecoverAnything-releases/releases/latest/download/RecoverAnything-Live-x64.iso        302

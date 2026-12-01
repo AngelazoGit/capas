@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy policy — RecoverAnything</title>
+<meta name="description" content="How RecoverAnything and its website handle your data.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://capas.dev/recoveranything/privacidad/">
+<meta name="theme-color" content="#6d5cf5">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CAPAS">
+<meta property="og:title" content="Privacy policy — RecoverAnything">
+<meta property="og:description" content="How RecoverAnything and its website handle your data.">
+<meta property="og:url" content="https://capas.dev/recoveranything/privacidad/">
+<meta property="og:image" content="https://capas.dev/recoveranything/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://capas.dev/recoveranything/privacidad/">
+<link rel="alternate" hreflang="es" href="https://capas.dev/es/recoveranything/privacidad/">
+<link rel="alternate" hreflang="x-default" href="https://capas.dev/recoveranything/privacidad/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/recoveranything/ra.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="wordmark" href="/recoveranything/" aria-label="RecoverAnything"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12.5" fill="none" stroke="#7c6cff" stroke-width="2.6" stroke-dasharray="58 21" stroke-linecap="round"/><path d="M11 9.5h7l4 4V23H11z" fill="#6d5cf5"/><path d="M18 9.5v4h4" fill="#a99bff"/><path d="M27 6l-.6 4.4-4.4-.6" fill="none" stroke="#7c6cff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nm">RECOVER<b>ANYTHING</b></span></a>
+    <nav aria-label="Main">
+      <a class="nl" href="/recoveranything/">← RecoverAnything</a>
+      <a class="tbtn lang" href="/es/recoveranything/privacidad/" hreflang="es" lang="es" title="Español" aria-label="Español"><span class="on">EN</span>/<span>ES</span></a>
+      <button class="tbtn" id="themeBtn" type="button" aria-label="Toggle light/dark theme" title="Toggle light/dark theme">◐</button>
+      <a class="btn btn-pri btn-sm" href="/recoveranything/#download">Download</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap doc">
+<div class="banner" role="note"><b>Template pending review.</b> This text is a draft that the author and a lawyer must review before it takes legal effect. Details in brackets are pending.</div>
+<h1>RecoverAnything Privacy Policy</h1>
+<p>Version 1.1 · Last updated: <span class="pending">[publication date]</span></p>
+<h2>Summary</h2>
+<ul><li><strong>The program sends nothing anywhere.</strong> No telemetry, statistics, ads, accounts or update checks.</li><li>Your files and disks <strong>never leave your computer</strong>, unless you connect an AI assistant (see below).</li><li>Buying uses <strong>Stripe</strong> (payment) and email (the key). The website's waiting list stores your email only if you ask and confirm.</li></ul>
+<h2>Controller</h2>
+<p><span class="pending">[Full name or company name, tax ID and address of the owner]</span> (&quot;the author&quot;), who publishes RecoverAnything as @angelazo. Contact: <strong>recoveranything@capas.dev</strong>.</p>
+<h2>1. The program</h2>
+<h3>Network connections</h3>
+<p>RecoverAnything <strong>does not connect to the Internet on its own</strong>. The only exceptions are started by you:</p>
+<ul><li>When you click a link or a button to buy, recover your key, visit the website, read the legal texts or download tools, the program asks the system to open it in <strong>your browser</strong> (or your email program, for the support address). From then on, that website's policy applies.</li><li>The optional MCP server over HTTP (<code>RecoverAnything mcp --http</code>) listens <strong>only on this computer</strong> (127.0.0.1 or ::1) and requires a token; it does not accept connections from other computers. The normal way (stdio) opens no port.</li></ul>
+<p>The license key is checked <strong>offline</strong>.</p>
+<h3>What it stores on your computer</h3>
+<p>None of this is sent anywhere:</p>
+<ul><li><strong>Next to the program</strong>, <code>recoveranything.json</code>: your settings (theme, language, text size, output folder, notifications and whether you saw the wizard).</li><li><strong>In the configuration folder</strong> (Windows: <code>%APPDATA%\RecoverAnything</code>; macOS: <code>~/Library/Application Support/RecoverAnything</code>; Linux: <code>~/.config/RecoverAnything</code>):<ul><li><code>licencia.txt</code>: the activated key, which carries the plan, the purchase email, the date and the order number;</li><li><code>gratis.txt</code>: what was saved for free from each disk, by the disk's <strong>fingerprint</strong> (a digest of its size and two pieces of data, not its contents);</li><li><code>visto.txt</code>: the latest date seen on this computer (so turning the clock back does not revive an expired license);</li><li><code>firmas.json</code>, if you create custom signatures, and <code>fallo-pendiente.txt</code>, the path of a crash report to tell you about it the next time you open the program.</li></ul></li><li><strong>Crash reports</strong> (<code>recoveranything-fallo-&lt;date&gt;.txt</code>), if the program crashes: next to the program, in the configuration folder or the temporary folder, never on the disk being rescued. They contain the version, system, error and stack trace, the last search messages and the command <strong>without passwords or the key</strong>; they may include file paths and names. <strong>They are not sent</strong>: if you want us to fix it, you send it.</li><li><strong>In the output folder</strong> you choose: the recovered files, the catalog, the report (<code>informe.csv</code>, <code>informe.json</code>) and <code>sesion.json</code>.</li></ul>
+<p>You can delete all of this at any time; &quot;Remove the license&quot; deletes the key.</p>
+<h3>AI bridge (MCP)</h3>
+<p>If you connect an AI assistant (Pro and Technician plans), that assistant sees what it reads through the program: file lists, previews and pieces of your files. It is processed by the provider <strong>you</strong> choose, under its own policy; the author receives nothing. For private material, use a model that runs on your computer.</p>
+<h2>2. Waiting list</h2>
+<p>While purchasing is not open, you can join a waiting list on the website.</p>
+<ul><li><strong>Data:</strong> email address, plan of interest (Pro or Technician), language and dates (sign-up and confirmation).</li><li><strong>Purpose:</strong> to tell you when purchasing opens. Nothing else.</li><li><strong>Legal basis:</strong> your <strong>consent</strong> (art. 6(1)(a) GDPR), with <strong>double opt-in</strong>: you get an email and are only signed up if you click the link.</li><li><strong>Retention:</strong> until you unsubscribe or, at most, <strong>12 months after the launch</strong>.</li><li><strong>One-click unsubscribe:</strong> every email has an unsubscribe link; you can also ask at recoveranything@capas.dev.</li><li><strong>Processors:</strong> <strong>Cloudflare</strong> (Workers KV storage) and <strong>Resend</strong> (email sending).</li></ul>
+<h2>3. Purchases</h2>
+<ul><li><strong>Stripe</strong> processes the payment (card details go to Stripe; the author never sees them). If Stripe acts as the seller (merchant of record), it is also responsible for the sale's data. Stripe's policy: <a href="https://stripe.com/privacy">https://stripe.com/privacy</a>.</li><li><strong>Purchaser data:</strong> email, order number (<code>pi_…</code>), product, plan and amount, and the billing data handled by Stripe.</li><li><strong>Purpose:</strong> to <strong>deliver your key</strong> and be able to <strong>resend it</strong>, handle refunds and support, and meet tax and accounting obligations.</li><li><strong>Legal basis:</strong> <strong>performance of the contract</strong> (art. 6(1)(b) GDPR) and <strong>legal obligations</strong> (art. 6(1)(c)).</li><li><strong>Retention:</strong> for the duration of the relationship and then for the periods of tax and commercial law (<strong>4 to 6 years</strong>).</li><li><strong>Processors:</strong> <strong>Stripe</strong>, <strong>Cloudflare</strong> (Workers and Email Routing) and <strong>Resend</strong> (email from a capas.dev address). The key is generated deterministically, with <strong>no customer database</strong>. These providers may keep technical logs for a limited time. <span class="pending">[Complete with their policies.]</span></li></ul>
+<h2>4. International transfers</h2>
+<p>Stripe, Cloudflare and Resend may process data in the <strong>United States</strong>. They rely on the <strong>EU-US Data Privacy Framework</strong> or, failing that, the European Commission's <strong>Standard Contractual Clauses</strong>.</p>
+<h2>5. Support</h2>
+<p>If you write to recoveranything@capas.dev, the message is forwarded (Cloudflare Email Routing) to the author's mailbox. It is used only to reply and kept as long as needed to help you. If you attach a crash report or files, you send them yourself and they are used only to solve the problem.</p>
+<h2>6. The website</h2>
+<p>The website <a href="https://capas.dev/recoveranything/">https://capas.dev/recoveranything/</a> is part of capas.dev and has its own privacy and cookie information. <span class="pending">[Link or complete.]</span></p>
+<h2>7. Your rights</h2>
+<p>You can request access, rectification, erasure, objection, restriction and portability of your data by writing to recoveranything@capas.dev, and lodge a complaint with the <strong>Spanish Data Protection Agency</strong> (<a href="https://www.aepd.es">https://www.aepd.es</a>) or your country's authority. Deleting your purchase data does not cancel your license, but may prevent your key from being resent.</p>
+<h2>8. Changes</h2>
+<p>If this policy changes, the current version will be on the website with its date.</p>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <span class="flinks">
+      <a href="/recoveranything/terminos/">Terms</a>
+      <a href="/recoveranything/privacidad/">Privacy</a>
+      <a href="/recoveranything/reembolsos/">Refunds</a>
+      <a href="/recoveranything/aviso-legal/">Legal notice</a>
+      <a href="/recoveranything/terceros/">Third-party licenses</a>
+      <a href="mailto:recoveranything@capas.dev">recoveranything@capas.dev</a>
+      <a href="/">CAPAS</a>
+    </span>
+    <span class="copy">© 2026 @angelazo · All rights reserved</span>
+  </div>
+</footer>
+<script>
+(function(){var root=document.documentElement,TK="capas-theme",b=document.getElementById("themeBtn");
+try{var s=localStorage.getItem(TK);if(s)root.setAttribute("data-theme",s);}catch(e){}
+function cur(){return root.getAttribute("data-theme")||((window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches)?"dark":"light");}
+if(b)b.addEventListener("click",function(){var n=cur()==="dark"?"light":"dark";root.setAttribute("data-theme",n);try{localStorage.setItem(TK,n);}catch(e){}});}());
+</script>
+</body>
+</html>

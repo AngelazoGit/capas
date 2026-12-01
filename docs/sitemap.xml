@@ -8,4 +8,20 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://capas.dev/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://capas.dev/es/"/>
   </url>
+  <url><loc>https://capas.dev/recoveranything/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capas.dev/recoveranything/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://capas.dev/es/recoveranything/"/>
+  </url>
+  <url><loc>https://capas.dev/es/recoveranything/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capas.dev/recoveranything/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://capas.dev/es/recoveranything/"/>
+  </url>
+  <url><loc>https://capas.dev/recoveranything/pro/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capas.dev/recoveranything/pro/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://capas.dev/es/recoveranything/pro/"/>
+  </url>
+  <url><loc>https://capas.dev/es/recoveranything/pro/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capas.dev/recoveranything/pro/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://capas.dev/es/recoveranything/pro/"/>
+  </url>
 </urlset>

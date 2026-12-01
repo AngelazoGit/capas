@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RecoverAnything — recupera archivos borrados, sin conexión y en solo lectura</title>
+<meta name="description" content="Recupera archivos borrados con su nombre y carpeta, de discos formateados o RAW, tarjetas SD, memorias USB y móviles. Windows, macOS y Linux, sin conexión, y nunca escribe en el disco que rescatas. Versión gratis disponible.">
+<link rel="canonical" href="https://capas.dev/es/recoveranything/">
+<meta name="theme-color" content="#6d5cf5">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CAPAS">
+<meta property="og:title" content="RecoverAnything — recupera archivos borrados, sin conexión y en solo lectura">
+<meta property="og:description" content="Recupera archivos borrados con su nombre y carpeta, de discos formateados o RAW, tarjetas SD, memorias USB y móviles. Windows, macOS y Linux, sin conexión, y nunca escribe en el disco que rescatas. Versión gratis disponible.">
+<meta property="og:url" content="https://capas.dev/es/recoveranything/">
+<meta property="og:image" content="https://capas.dev/recoveranything/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RecoverAnything — recuperación de archivos para Windows, macOS y Linux">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RecoverAnything — recupera archivos borrados, sin conexión y en solo lectura">
+<meta name="twitter:description" content="Recupera archivos borrados con su nombre y carpeta, de discos formateados o RAW, tarjetas SD, memorias USB y móviles. Windows, macOS y Linux, sin conexión, y nunca escribe en el disco que rescatas. Versión gratis disponible.">
+<meta name="twitter:image" content="https://capas.dev/recoveranything/og.png">
+<link rel="alternate" hreflang="en" href="https://capas.dev/recoveranything/">
+<link rel="alternate" hreflang="es" href="https://capas.dev/es/recoveranything/">
+<link rel="alternate" hreflang="x-default" href="https://capas.dev/recoveranything/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/recoveranything/ra.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "RecoverAnything", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Windows, macOS, Linux", "description": "Get back deleted files with their names and folders, from formatted or RAW disks, SD cards, USB drives and phones. Windows, macOS and Linux, offline, and it never writes to the disk you are rescuing. Free version available.", "author": {"@type": "Person", "name": "@angelazo"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "url": "https://capas.dev/recoveranything/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The free version scans, lists, previews, verifies and reports without limits, and saves up to 1 GB from each disk. It is for personal, non-commercial use. Pro and Technician are not on sale yet."}}, {"@type": "Question", "name": "Can it write to my damaged disk?", "acceptedAnswer": {"@type": "Answer", "text": "No. The source is opened read-only, and the program refuses to save the recovered files onto the same disk you are rescuing. Save them on another disk or USB drive."}}, {"@type": "Question", "name": "Windows asks me to format the disk. What do I do?", "acceptedAnswer": {"@type": "Answer", "text": "Press Cancel. It usually means the file system is damaged (RAW) and formatting would wipe the file index. RecoverAnything flags those disks with “Don't format it”."}}, {"@type": "Question", "name": "Will it find everything I deleted?", "acceptedAnswer": {"@type": "Answer", "text": "Not necessarily. If the data was overwritten, or an SSD already wiped it with TRIM, no program can bring it back. RecoverAnything checks every file it finds and tells you which are intact, damaged or partial, so you know before you save."}}, {"@type": "Question", "name": "Does it send my files or data anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. It works offline with no telemetry. The only exception is the optional AI bridge (MCP): whatever an AI assistant reads through it is seen by whoever runs that model, so use a local model for private material."}}, {"@type": "Question", "name": "Does it need administrator rights?", "acceptedAnswer": {"@type": "Answer", "text": "To read disks directly, yes: run it as administrator (the app offers to restart itself as administrator on Windows, macOS and Linux). Disk images work without it."}}, {"@type": "Question", "name": "My computer won't boot. Can I still rescue the files?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with RecoverAnything Live: a bootable USB (BIOS and UEFI, Secure Boot too) that opens the program full screen without starting the installed system, so you rescue the disk without taking it out."}}, {"@type": "Question", "name": "When will Pro and Technician be available?", "acceptedAnswer": {"@type": "Answer", "text": "There is no date yet. Leave your email on the waitlist and you will get one message when they launch. Nothing is charged until then."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main" data-es="Saltar al contenido">Saltar al contenido</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="wordmark" href="/es/recoveranything/" aria-label="RecoverAnything"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12.5" fill="none" stroke="#7c6cff" stroke-width="2.6" stroke-dasharray="58 21" stroke-linecap="round"></circle><path d="M11 9.5h7l4 4V23H11z" fill="#6d5cf5"></path><path d="M18 9.5v4h4" fill="#a99bff"></path><path d="M27 6l-.6 4.4-4.4-.6" fill="none" stroke="#7c6cff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="nm">RECOVER<b>ANYTHING</b></span></a>
+    <nav aria-label="Main">
+      <a class="nl" href="#features" data-es="FUNCIONES">FUNCIONES</a>
+      <a class="nl" href="#how" data-es="CÓMO FUNCIONA">CÓMO FUNCIONA</a>
+      <a class="nl" href="#limits" data-es="LÍMITES">LÍMITES</a>
+      <a class="nl" href="#plans" data-es="PLANES">PLANES</a>
+      <a class="nl" href="#faq" data-es="PREGUNTAS">PREGUNTAS</a>
+      <a class="tbtn lang" id="langLink" href="/recoveranything/" hreflang="en" lang="en" data-es-href="/recoveranything/" title="English" aria-label="English"><span class="">EN</span>/<span class="on">ES</span></a>
+      <button class="tbtn" id="themeBtn" type="button" aria-label="Cambiar tema claro/oscuro" data-es-label="Cambiar tema claro/oscuro" title="Cambiar tema claro/oscuro">◐</button>
+      <a class="btn btn-pri btn-sm" href="#download" data-es="Descargar">Descargar</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="hero" id="download">
+  <div class="wrap">
+    <div>
+      <span class="kick" data-es="// recuperación de archivos para Windows · macOS · Linux">// recuperación de archivos para Windows · macOS · Linux</span>
+      <h1 data-es="Recupera lo que borraste, mientras siga en el disco.">Recupera lo que borraste, mientras siga en el disco.</h1>
+      <p class="sub" data-es="Archivos borrados con su nombre y carpeta, discos formateados o RAW, fotos y vídeos que no abren, móviles y correo. Funciona sin conexión y nunca escribe en el disco que rescatas.">Archivos borrados con su nombre y carpeta, discos formateados o RAW, fotos y vídeos que no abren, móviles y correo. Funciona sin conexión y nunca escribe en el disco que rescatas.</p>
+      <div class="dl" role="group" aria-label="Download">
+        <a class="btn btn-pri" href="/recoveranything/descargar/windows" data-es="↓ Windows">↓ Windows</a>
+        <a class="btn btn-pri" href="/recoveranything/descargar/macos" data-es="↓ macOS">↓ macOS</a>
+        <a class="btn btn-pri" href="/recoveranything/descargar/linux" data-es="↓ Linux">↓ Linux</a>
+        <a class="btn btn-am" href="/recoveranything/descargar/live" data-es="↓ USB Live">↓ USB Live</a>
+      </div>
+      <p class="dl-note" data-es="Versión gratis, sin cuenta y sin instalar: descomprímelo en otro disco y ejecútalo. Pro y Técnico llegarán pronto.">Versión gratis, sin cuenta y sin instalar: descomprímelo en otro disco y ejecútalo. Pro y Técnico llegarán pronto.</p>
+      <div class="status">
+        <span data-es-html="&lt;b&gt;Solo lectura&lt;/b&gt; en el origen"><b>Solo lectura</b> en el origen</span>
+        <span data-es-html="&lt;b&gt;Sin conexión&lt;/b&gt; · sin telemetría"><b>Sin conexión</b> · sin telemetría</span>
+        <span data-es-html="&lt;b&gt;112&lt;/b&gt; formatos por contenido"><b>112</b> formatos por contenido</span>
+        <span data-es-html="&lt;b&gt;6&lt;/b&gt; idiomas"><b>6</b> idiomas</span>
+      </div>
+    </div>
+    <div>
+      <figure class="appshot"><div class="chrome" aria-hidden="true"><span class="d"></span><span class="d"></span><span class="d"></span><span class="lbl">RecoverAnything</span></div><img src="/recoveranything/app-results-es.png" data-es-src="/recoveranything/app-results-es.png" alt="Pantalla de resultados de RecoverAnything: 22 archivos encontrados y validados, con lista por tipo, estado y panel de detalles." data-es-alt="Pantalla de resultados de RecoverAnything: 22 archivos encontrados y validados, con lista por tipo, estado y panel de detalles." width="1380" height="860" loading="lazy"></figure>
+      <p class="appcap" data-es="Demo sobre una imagen de prueba pequeña: los nombres son generados porque los archivos se encontraron por contenido.">Demo sobre una imagen de prueba pequeña: los nombres son generados porque los archivos se encontraron por contenido.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="bk">
+  <div class="wrap">
+    <div class="lead">
+      <span class="kick" data-es="// antes de empezar">// antes de empezar</span>
+      <h2 id="bk" data-es="Primero: ¿tienes una copia de seguridad?">Primero: ¿tienes una copia de seguridad?</h2>
+    </div>
+    <div class="note ok">
+      <p data-es-html="Restaurar desde una copia es más fácil y te da &lt;b&gt;archivos enteros con su nombre&lt;/b&gt;. Mira si tienes alguna que olvidaste: Historial de archivos o Windows.old, Time Machine, las papeleras y versiones de OneDrive, Dropbox, Google Drive o iCloud Drive (se restauran desde sus webs), la papelera del sistema, puntos de restauración y copias de iPhone o Android en tu ordenador. El programa puede buscarlas (&lt;code&gt;RecoverAnything copias&lt;/code&gt;) y te avisa de las que están dentro del disco que escaneas.">Restaurar desde una copia es más fácil y te da <b>archivos enteros con su nombre</b>. Mira si tienes alguna que olvidaste: Historial de archivos o Windows.old, Time Machine, las papeleras y versiones de OneDrive, Dropbox, Google Drive o iCloud Drive (se restauran desde sus webs), la papelera del sistema, puntos de restauración y copias de iPhone o Android en tu ordenador. El programa puede buscarlas (<code>RecoverAnything copias</code>) y te avisa de las que están dentro del disco que escaneas.</p>
+    </div>
+  </div>
+</section>
+<section id="features">
+  <div class="wrap">
+    <div class="lead">
+      <span class="kick" data-es="// qué hace">// qué hace</span>
+      <h2 data-es="Lo que sabe recuperar">Lo que sabe recuperar</h2>
+      <p data-es="Todo en un programa portátil, sin instalar, sin cuenta y sin conexión.">Todo en un programa portátil, sin instalar, sin cuenta y sin conexión.</p>
+    </div>
+    <div class="grid">
+      <div class="panel fp"><div class="phead"><span class="badge">NTFS · FAT · exFAT</span><span class="rule"></span></div><div class="body"><div class="ti" data-es="Borrados, con su nombre">Borrados, con su nombre</div><p data-es="Los archivos borrados vuelven con su nombre y carpeta en NTFS, FAT12/16/32, exFAT, HFS+, APFS, ext4, XFS, Btrfs y F2FS, incluidas carpetas enteras, elementos de la papelera con su ruta original y copias de sombra de Windows.">Los archivos borrados vuelven con su nombre y carpeta en NTFS, FAT12/16/32, exFAT, HFS+, APFS, ext4, XFS, Btrfs y F2FS, incluidas carpetas enteras, elementos de la papelera con su ruta original y copias de sombra de Windows.</p></div></div>
+      <div class="panel fp"><div class="phead"><span class="badge">RAW · FORMAT</span><span class="rule"></span></div><div class="body"><div class="ti" data-es="Discos formateados y RAW">Discos formateados y RAW</div><p data-es="Encuentra particiones perdidas por su sector de arranque, recupera nombres de los restos tras un formateo rápido y busca por contenido lo que ya no tiene nombre. Las imágenes VHD, VHDX, VMDK, QCOW2, DMG y E01 se abren como si fueran el disco.">Encuentra particiones perdidas por su sector de arranque, recupera nombres de los restos tras un formateo rápido y busca por contenido lo que ya no tiene nombre. Las imágenes VHD, VHDX, VMDK, QCOW2, DMG y E01 se abren como si fueran el disco.</p></div></div>
+      <div class="panel fp"><div class="phead"><span class="badge">112 FORMATS</span><span class="rule"></span></div><div class="body"><div class="ti" data-es="Búsqueda por contenido">Búsqueda por contenido</div><p data-es="112 formatos se encuentran por su estructura (segmentos JPEG, bloques PNG con CRC, cajas MP4, directorio central ZIP…), de modo que cada archivo se mide, no se corta a ojo.">112 formatos se encuentran por su estructura (segmentos JPEG, bloques PNG con CRC, cajas MP4, directorio central ZIP…), de modo que cada archivo se mide, no se corta a ojo.</p></div></div>
+      <div class="panel fp"><div class="phead"><span class="badge">REPAIR</span><span class="rule"></span></div><div class="body"><div class="ti" data-es="Repara lo que no abre">Repara lo que no abre</div><p data-es="JPEG, PNG y GIF cortados, ZIP, Word, Excel y PowerPoint sin directorio central, PDF sin tabla xref y vídeos MP4/MOV que no se reproducen, usando otro clip de la misma cámara.">JPEG, PNG y GIF cortados, ZIP, Word, Excel y PowerPoint sin directorio central, PDF sin tabla xref y vídeos MP4/MOV que no se reproducen, usando otro clip de la misma cámara.</p></div></div>
+      <div class="panel fp"><div class="phead"><span class="badge">PHONES · MAIL</span><span class="rule"></span></div><div class="body"><div class="ti" data-es="Móviles y correo">Móviles y correo</div><p data-es="Copias de iPhone/iPad (también cifradas, con su contraseña) y Android por USB. Mensajes de Outlook PST/OST, MBOX de Thunderbird y Apple Mail, también los borrados, y filas borradas de SQLite como WhatsApp o el historial del navegador.">Copias de iPhone/iPad (también cifradas, con su contraseña) y Android por USB. Mensajes de Outlook PST/OST, MBOX de Thunderbird y Apple Mail, también los borrados, y filas borradas de SQLite como WhatsApp o el historial del navegador.</p></div></div>
+      <div class="panel fp"><div class="phead"><span class="badge">SMART · IMAGE</span><span class="rule"></span></div><div class="body"><div class="ti" data-es="Discos que fallan">Discos que fallan</div><p data-es="Comprobación de salud SMART antes de recuperar e imagen en 4 pasadas al estilo ddrescue con mapa reanudable, para trabajar sobre una copia y no forzar un disco que se muere.">Comprobación de salud SMART antes de recuperar e imagen en 4 pasadas al estilo ddrescue con mapa reanudable, para trabajar sobre una copia y no forzar un disco que se muere.</p></div></div>
+      <div class="panel fp"><div class="phead"><span class="badge">VERIFY</span><span class="rule"></span></div><div class="body"><div class="ti" data-es="Cada archivo se comprueba">Cada archivo se comprueba</div><p data-es="Cada archivo recuperado se abre y se etiqueta Verificado, No verificable, Dañado o Parcial, con SHA-256 e informe en CSV y JSON. Las fotos se decodifican enteras para detectar las cortadas o pisadas.">Cada archivo recuperado se abre y se etiqueta Verificado, No verificable, Dañado o Parcial, con SHA-256 e informe en CSV y JSON. Las fotos se decodifican enteras para detectar las cortadas o pisadas.</p></div></div>
+      <div class="panel fp"><div class="phead"><span class="badge">LIVE USB</span><span class="rule"></span></div><div class="body"><div class="ti" data-es="USB de arranque">USB de arranque</div><p data-es="RecoverAnything Live arranca sin iniciar el sistema instalado, nunca monta ni escribe en los discos internos y permite rescatar un ordenador que ya no arranca.">RecoverAnything Live arranca sin iniciar el sistema instalado, nunca monta ni escribe en los discos internos y permite rescatar un ordenador que ya no arranca.</p></div></div>
+      <div class="panel fp"><div class="phead"><span class="badge">READ-ONLY</span><span class="rule"></span></div><div class="body"><div class="ti" data-es="Siempre en solo lectura">Siempre en solo lectura</div><p data-es="El origen nunca se modifica y el programa se niega a guardar en el disco que rescatas. Seis idiomas, interfaz gráfica y consola en un único programa portátil.">El origen nunca se modifica y el programa se niega a guardar en el disco que rescatas. Seis idiomas, interfaz gráfica y consola en un único programa portátil.</p></div></div>
+    </div>
+  </div>
+</section>
+<section class="band" id="how">
+  <div class="wrap">
+    <div class="lead">
+      <span class="kick" data-es="// cómo funciona">// cómo funciona</span>
+      <h2 data-es="Ves lo que se puede recuperar antes de decidir.">Ves lo que se puede recuperar antes de decidir.</h2>
+    </div>
+    <div class="pipe">
+      <div class="pstep"><span class="n">01</span><h3 data-es="Elige el disco">Elige el disco</h3><p data-es="Un disco, memoria USB, tarjeta SD o imagen de disco. Ejecútalo como administrador para leer discos directamente.">Un disco, memoria USB, tarjeta SD o imagen de disco. Ejecútalo como administrador para leer discos directamente.</p></div>
+      <div class="pstep"><span class="n">02</span><h3 data-es="Busca (gratis)">Busca (gratis)</h3><p data-es="Buscar no escribe nada: crea un catálogo de lo encontrado, con cada archivo comprobado leyendo el disco.">Buscar no escribe nada: crea un catálogo de lo encontrado, con cada archivo comprobado leyendo el disco.</p></div>
+      <div class="pstep"><span class="n">03</span><h3 data-es="Previsualiza y comprueba">Previsualiza y comprueba</h3><p data-es="Mira cada archivo, su estado, de dónde sale su nombre y su SHA-256, y marca lo que quieres.">Mira cada archivo, su estado, de dónde sale su nombre y su SHA-256, y marca lo que quieres.</p></div>
+      <div class="pstep"><span class="n">04</span><h3 data-es="Guarda en otro disco">Guarda en otro disco</h3><p data-es="Ordenado por formato o en las carpetas originales. Gratis: hasta 1 GB de cada disco.">Ordenado por formato o en las carpetas originales. Gratis: hasta 1 GB de cada disco.</p></div>
+    </div>
+    <div class="shots two" style="margin-top:2rem">
+      <div><figure class="appshot"><div class="chrome" aria-hidden="true"><span class="d"></span><span class="d"></span><span class="d"></span><span class="lbl">RecoverAnything</span></div><img src="/recoveranything/app-recover-es.png" data-es-src="/recoveranything/app-recover-es.png" alt="Pantalla Recuperar de RecoverAnything: disco de origen, carpeta de destino, métodos y categorías a recuperar." data-es-alt="Pantalla Recuperar de RecoverAnything: disco de origen, carpeta de destino, métodos y categorías a recuperar." width="1380" height="860" loading="lazy"></figure>
+      <p class="appcap" data-es="Elige el origen, un destino en otro disco y qué buscar.">Elige el origen, un destino en otro disco y qué buscar.</p></div>
+      <div><figure class="appshot"><div class="chrome" aria-hidden="true"><span class="d"></span><span class="d"></span><span class="d"></span><span class="lbl">RecoverAnything</span></div><img src="/recoveranything/app-home-es.png" data-es-src="/recoveranything/app-home-es.png" alt="Pantalla de inicio de RecoverAnything: discos detectados, acciones rápidas y qué sabe recuperar." data-es-alt="Pantalla de inicio de RecoverAnything: discos detectados, acciones rápidas y qué sabe recuperar." width="1380" height="860" loading="lazy"></figure>
+      <p class="appcap" data-es="La pantalla de inicio: recuperar todo, borrados con nombre, discos dañados o reparar.">La pantalla de inicio: recuperar todo, borrados con nombre, discos dañados o reparar.</p></div>
+    </div>
+  </div>
+</section>
+<section id="formats">
+  <div class="wrap">
+    <div class="lead">
+      <span class="kick" data-es="// formatos y sistemas de archivos">// formatos y sistemas de archivos</span>
+      <h2 data-es="Qué lee y qué encuentra">Qué lee y qué encuentra</h2>
+    </div>
+    <div class="fmts">
+      <details class="fmt" open=""><summary><span class="fcat" data-es="Con nombre y carpeta">Con nombre y carpeta</span><span class="fn">9</span></summary><div class="fexts">NTFS (compressed files too) · FAT12/16/32 · exFAT · HFS+ · APFS · ext4 · XFS · Btrfs · F2FS</div></details>
+      <details class="fmt"><summary><span class="fcat" data-es="Imágenes de disco y volúmenes">Imágenes de disco y volúmenes</span></summary><div class="fexts">VHD · VHDX · VMDK · QCOW2 · DMG · E01 · raw (.img, .dd, .iso) · LVM · RAID0/1/5/6 · LUKS1/LUKS2 (<span data-es="con la contraseña">con la contraseña</span>) · BitLocker (<span data-es="detectado, con instrucciones">detectado, con instrucciones</span>)</div></details>
+      <details class="fmt"><summary><span class="fcat" data-es="Por contenido (112 formatos)">Por contenido (112 formatos)</span></summary><div class="fexts"><span data-es="Imágenes, documentos, vídeo, audio, comprimidos, bases de datos, correo, programas y fuentes. También de Mac, Linux y Windows: JPEG, PNG, HEIC, RAW, PSD, PDF, DOCX, Pages, Numbers, Keynote, MP4, MOV, MKV, MP3, FLAC, ZIP, RAR, 7z, DMG, PKG, DEB, SQLite, PST, plist, Mach-O, registro de Windows, EVTX…">Imágenes, documentos, vídeo, audio, comprimidos, bases de datos, correo, programas y fuentes. También de Mac, Linux y Windows: JPEG, PNG, HEIC, RAW, PSD, PDF, DOCX, Pages, Numbers, Keynote, MP4, MOV, MKV, MP3, FLAC, ZIP, RAR, 7z, DMG, PKG, DEB, SQLite, PST, plist, Mach-O, registro de Windows, EVTX…</span></div></details>
+      <details class="fmt"><summary><span class="fcat" data-es="Móviles y correo">Móviles y correo</span></summary><div class="fexts"><span data-es="Copias de iPhone/iPad · Android por USB (ADB) · Outlook PST/OST · MBOX de Thunderbird · .emlx de Apple Mail · bases SQLite de WhatsApp y de navegadores">Copias de iPhone/iPad · Android por USB (ADB) · Outlook PST/OST · MBOX de Thunderbird · .emlx de Apple Mail · bases SQLite de WhatsApp y de navegadores</span></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="limits">
+  <div class="wrap">
+    <div class="lead">
+      <span class="kick" data-es="// límites, sin rodeos">// límites, sin rodeos</span>
+      <h2 data-es="Lo que ningún programa puede hacer.">Lo que ningún programa puede hacer.</h2>
+      <p data-es="Mejor que lo sepas antes de hacerte ilusiones.">Mejor que lo sepas antes de hacerte ilusiones.</p>
+    </div>
+    <div class="cols limits">
+      <div class="panel"><div class="phead"><span class="badge am">SSD</span><span class="t" data-es="TRIM">TRIM</span><span class="rule"></span></div><div class="body"><p data-es="Si el sistema ya envió TRIM, el SSD borró de verdad los bloques libres y no hay programa que los devuelva. RecoverAnything detecta si el origen es un SSD y si el espacio libre está a ceros, y te avisa.">Si el sistema ya envió TRIM, el SSD borró de verdad los bloques libres y no hay programa que los devuelva. RecoverAnything detecta si el origen es un SSD y si el espacio libre está a ceros, y te avisa.</p></div></div>
+      <div class="panel"><div class="phead"><span class="badge am">!</span><span class="t" data-es="Datos sobrescritos">Datos sobrescritos</span><span class="rule"></span></div><div class="body"><p data-es="Si otro archivo ya ocupa esos bloques, el original se perdió. El programa lo marca como Dañado y dice por qué. Deja de usar el disco afectado: cada archivo nuevo puede pisar lo que buscas.">Si otro archivo ya ocupa esos bloques, el original se perdió. El programa lo marca como Dañado y dice por qué. Deja de usar el disco afectado: cada archivo nuevo puede pisar lo que buscas.</p></div></div>
+      <div class="panel"><div class="phead"><span class="badge am">📱</span><span class="t" data-es="Móviles cifrados">Móviles cifrados</span><span class="rule"></span></div><div class="body"><p data-es="El almacenamiento interno de un móvil moderno se cifra por archivo: lo que se borró de verdad no lo recupera ningún programa, y RecoverAnything no finge lo contrario. Sí lee copias de iPhone y la papelera de la galería de Android.">El almacenamiento interno de un móvil moderno se cifra por archivo: lo que se borró de verdad no lo recupera ningún programa, y RecoverAnything no finge lo contrario. Sí lee copias de iPhone y la papelera de la galería de Android.</p></div></div>
+      <div class="panel"><div class="phead"><span class="badge am">±</span><span class="t" data-es="Otros límites">Otros límites</span><span class="rule"></span></div><div class="body"><ul>
+        <li data-es="Fragmentos desordenados o entrelazados: de momento no se reensamblan (solo los JPEG de 2 trozos).">Fragmentos desordenados o entrelazados: de momento no se reensamblan (solo los JPEG de 2 trozos).</li>
+        <li data-es="Los archivos hallados por contenido no conservan su nombre original.">Los archivos hallados por contenido no conservan su nombre original.</li>
+        <li data-es="BitLocker se detecta, pero no se descifra. El OST de Outlook 2013+ (bloques comprimidos) aún no se lee.">BitLocker se detecta, pero no se descifra. El OST de Outlook 2013+ (bloques comprimidos) aún no se lee.</li>
+      </ul></div></div>
+    </div>
+    <h3 style="margin:2.2rem 0 .8rem;font-size:1.1rem" data-es="Medido con imágenes forenses públicas">Medido con imágenes forenses públicas</h3>
+    <div class="tblw"><table class="tbl">
+      <thead><tr><th data-es="Conjunto">Conjunto</th><th data-es="Recuperables">Recuperables</th><th>RecoverAnything</th><th>PhotoRec 7.1</th><th data-es="Falsos positivos (RA / PhotoRec)">Falsos positivos (RA / PhotoRec)</th></tr></thead>
+      <tbody>
+        <tr><td>Digital Corpora nps-2009-canon2 (<span data-es="tarjeta SD, FAT">tarjeta SD, FAT</span>)</td><td class="n">37</td><td class="n">35 (94.6 %)</td><td class="n">31 (83.8 %)</td><td class="n">4 / 0</td></tr>
+        <tr><td>NIST CFReDS File Carving (<span data-es="30 imágenes">30 imágenes</span>)</td><td class="n">150</td><td class="n">84 (56.0 %)</td><td class="n">65 (43.3 %)</td><td class="n">8 / 75</td></tr>
+        <tr><td>NIST CFReDS Deleted File Recovery (<span data-es="78 imágenes">78 imágenes</span>)</td><td class="n">527</td><td class="n">397 (75.3 %)</td><td class="n">0 (0.0 %)</td><td class="n">150 / 65</td></tr>
+      </tbody></table></div>
+    <p class="small" data-es="Archivos recuperados byte a byte de los que la verdad pública da por recuperables, medidos por el autor con el mismo script y las mismas comprobaciones para las dos herramientas (RecoverAnything 0.1.0). El último conjunto prueba la recuperación por metadatos del sistema de archivos, para la que PhotoRec, un tallador, no está pensado. Ninguna de las dos reensambla fragmentos desordenados o entrelazados (0 de 60). En el conjunto de tallado, PhotoRec aún gana en algunos casos, como vídeos anidados encadenados. Tus resultados dependerán de tu disco.">Archivos recuperados byte a byte de los que la verdad pública da por recuperables, medidos por el autor con el mismo script y las mismas comprobaciones para las dos herramientas (RecoverAnything 0.1.0). El último conjunto prueba la recuperación por metadatos del sistema de archivos, para la que PhotoRec, un tallador, no está pensado. Ninguna de las dos reensambla fragmentos desordenados o entrelazados (0 de 60). En el conjunto de tallado, PhotoRec aún gana en algunos casos, como vídeos anidados encadenados. Tus resultados dependerán de tu disco.</p>
+  </div>
+</section>
+
+<section id="live">
+  <div class="wrap live">
+    <div>
+      <span class="kick" data-es="// cuando el ordenador no arranca">// cuando el ordenador no arranca</span>
+      <h2 style="margin-top:.5rem;font-family:Inter,sans-serif;font-size:clamp(1.5rem,3vw,2.1rem)" data-es="RecoverAnything Live: un USB de arranque.">RecoverAnything Live: un USB de arranque.</h2>
+      <p style="color:var(--slate);margin-top:.8rem" data-es="Arranca desde el USB (BIOS y UEFI, también con Secure Boot) y RecoverAnything se abre a pantalla completa sin iniciar el sistema instalado, así rescatas el disco sin sacarlo. Nunca monta ni escribe en los discos internos. Graba la ISO con Rufus (Windows), balenaEtcher (macOS) o dd (Linux).">Arranca desde el USB (BIOS y UEFI, también con Secure Boot) y RecoverAnything se abre a pantalla completa sin iniciar el sistema instalado, así rescatas el disco sin sacarlo. Nunca monta ni escribe en los discos internos. Graba la ISO con Rufus (Windows), balenaEtcher (macOS) o dd (Linux).</p>
+      <div class="cta"><a class="btn btn-pri" href="/recoveranything/descargar/live" data-es="↓ Descargar Live (ISO)">↓ Descargar Live (ISO)</a></div>
+    </div>
+    <figure class="appshot"><div class="chrome" aria-hidden="true"><span class="d"></span><span class="d"></span><span class="d"></span><span class="lbl">Live USB</span></div><img src="/recoveranything/live.png" alt="RecoverAnything Live arrancado desde un USB, mostrando la pantalla de recuperación a pantalla completa." data-es-alt="RecoverAnything Live arrancado desde un USB, mostrando la pantalla de recuperación a pantalla completa." width="1280" height="800" loading="lazy"></figure>
+  </div>
+</section>
+<section class="band" id="plans">
+  <div class="wrap">
+    <div class="lead">
+      <span class="kick" data-es="// planes">// planes</span>
+      <h2 data-es="Gratis ahora. Pro y Técnico, próximamente.">Gratis ahora. Pro y Técnico, próximamente.</h2>
+      <p data-es="Hoy solo está disponible la versión gratis. Pro y Técnico aún no están a la venta: apúntate a la lista y te avisamos una vez, sin cobrar nada.">Hoy solo está disponible la versión gratis. Pro y Técnico aún no están a la venta: apúntate a la lista y te avisamos una vez, sin cobrar nada.</p>
+    </div>
+    <div class="price">
+      <div class="pt mark">
+        <div class="pn"><span class="nm" data-es="Gratis">Gratis</span><span class="best" data-es="Disponible ya">Disponible ya</span></div>
+        <div class="cost"><span data-es="0 €">0 €</span></div>
+        <div class="who2" data-es="Uso personal y no comercial">Uso personal y no comercial</div>
+        <ul>
+          <li><span class="ck">+</span><span data-es="Buscar, lista completa, vista previa">Buscar, lista completa, vista previa</span></li>
+          <li><span class="ck">+</span><span data-es="Comprobar cada archivo, SHA-256 e informe">Comprobar cada archivo, SHA-256 e informe</span></li>
+          <li><span class="ck">+</span><span data-es="Guardar hasta 1 GB de cada disco">Guardar hasta 1 GB de cada disco</span></li>
+          <li><span class="ck">+</span><span data-es="Reparar, USB Live, seis idiomas">Reparar, USB Live, seis idiomas</span></li>
+        </ul>
+        <a class="btn btn-pri" href="#download" data-es="Descargar gratis">Descargar gratis</a>
+      </div>
+      <div class="pt">
+        <div class="pn"><span class="nm">Pro</span><span class="soon" data-es="Próximamente">Próximamente</span></div>
+        <div class="cost"><span data-es="39 €">39 €</span><small data-es="pago único">pago único</small></div>
+        <div class="who2" data-es="Para quien necesita recuperarlo todo">Para quien necesita recuperarlo todo</div>
+        <ul>
+          <li><span class="ck">+</span><span data-es="Todo lo de Gratis">Todo lo de Gratis</span></li>
+          <li><span class="ck">+</span><span data-es="Guardar sin límite, sin volver a buscar">Guardar sin límite, sin volver a buscar</span></li>
+          <li><span class="ck">+</span><span data-es="Puente con IAs (MCP)">Puente con IAs (MCP)</span></li>
+        </ul>
+        <a class="btn btn-am" href="/es/recoveranything/pro/" data-es="Avísame cuando salga">Avísame cuando salga</a>
+      </div>
+      <div class="pt">
+        <div class="pn"><span class="nm" data-es="Técnico">Técnico</span><span class="soon" data-es="Próximamente">Próximamente</span></div>
+        <div class="cost"><span data-es="149 €">149 €</span><small data-es="pago único · 12 meses">pago único · 12 meses</small></div>
+        <div class="who2" data-es="Para uso profesional">Para uso profesional</div>
+        <ul>
+          <li><span class="ck">+</span><span data-es="Todo lo de Pro">Todo lo de Pro</span></li>
+          <li><span class="ck">+</span><span data-es="Uso profesional, firmas propias">Uso profesional, firmas propias</span></li>
+          <li><span class="ck">+</span><span data-es="Válido 12 meses; después vuelve a Gratis">Válido 12 meses; después vuelve a Gratis</span></li>
+        </ul>
+        <a class="btn btn-am" href="/es/recoveranything/pro/?plan=tecnico" data-es="Avísame cuando salga">Avísame cuando salga</a>
+      </div>
+    </div>
+    <p class="pnote" data-es="Los precios son pagos únicos, no suscripciones. La clave se comprueba sin conexión en tu ordenador. No se cobra nada hasta que salgan los planes de pago.">Los precios son pagos únicos, no suscripciones. La clave se comprueba sin conexión en tu ordenador. No se cobra nada hasta que salgan los planes de pago.</p>
+  </div>
+</section>
+
+<section id="ai">
+  <div class="wrap">
+    <div class="lead">
+      <span class="kick" data-es="// puente con IAs · planes Pro y Técnico">// puente con IAs · planes Pro y Técnico</span>
+      <h2 data-es="Conecta una IA (MCP).">Conecta una IA (MCP).</h2>
+      <p data-es="Con Pro o Técnico, un asistente de IA (Claude Desktop, Claude Code, Cursor, LM Studio o cualquier cliente MCP) puede llevar una recuperación por ti o ayudarte a reconstruir archivos dañados.">Con Pro o Técnico, un asistente de IA (Claude Desktop, Claude Code, Cursor, LM Studio o cualquier cliente MCP) puede llevar una recuperación por ti o ayudarte a reconstruir archivos dañados.</p>
+    </div>
+    <div class="cols">
+      <div class="panel"><div class="phead"><span class="badge">MCP</span><span class="t" data-es="Cómo se conecta">Cómo se conecta</span><span class="rule"></span></div><div class="body"><p data-es="La IA lanza RecoverAnything mcp y habla con él por stdin/stdout, sin abrir ningún puerto de red. Solo puede leer y escribir dentro de las carpetas que le des, y nunca escribe en el disco de origen.">La IA lanza RecoverAnything mcp y habla con él por stdin/stdout, sin abrir ningún puerto de red. Solo puede leer y escribir dentro de las carpetas que le des, y nunca escribe en el disco de origen.</p></div></div>
+      <div class="panel"><div class="phead"><span class="badge am">!</span><span class="t" data-es="Aviso de privacidad">Aviso de privacidad</span><span class="rule"></span></div><div class="body"><p data-es="RecoverAnything sigue sin conectarse a ningún sitio, pero lo que lea la IA (vistas previas, texto, bytes, nombres de archivo, lista de discos) lo ve quien ejecute ese modelo. Para material privado, usa un modelo local (LM Studio, Ollama…).">RecoverAnything sigue sin conectarse a ningún sitio, pero lo que lea la IA (vistas previas, texto, bytes, nombres de archivo, lista de discos) lo ve quien ejecute ese modelo. Para material privado, usa un modelo local (LM Studio, Ollama…).</p></div></div>
+    </div>
+    <p class="small"><span data-es="La versión gratis no incluye el puente con IAs, y los planes de pago aún no están a la venta.">La versión gratis no incluye el puente con IAs, y los planes de pago aún no están a la venta.</span> <a href="/es/recoveranything/pro/" data-es="Lista de espera →" style="color:var(--green-ink)">Lista de espera →</a></p>
+  </div>
+</section>
+
+<section class="band" id="privacy">
+  <div class="wrap">
+    <div class="lead">
+      <span class="kick" data-es="// privacidad">// privacidad</span>
+      <h2 data-es="Funciona sin conexión.">Funciona sin conexión.</h2>
+      <p data-es="El programa no se conecta a ningún sitio, no envía telemetría y no sube tus archivos. La clave de licencia se comprueba en tu ordenador. Los detalles, en la política de privacidad.">El programa no se conecta a ningún sitio, no envía telemetría y no sube tus archivos. La clave de licencia se comprueba en tu ordenador. Los detalles, en la política de privacidad.</p>
+      <p style="margin-top:.8rem"><a class="btn btn-sm" href="/es/recoveranything/privacidad/" data-es="Política de privacidad →">Política de privacidad →</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="lead"><span class="kick" data-es="// preguntas frecuentes">// preguntas frecuentes</span><h2 data-es="Respuestas claras.">Respuestas claras.</h2></div>
+    <div class="faq">
+      <details><summary data-es="¿Es gratis de verdad?">¿Es gratis de verdad?</summary><div data-es="Sí. La versión gratis busca, lista, muestra vista previa, comprueba e informa sin límites, y guarda hasta 1 GB de cada disco. Es para uso personal y no comercial. Pro y Técnico aún no están a la venta.">Sí. La versión gratis busca, lista, muestra vista previa, comprueba e informa sin límites, y guarda hasta 1 GB de cada disco. Es para uso personal y no comercial. Pro y Técnico aún no están a la venta.</div></details>
+      <details><summary data-es="¿Puede escribir en mi disco dañado?">¿Puede escribir en mi disco dañado?</summary><div data-es="No. El origen se abre en solo lectura y el programa no te deja guardar lo recuperado en el mismo disco que rescatas. Guárdalo en otro disco o memoria USB.">No. El origen se abre en solo lectura y el programa no te deja guardar lo recuperado en el mismo disco que rescatas. Guárdalo en otro disco o memoria USB.</div></details>
+      <details><summary data-es="Windows me pide formatear el disco. ¿Qué hago?">Windows me pide formatear el disco. ¿Qué hago?</summary><div data-es="Pulsa Cancelar. Suele significar que el sistema de archivos está dañado (RAW) y formatear borraría el índice de archivos. RecoverAnything marca esos discos con «No lo formatees».">Pulsa Cancelar. Suele significar que el sistema de archivos está dañado (RAW) y formatear borraría el índice de archivos. RecoverAnything marca esos discos con «No lo formatees».</div></details>
+      <details><summary data-es="¿Encontrará todo lo que borré?">¿Encontrará todo lo que borré?</summary><div data-es="No necesariamente. Si los datos se sobrescribieron, o un SSD ya los vació con TRIM, ningún programa puede devolverlos. RecoverAnything comprueba cada archivo que encuentra y te dice cuáles están íntegros, dañados o parciales, para que lo sepas antes de guardar.">No necesariamente. Si los datos se sobrescribieron, o un SSD ya los vació con TRIM, ningún programa puede devolverlos. RecoverAnything comprueba cada archivo que encuentra y te dice cuáles están íntegros, dañados o parciales, para que lo sepas antes de guardar.</div></details>
+      <details><summary data-es="¿Envía mis archivos o datos a algún sitio?">¿Envía mis archivos o datos a algún sitio?</summary><div data-es="No. Funciona sin conexión y sin telemetría. La única excepción es el puente opcional con IAs (MCP): lo que lea un asistente de IA por él lo ve quien ejecute ese modelo, así que para material privado usa un modelo local.">No. Funciona sin conexión y sin telemetría. La única excepción es el puente opcional con IAs (MCP): lo que lea un asistente de IA por él lo ve quien ejecute ese modelo, así que para material privado usa un modelo local.</div></details>
+      <details><summary data-es="¿Necesita permisos de administrador?">¿Necesita permisos de administrador?</summary><div data-es="Para leer discos directamente, sí: ejecútalo como administrador (la app se ofrece a reiniciarse como administrador en Windows, macOS y Linux). Las imágenes de disco funcionan sin ello.">Para leer discos directamente, sí: ejecútalo como administrador (la app se ofrece a reiniciarse como administrador en Windows, macOS y Linux). Las imágenes de disco funcionan sin ello.</div></details>
+      <details><summary data-es="Mi ordenador no arranca. ¿Puedo rescatar los archivos?">Mi ordenador no arranca. ¿Puedo rescatar los archivos?</summary><div data-es="Sí, con RecoverAnything Live: un USB de arranque (BIOS y UEFI, también con Secure Boot) que abre el programa a pantalla completa sin iniciar el sistema instalado, así rescatas el disco sin sacarlo.">Sí, con RecoverAnything Live: un USB de arranque (BIOS y UEFI, también con Secure Boot) que abre el programa a pantalla completa sin iniciar el sistema instalado, así rescatas el disco sin sacarlo.</div></details>
+      <details><summary data-es="¿Cuándo estarán Pro y Técnico?">¿Cuándo estarán Pro y Técnico?</summary><div data-es="Todavía no hay fecha. Deja tu correo en la lista de espera y recibirás un único mensaje cuando salgan. No se cobra nada hasta entonces.">Todavía no hay fecha. Deja tu correo en la lista de espera y recibirás un único mensaje cuando salgan. No se cobra nada hasta entonces.</div></details>
+    </div>
+    <div class="cta" style="margin-top:1.6rem">
+      <a class="btn btn-pri" href="#download" data-es="↓ Descargar gratis">↓ Descargar gratis</a>
+      <a class="btn btn-am" href="mailto:recoveranything@capas.dev" data-es="Soporte: recoveranything@capas.dev">Soporte: recoveranything@capas.dev</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <span class="flinks">
+      <a href="/es/recoveranything/terminos/" data-es="Términos">Términos</a>
+      <a href="/es/recoveranything/privacidad/" data-es="Privacidad">Privacidad</a>
+      <a href="/es/recoveranything/reembolsos/" data-es="Reembolsos">Reembolsos</a>
+      <a href="/es/recoveranything/aviso-legal/" data-es="Aviso legal">Aviso legal</a>
+      <a href="/es/recoveranything/terceros/" data-es="Licencias de terceros">Licencias de terceros</a>
+      <a href="mailto:recoveranything@capas.dev">recoveranything@capas.dev</a>
+      <a href="/es/" data-es="CAPAS">CAPAS</a>
+    </span>
+    <span class="copy"><span data-es="© 2026 @angelazo · Todos los derechos reservados">© 2026 @angelazo · Todos los derechos reservados</span></span>
+  </div>
+</footer>
+<script>
+(function(){var root=document.documentElement,TK="capas-theme",b=document.getElementById("themeBtn");
+try{var s=localStorage.getItem(TK);if(s)root.setAttribute("data-theme",s);}catch(e){}
+function cur(){return root.getAttribute("data-theme")||((window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches)?"dark":"light");}
+if(b)b.addEventListener("click",function(){var n=cur()==="dark"?"light":"dark";root.setAttribute("data-theme",n);try{localStorage.setItem(TK,n);}catch(e){}});}());
+</script>
+
+
+</body></html>

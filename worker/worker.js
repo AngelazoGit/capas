@@ -139,6 +139,9 @@ export default {
     if (body?.type !== 'checkout.session.completed') return new Response('ignored', { status: 200 });
 
     const session = body?.data?.object || {};
+    // Los webhooks de Stripe son de toda la cuenta: las ventas de otros productos
+    // (p. ej. RecoverAnything) no deben generar una clave de CAPAS.
+    if (session.metadata?.producto === 'recoveranything' || session.metadata?.plan) { return new Response('ignored: other product', { status: 200 }); }
     const orderId = String(session.id ?? '');
     const email = session.customer_details?.email || session.customer_email;
     if (!orderId || !email) return new Response('missing order/email', { status: 200 });
