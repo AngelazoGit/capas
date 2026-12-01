@@ -1,9 +1,9 @@
 {
   "beta": {
-    "version": "1.0.0-beta.5",
+    "version": "1.0.0-beta.6",
     "fecha": "2026-12-01",
-    "notas_es": "«Detener» corta en uno o dos segundos en cualquier fase y conserva lo encontrado hasta ese momento.",
-    "notas_en": "“Stop” now takes effect within a second or two in any phase and keeps what was found so far.",
+    "notas_es": "Ya se puede pegar (Ctrl+V) en todos los campos, también la clave de licencia, y funcionan los botones «Copiar».",
+    "notas_en": "Pasting (Ctrl+V) now works in every field, including the license key, and the “Copy” buttons work.",
     "descarga": null
   }
 }
