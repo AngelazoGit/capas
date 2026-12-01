@@ -1,9 +1,14 @@
 // Genera la versión española de las páginas de RecoverAnything que están
 // escritas en inglés con atributos data-es / data-es-html (igual que
 // make_es.js hace con la portada):
-//   docs/recoveranything/index.html          -> docs/es/recoveranything/index.html
-//   docs/recoveranything/pro/index.html      -> docs/es/recoveranything/pro/index.html
-//   docs/recoveranything/gracias-lista/...   -> docs/es/recoveranything/gracias-lista/...
+//   docs/tools/src/recoveranything/index.html     -> docs/recoveranything/index.html (en) y docs/es/recoveranything/index.html
+//   docs/tools/src/recoveranything/pro/...        -> docs/recoveranything/pro/... y docs/es/recoveranything/pro/...
+//   docs/tools/src/recoveranything/gracias-lista/ -> idem
+// Las fuentes (en src/) llevan las dos variantes de lo que depende de los
+// interruptores de docs/tools/recoveranything_config.js:
+//   data-on="descargas" | data-on="lista"   -> solo se conserva si el interruptor es true
+//   data-off="descargas" | data-off="lista" -> solo se conserva si el interruptor es false
+// Así las páginas generadas no llevan ni rastro de lo que aún no existe.
 // Las páginas legales NO pasan por aquí: las genera legal_recoveranything.js.
 //
 // Uso (necesita playwright):  node docs/tools/make_es_recoveranything.js
@@ -20,6 +25,9 @@ const fs = require('fs');
 const path = require('path');
 
 const DOCS = path.join(__dirname, '..');
+const SRC = path.join(__dirname, 'src');
+const CFG = require('./recoveranything_config.js');
+const FLAGS = { descargas: !!CFG.DESCARGAS_ACTIVAS, lista: !!CFG.LISTA_ACTIVA };
 const PAGES = [
   'recoveranything/index.html',
   'recoveranything/pro/index.html',
@@ -29,12 +37,25 @@ const PAGES = [
 (async () => {
   const b = await chromium.launch({ args: ['--no-sandbox', '--headless=new'] });
   for (const rel of PAGES) {
-    const src = path.join(DOCS, rel);
+    const src = path.join(SRC, rel);
     if (!fs.existsSync(src)) { console.log('falta ' + rel); continue; }
     const p = await b.newPage();
     // sin red: ni fuentes ni nada externo; solo el archivo local
     await p.route(/^(?!file:)/, r => r.abort());
     await p.goto('file://' + src, { waitUntil: 'domcontentloaded' });
+    // 1) interruptores: se quitan las variantes que no corresponden (vale para en y es)
+    const htmlEn = await p.evaluate(flags => {
+      for (const k of Object.keys(flags)) {
+        document.querySelectorAll('[data-on="' + k + '"]').forEach(e => { if (flags[k]) e.removeAttribute('data-on'); else e.remove(); });
+        document.querySelectorAll('[data-off="' + k + '"]').forEach(e => { if (!flags[k]) e.removeAttribute('data-off'); else e.remove(); });
+      }
+      return '<!doctype html>\n' + document.documentElement.outerHTML + '\n';
+    }, FLAGS);
+    const outEn = path.join(DOCS, rel);
+    fs.mkdirSync(path.dirname(outEn), { recursive: true });
+    fs.writeFileSync(outEn, htmlEn);
+    console.log('docs/' + rel + ' (' + htmlEn.length + ' bytes)');
+    // 2) versión española
     const html = await p.evaluate(() => {
       const root = document.documentElement;
       const d = n => root.getAttribute('data-es-' + n);

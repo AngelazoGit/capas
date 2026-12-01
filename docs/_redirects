@@ -1,3 +1,21 @@
+# ===========================================================================
+# MODO "MUY PRONTO" (RecoverAnything): dos interruptores, ver
+# docs/recoveranything/LEEME.md. Viven en docs/tools/recoveranything_config.js
+# y se aplican al regenerar las paginas (node docs/tools/make_es_recoveranything.js
+# y node docs/tools/legal_recoveranything.js):
+#   DESCARGAS_ACTIVAS = false -> las paginas no enlazan a /recoveranything/descargar*
+#       ni al repo de versiones; los botones de descarga son "Disponible muy pronto"
+#       y llevan a la lista de espera. Por eso las lineas /recoveranything/descargar*
+#       de abajo estan COMENTADAS (el repo AngelazoGit/RecoverAnything-releases aun
+#       no existe y darian 404 / redirigirian a una pagina inexistente). Al activar:
+#       crear el repo, publicar v1.0.0, poner el interruptor a true, regenerar y
+#       DESCOMENTAR esas cinco lineas.
+#   LISTA_ACTIVA = false -> la pagina /recoveranything/pro/ no muestra el formulario
+#       (el Worker de /recoveranything/api/* aun no esta desplegado) sino un correo
+#       a contacto@capas.dev con el asunto "Avisame RecoverAnything". Al activar:
+#       desplegar tienda/ con el KV LISTA, poner el interruptor a true y regenerar.
+# Contacto general del sitio: contacto@capas.dev.
+# ===========================================================================
 # El .exe (>25 MB) no cabe en Cloudflare Pages: la descarga va directa al asset
 # "capas.exe" de la ULTIMA release en GitHub (descarga directa del .exe, siempre
 # la version mas reciente; el workflow de release lo sube con nombre estable).
@@ -39,8 +57,9 @@
 /es/recoveranything/clave           /recoveranything/api/recuperar    302
 
 # Descargas: siempre la ultima release del repositorio publico de versiones.
-/recoveranything/descargar          https://github.com/AngelazoGit/RecoverAnything-releases/releases/latest 302
-/recoveranything/descargar/windows  https://github.com/AngelazoGit/RecoverAnything-releases/releases/latest/download/RecoverAnything-windows-x64.zip   302
-/recoveranything/descargar/macos    https://github.com/AngelazoGit/RecoverAnything-releases/releases/latest/download/RecoverAnything-macos-universal.zip 302
-/recoveranything/descargar/linux    https://github.com/AngelazoGit/RecoverAnything-releases/releases/latest/download/RecoverAnything-linux-x64.tar.gz   302
-/recoveranything/descargar/live     https://github.com/AngelazoGit/RecoverAnything-releases/releases/latest/download/RecoverAnything-Live-x64.iso        302
+# DESACTIVADAS hasta DESCARGAS_ACTIVAS = true (ver arriba); descomentar entonces.
+# /recoveranything/descargar          https://github.com/AngelazoGit/RecoverAnything-releases/releases/latest 302
+# /recoveranything/descargar/windows  https://github.com/AngelazoGit/RecoverAnything-releases/releases/latest/download/RecoverAnything-windows-x64.zip   302
+# /recoveranything/descargar/macos    https://github.com/AngelazoGit/RecoverAnything-releases/releases/latest/download/RecoverAnything-macos-universal.zip 302
+# /recoveranything/descargar/linux    https://github.com/AngelazoGit/RecoverAnything-releases/releases/latest/download/RecoverAnything-linux-x64.tar.gz   302
+# /recoveranything/descargar/live     https://github.com/AngelazoGit/RecoverAnything-releases/releases/latest/download/RecoverAnything-Live-x64.iso        302
