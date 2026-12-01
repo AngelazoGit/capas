@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Recuperar archivos de un USB o tarjeta SD formateada</title>
+<meta name="description" content="Formateaste un pendrive o una tarjeta SD por error. Cuándo se pueden recuperar fotos y archivos, qué no hacer y cómo rescatarlos paso a paso con RecoverAnything.">
+<link rel="canonical" href="https://capas.dev/es/recoveranything/guias/recuperar-usb-o-tarjeta-sd-formateada/">
+<meta name="theme-color" content="#6d5cf5">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CAPAS">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="Recuperar archivos de un USB o tarjeta SD formateada">
+<meta property="og:description" content="Formateaste un pendrive o una tarjeta SD por error. Cuándo se pueden recuperar fotos y archivos, qué no hacer y cómo rescatarlos paso a paso con RecoverAnything.">
+<meta property="og:url" content="https://capas.dev/es/recoveranything/guias/recuperar-usb-o-tarjeta-sd-formateada/">
+<meta property="og:image" content="https://capas.dev/recoveranything/og-es.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RecoverAnything — recuperación de archivos para Windows, macOS y Linux">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Recuperar archivos de un USB o tarjeta SD formateada">
+<meta name="twitter:description" content="Formateaste un pendrive o una tarjeta SD por error. Cuándo se pueden recuperar fotos y archivos, qué no hacer y cómo rescatarlos paso a paso con RecoverAnything.">
+<meta name="twitter:image" content="https://capas.dev/recoveranything/og-es.png">
+<link rel="alternate" hreflang="en" href="https://capas.dev/recoveranything/guides/recover-formatted-usb-or-sd-card/">
+<link rel="alternate" hreflang="es" href="https://capas.dev/es/recoveranything/guias/recuperar-usb-o-tarjeta-sd-formateada/">
+<link rel="alternate" hreflang="x-default" href="https://capas.dev/recoveranything/guides/recover-formatted-usb-or-sd-card/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap"></noscript>
+<link rel="stylesheet" href="/recoveranything/ra.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Cómo recuperar archivos de un USB o una tarjeta SD formateada","description":"Formateaste un pendrive o una tarjeta SD por error. Cuándo se pueden recuperar fotos y archivos, qué no hacer y cómo rescatarlos paso a paso con RecoverAnything.","inLanguage":"es","url":"https://capas.dev/es/recoveranything/guias/recuperar-usb-o-tarjeta-sd-formateada/","mainEntityOfPage":"https://capas.dev/es/recoveranything/guias/recuperar-usb-o-tarjeta-sd-formateada/","image":"https://capas.dev/recoveranything/og-es.png","datePublished":"2026-12-01","dateModified":"2026-12-01","author":{"@type":"Person","name":"@angelazo"},"about":{"@type":"SoftwareApplication","name":"RecoverAnything","url":"https://capas.dev/es/recoveranything/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"RecoverAnything","item":"https://capas.dev/es/recoveranything/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://capas.dev/es/recoveranything/guias/"},{"@type":"ListItem","position":3,"name":"USB o SD formateada","item":"https://capas.dev/es/recoveranything/guias/recuperar-usb-o-tarjeta-sd-formateada/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Se pueden recuperar los archivos de una tarjeta SD formateada?","acceptedAnswer":{"@type":"Answer","text":"Normalmente sí tras un formateo rápido, si no se escribió nada después. Tras un formateo completo en Windows, no."}},{"@type":"Question","name":"¿Recuperará los nombres de las carpetas y archivos?","acceptedAnswer":{"@type":"Answer","text":"A veces: tras un formateo rápido salen nombres de los restos del sistema de archivos. Lo que se halla solo por contenido sale con un nombre generado."}},{"@type":"Question","name":"¿Puedo recuperar el USB en el mismo USB?","acceptedAnswer":{"@type":"Answer","text":"No. Guarda siempre lo recuperado en otro disco; el programa no te deja usar el que rescatas."}},{"@type":"Question","name":"¿Es mejor probar con un programa gratis o llevarlo a un técnico?","acceptedAnswer":{"@type":"Answer","text":"Escanear no modifica nada, así que probar es seguro. Si el soporte está roto físicamente (no lo reconoce nadie), conviene un servicio especializado."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="wordmark" href="/es/recoveranything/" aria-label="RecoverAnything"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12.5" fill="none" stroke="#7c6cff" stroke-width="2.6" stroke-dasharray="58 21" stroke-linecap="round"/><path d="M11 9.5h7l4 4V23H11z" fill="#6d5cf5"/><path d="M18 9.5v4h4" fill="#a99bff"/><path d="M27 6l-.6 4.4-4.4-.6" fill="none" stroke="#7c6cff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nm">RECOVER<b>ANYTHING</b></span></a>
+    <nav aria-label="Principal">
+      <a class="nl nl-x" href="/es/">CAPAS</a>
+      <a class="nl nl-x nl-tab" href="/es/recoveranything/">RecoverAnything</a>
+      <a class="nl nl-g" href="/es/recoveranything/guias/">GUÍAS</a>
+      <a class="tbtn lang" id="langLink" href="/recoveranything/guides/recover-formatted-usb-or-sd-card/" hreflang="en" lang="en" title="English" aria-label="English"><span>EN</span>/<span class="on">ES</span></a>
+      <button class="tbtn" id="themeBtn" type="button" aria-label="Cambiar tema claro/oscuro" title="Cambiar tema claro/oscuro">◐</button>
+      <a class="btn btn-pri btn-sm" href="/es/recoveranything/pro/">Avísame</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<article class="wrap doc guide">
+<nav class="crumbs" aria-label="Migas de pan"><a href="/es/recoveranything/">RecoverAnything</a> <span aria-hidden="true">›</span> <a href="/es/recoveranything/guias/">Guías</a> <span aria-hidden="true">›</span> <span aria-current="page">USB o SD formateada</span></nav>
+<h1>Cómo recuperar archivos de un USB o una tarjeta SD formateada</h1>
+<p><strong>Un formateo rápido no borra los datos: borra el índice</strong> que dice dónde está cada archivo. Por eso muchas veces se pueden recuperar fotos y documentos de un pendrive o una tarjeta SD formateada, aunque ya sin sus nombres. La condición es que no hayas escrito nada nuevo encima y que el formateo no haya sido «completo».</p>
+<h2>Qué hacer ahora mismo</h2>
+<ol>
+<li><strong>No copies nada a la unidad</strong> ni hagas fotos con esa tarjeta. Cada archivo nuevo puede pisar lo que buscas.</li>
+<li><strong>No vuelvas a formatear</strong>, ni siquiera «para probar». Si Windows o la cámara te piden formatear, di que no.</li>
+<li>Desconéctala con seguridad y trabaja con un lector de tarjetas o directamente con el USB.</li>
+<li>Prepara un <strong>disco distinto</strong> con espacio libre: ahí guardarás lo recuperado.</li>
+</ol>
+<h2>Formateo rápido o completo: de qué depende</h2>
+<ul>
+<li><strong>Formateo rápido</strong> (lo habitual, y la casilla marcada por defecto en Windows): los datos siguen ahí. Las posibilidades son buenas si no escribiste nada después.</li>
+<li><strong>Formateo completo en Windows</strong> (sin marcar «Formato rápido»): desde Windows Vista escribe ceros en todo el disco, y no hay nada que recuperar.</li>
+<li><strong>Formateo desde la cámara o el móvil:</strong> normalmente es rápido, pero depende del aparato. Se puede intentar sin riesgo, porque el escaneo no modifica la tarjeta.</li>
+</ul>
+<p>La mayoría de pendrives y tarjetas SD no reciben órdenes TRIM, a diferencia de muchos SSD, así que suelen conservar los datos mejor que un SSD tras borrar.</p>
+<h2>Paso a paso con RecoverAnything</h2>
+<div class="note"><b>RecoverAnything llegará muy pronto y todavía no se puede descargar.</b> Los consejos de arriba sirven con cualquier programa de recuperación; los pasos de abajo muestran cómo lo hace RecoverAnything. <a href="/es/recoveranything/pro/">Avísame cuando salga</a>.</div>
+<ol>
+<li>Descomprime el programa <strong>en otro disco</strong> (no en la unidad formateada) y ejecútalo como administrador.</li>
+<li>Conecta la unidad y ve a <em>Recuperar</em>. Selecciónala en <em>Origen</em>.</li>
+<li>Elige una carpeta de <em>Destino</em> en otro disco.</li>
+<li>En <em>Métodos</em> deja marcados «Borrados con nombre» y «Buscar por contenido», y <strong>marca «También en el espacio ocupado (disco formateado)»</strong>. Elige las categorías (por ejemplo, «Fotos y vídeos» o «Documentos»).</li>
+<li>Pulsa <em>Empezar la recuperación</em>. Tras un formateo rápido el programa recupera nombres de los restos del sistema de archivos cuando quedan, y busca por contenido el resto (116 formatos).</li>
+<li>En <em>Resultados</em>, filtra por «Validados», mira las vistas previas y guarda los marcados en el otro disco.</li>
+</ol>
+<figure class="appshot"><div class="chrome" aria-hidden="true"><span class="d"></span><span class="d"></span><span class="d"></span><span class="lbl">RecoverAnything</span></div><img src="/recoveranything/app-recover-es.png" alt="Pantalla Recuperar de RecoverAnything con una tarjeta SD como origen, el método «También en el espacio ocupado (disco formateado)» y las categorías de archivos" width="1380" height="860" loading="lazy" decoding="async"></figure>
+<p class="appcap">Para un disco formateado, activa «También en el espacio ocupado».</p>
+<p>Si la unidad se desconecta a mitad del escaneo, el programa lo detecta; y si la búsqueda se cancela, la siguiente en la misma carpeta continúa donde se quedó.</p>
+<h2>Qué esperar y límites</h2>
+<ul>
+<li>Lo encontrado solo por contenido <strong>no conserva su nombre ni su carpeta</strong>: saldrá ordenado por formato (Imágenes/jpg, Documentos/pdf…).</li>
+<li>Los archivos de un tamaño grande pueden estar fragmentados; solo se reensamblan los JPEG de dos trozos.</li>
+<li>Si ya escribiste mucho después de formatear, parte de los archivos se habrá perdido; el programa los marca como dañados.</li>
+</ul>
+<h2>Preguntas frecuentes</h2>
+<h3>¿Se pueden recuperar los archivos de una tarjeta SD formateada?</h3>
+<p>Normalmente sí tras un formateo rápido, si no se escribió nada después. Tras un formateo completo en Windows, no.</p>
+<h3>¿Recuperará los nombres de las carpetas y archivos?</h3>
+<p>A veces: tras un formateo rápido salen nombres de los restos del sistema de archivos. Lo que se halla solo por contenido sale con un nombre generado.</p>
+<h3>¿Puedo recuperar el USB en el mismo USB?</h3>
+<p>No. Guarda siempre lo recuperado en otro disco; el programa no te deja usar el que rescatas.</p>
+<h3>¿Es mejor probar con un programa gratis o llevarlo a un técnico?</h3>
+<p>Escanear no modifica nada, así que probar es seguro. Si el soporte está roto físicamente (no lo reconoce nadie), conviene un servicio especializado.</p>
+<h2>Más guías</h2>
+<ul>
+<li><a href="/es/recoveranything/guias/disco-pide-formatear-raw/">Windows me pide formatear el disco o el USB (RAW): qué hacer sin perder los archivos</a></li>
+<li><a href="/es/recoveranything/guias/recuperar-fotos-borradas/">Cómo recuperar fotos borradas del ordenador, la tarjeta SD o el móvil</a></li>
+<li><a href="/es/recoveranything/guias/recuperar-archivos-borrados-windows/">Cómo recuperar archivos borrados en Windows 10 y Windows 11</a></li>
+<li><a href="/es/recoveranything/guias/">Todas las guías →</a></li>
+</ul>
+<hr>
+<div class="cta"><a class="btn btn-pri" href="/es/recoveranything/pro/">Disponible muy pronto · Avísame</a><a class="btn btn-am" href="/es/recoveranything/">Sobre RecoverAnything</a></div>
+<p class="small">La versión gratis llegará muy pronto: busca, previsualiza y verifica sin límites y guarda hasta 1 GB de cada disco, para uso personal.</p>
+<p class="small">Actualizado: <time datetime="2026-12-01">2026-12-01</time></p>
+</article>
+</main>
+<footer>
+  <div class="wrap">
+    <span class="flinks">
+      <a href="/es/recoveranything/guias/">Guías</a>
+      <a href="/es/recoveranything/terminos/">Términos</a>
+      <a href="/es/recoveranything/privacidad/">Privacidad</a>
+      <a href="/es/recoveranything/reembolsos/">Reembolsos</a>
+      <a href="/es/terminos/">Términos de venta</a>
+      <a href="/es/aviso-legal/">Aviso legal</a>
+      <a href="/es/recoveranything/terceros/">Licencias de terceros</a>
+      <a href="mailto:contacto@capas.dev">Contacto: contacto@capas.dev</a>
+      <a href="/es/">CAPAS</a>
+    </span>
+    <span class="copy">© 2026 @angelazo · Todos los derechos reservados</span>
+  </div>
+</footer>
+<script>
+(function(){var root=document.documentElement,TK="capas-theme",b=document.getElementById("themeBtn");
+try{var s=localStorage.getItem(TK);if(s)root.setAttribute("data-theme",s);}catch(e){}
+function cur(){return root.getAttribute("data-theme")||((window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches)?"dark":"light");}
+if(b)b.addEventListener("click",function(){var n=cur()==="dark"?"light":"dark";root.setAttribute("data-theme",n);try{localStorage.setItem(TK,n);}catch(e){}});}());
+</script>
+</body>
+</html>

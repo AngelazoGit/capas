@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Windows pide formatear el disco o USB: qué hacer (RAW)</title>
+<meta name="description" content="«Debe formatear el disco antes de usarlo»: no formatees. Qué significa RAW, cómo no perder tus archivos y cómo recuperarlos con RecoverAnything.">
+<link rel="canonical" href="https://capas.dev/es/recoveranything/guias/disco-pide-formatear-raw/">
+<meta name="theme-color" content="#6d5cf5">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CAPAS">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="Windows pide formatear el disco o USB: qué hacer (RAW)">
+<meta property="og:description" content="«Debe formatear el disco antes de usarlo»: no formatees. Qué significa RAW, cómo no perder tus archivos y cómo recuperarlos con RecoverAnything.">
+<meta property="og:url" content="https://capas.dev/es/recoveranything/guias/disco-pide-formatear-raw/">
+<meta property="og:image" content="https://capas.dev/recoveranything/og-es.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RecoverAnything — recuperación de archivos para Windows, macOS y Linux">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Windows pide formatear el disco o USB: qué hacer (RAW)">
+<meta name="twitter:description" content="«Debe formatear el disco antes de usarlo»: no formatees. Qué significa RAW, cómo no perder tus archivos y cómo recuperarlos con RecoverAnything.">
+<meta name="twitter:image" content="https://capas.dev/recoveranything/og-es.png">
+<link rel="alternate" hreflang="en" href="https://capas.dev/recoveranything/guides/disk-asks-to-format-raw/">
+<link rel="alternate" hreflang="es" href="https://capas.dev/es/recoveranything/guias/disco-pide-formatear-raw/">
+<link rel="alternate" hreflang="x-default" href="https://capas.dev/recoveranything/guides/disk-asks-to-format-raw/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap"></noscript>
+<link rel="stylesheet" href="/recoveranything/ra.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Windows me pide formatear el disco o el USB (RAW): qué hacer sin perder los archivos","description":"«Debe formatear el disco antes de usarlo»: no formatees. Qué significa RAW, cómo no perder tus archivos y cómo recuperarlos con RecoverAnything.","inLanguage":"es","url":"https://capas.dev/es/recoveranything/guias/disco-pide-formatear-raw/","mainEntityOfPage":"https://capas.dev/es/recoveranything/guias/disco-pide-formatear-raw/","image":"https://capas.dev/recoveranything/og-es.png","datePublished":"2026-12-01","dateModified":"2026-12-01","author":{"@type":"Person","name":"@angelazo"},"about":{"@type":"SoftwareApplication","name":"RecoverAnything","url":"https://capas.dev/es/recoveranything/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"RecoverAnything","item":"https://capas.dev/es/recoveranything/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://capas.dev/es/recoveranything/guias/"},{"@type":"ListItem","position":3,"name":"Pide formatear / RAW","item":"https://capas.dev/es/recoveranything/guias/disco-pide-formatear-raw/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué hago si Windows me pide formatear el disco?","acceptedAnswer":{"@type":"Answer","text":"Pulsa Cancelar. Suele significar que el sistema de archivos está dañado (RAW) y formatear borraría el índice de archivos. Rescata primero lo que puedas a otro disco."}},{"@type":"Question","name":"¿Qué significa que un disco aparezca como RAW?","acceptedAnswer":{"@type":"Answer","text":"Que Windows no reconoce su sistema de archivos. Los datos suelen seguir ahí; lo que falta es el índice que los describe."}},{"@type":"Question","name":"¿Puedo arreglarlo con CHKDSK?","acceptedAnswer":{"@type":"Answer","text":"Puede funcionar, pero reescribe estructuras del disco. Si los archivos importan, recupera primero y repara después."}},{"@type":"Question","name":"¿Funciona en discos de Mac o Linux?","acceptedAnswer":{"@type":"Answer","text":"Sí: lee APFS, HFS+, ext4, XFS y Btrfs, además de NTFS, FAT y exFAT."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="wordmark" href="/es/recoveranything/" aria-label="RecoverAnything"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12.5" fill="none" stroke="#7c6cff" stroke-width="2.6" stroke-dasharray="58 21" stroke-linecap="round"/><path d="M11 9.5h7l4 4V23H11z" fill="#6d5cf5"/><path d="M18 9.5v4h4" fill="#a99bff"/><path d="M27 6l-.6 4.4-4.4-.6" fill="none" stroke="#7c6cff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nm">RECOVER<b>ANYTHING</b></span></a>
+    <nav aria-label="Principal">
+      <a class="nl nl-x" href="/es/">CAPAS</a>
+      <a class="nl nl-x nl-tab" href="/es/recoveranything/">RecoverAnything</a>
+      <a class="nl nl-g" href="/es/recoveranything/guias/">GUÍAS</a>
+      <a class="tbtn lang" id="langLink" href="/recoveranything/guides/disk-asks-to-format-raw/" hreflang="en" lang="en" title="English" aria-label="English"><span>EN</span>/<span class="on">ES</span></a>
+      <button class="tbtn" id="themeBtn" type="button" aria-label="Cambiar tema claro/oscuro" title="Cambiar tema claro/oscuro">◐</button>
+      <a class="btn btn-pri btn-sm" href="/es/recoveranything/pro/">Avísame</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<article class="wrap doc guide">
+<nav class="crumbs" aria-label="Migas de pan"><a href="/es/recoveranything/">RecoverAnything</a> <span aria-hidden="true">›</span> <a href="/es/recoveranything/guias/">Guías</a> <span aria-hidden="true">›</span> <span aria-current="page">Pide formatear / RAW</span></nav>
+<h1>Windows me pide formatear el disco o el USB (RAW): qué hacer sin perder los archivos</h1>
+<p><strong>Pulsa «Cancelar»: no formatees.</strong> Si Windows dice «Debe formatear el disco antes de usarlo» o el disco aparece como RAW, casi siempre significa que el sistema de archivos está dañado, o que es de Mac o Linux. Formatear borraría el índice de archivos y haría mucho más difícil rescatarlos.</p>
+<h2>Por qué pasa</h2>
+<ul>
+<li>El sistema de archivos se dañó (corte de luz, expulsar sin avisar, un fallo del disco o de un virus).</li>
+<li>La partición se borró o cambió de tamaño.</li>
+<li>El disco usa un formato que Windows no lee (APFS, ext4…).</li>
+<li>El disco o su cable fallan. Si hace ruidos o va muy lento, no insistas: haz antes una imagen.</li>
+</ul>
+<h2>Qué hacer, en orden</h2>
+<ol>
+<li><strong>Cancela</strong> el aviso de formatear. En Mac, ante «Inicializar…» pulsa Ignorar.</li>
+<li><strong>No ejecutes tampoco CHKDSK (ni «reparar el disco») antes de recuperar:</strong> puede reescribir estructuras del sistema de archivos. Primero rescata, después repara.</li>
+<li>Prueba otro puerto o cable. A veces solo es eso.</li>
+<li>Rescata los archivos <strong>a otro disco</strong> con un programa de solo lectura, y solo entonces repara o formatea el original.</li>
+</ol>
+<h2>Paso a paso con RecoverAnything</h2>
+<div class="note"><b>RecoverAnything llegará muy pronto y todavía no se puede descargar.</b> Los consejos de arriba sirven con cualquier programa de recuperación; los pasos de abajo muestran cómo lo hace RecoverAnything. <a href="/es/recoveranything/pro/">Avísame cuando salga</a>.</div>
+<ol>
+<li>Ejecuta el programa desde <strong>otro disco</strong>, como administrador.</li>
+<li>En <em>Recuperar</em> verás el disco con el aviso <strong>«No lo formatees aunque el sistema te lo pida»</strong>: el programa marca así los discos con el sistema de archivos dañado.</li>
+<li>Selecciónalo, elige una carpeta de destino en otro disco y las categorías que quieres.</li>
+<li>Deja activados «Borrados con nombre» y «Buscar por contenido». El programa encuentra particiones perdidas por su sector de arranque (o su copia) y busca por contenido lo que ya no tiene nombre. Si el disco no abre, la opción «Incluir archivos no borrados» saca también lo que sigue ahí.</li>
+<li>Pulsa <em>Empezar la recuperación</em>, revisa <em>Resultados</em> y guarda lo marcado.</li>
+</ol>
+<figure class="appshot"><div class="chrome" aria-hidden="true"><span class="d"></span><span class="d"></span><span class="d"></span><span class="lbl">RecoverAnything</span></div><img src="/recoveranything/app-home-es.png" alt="Pantalla de inicio de RecoverAnything con los discos detectados y las acciones: recuperar todo, borrados con nombre, disco formateado o dañado y reparar archivos" width="1380" height="860" loading="lazy" decoding="async"></figure>
+<p class="appcap">Inicio: «Disco formateado o dañado» busca por contenido aunque no quede sistema de archivos.</p>
+<p>Si el disco falla físicamente, el programa mira su salud SMART antes de empezar y puede hacer una imagen en cuatro pasadas, con mapa reanudable, para que trabajes sobre la copia y no fuerces el disco.</p>
+<h2>Límites</h2>
+<ul>
+<li>BitLocker se detecta pero no se descifra.</li>
+<li>Los discos con daño físico grave pueden requerir un laboratorio especializado.</li>
+<li>Por contenido no se conservan nombres ni carpetas.</li>
+</ul>
+<h2>Preguntas frecuentes</h2>
+<h3>¿Qué hago si Windows me pide formatear el disco?</h3>
+<p>Pulsa Cancelar. Suele significar que el sistema de archivos está dañado (RAW) y formatear borraría el índice de archivos. Rescata primero lo que puedas a otro disco.</p>
+<h3>¿Qué significa que un disco aparezca como RAW?</h3>
+<p>Que Windows no reconoce su sistema de archivos. Los datos suelen seguir ahí; lo que falta es el índice que los describe.</p>
+<h3>¿Puedo arreglarlo con CHKDSK?</h3>
+<p>Puede funcionar, pero reescribe estructuras del disco. Si los archivos importan, recupera primero y repara después.</p>
+<h3>¿Funciona en discos de Mac o Linux?</h3>
+<p>Sí: lee APFS, HFS+, ext4, XFS y Btrfs, además de NTFS, FAT y exFAT.</p>
+<h2>Más guías</h2>
+<ul>
+<li><a href="/es/recoveranything/guias/recuperar-usb-o-tarjeta-sd-formateada/">Cómo recuperar archivos de un USB o una tarjeta SD formateada</a></li>
+<li><a href="/es/recoveranything/guias/recuperar-archivos-borrados-windows/">Cómo recuperar archivos borrados en Windows 10 y Windows 11</a></li>
+<li><a href="/es/recoveranything/guias/recuperar-fotos-borradas/">Cómo recuperar fotos borradas del ordenador, la tarjeta SD o el móvil</a></li>
+<li><a href="/es/recoveranything/guias/">Todas las guías →</a></li>
+</ul>
+<hr>
+<div class="cta"><a class="btn btn-pri" href="/es/recoveranything/pro/">Disponible muy pronto · Avísame</a><a class="btn btn-am" href="/es/recoveranything/">Sobre RecoverAnything</a></div>
+<p class="small">La versión gratis llegará muy pronto: busca, previsualiza y verifica sin límites y guarda hasta 1 GB de cada disco, para uso personal.</p>
+<p class="small">Actualizado: <time datetime="2026-12-01">2026-12-01</time></p>
+</article>
+</main>
+<footer>
+  <div class="wrap">
+    <span class="flinks">
+      <a href="/es/recoveranything/guias/">Guías</a>
+      <a href="/es/recoveranything/terminos/">Términos</a>
+      <a href="/es/recoveranything/privacidad/">Privacidad</a>
+      <a href="/es/recoveranything/reembolsos/">Reembolsos</a>
+      <a href="/es/terminos/">Términos de venta</a>
+      <a href="/es/aviso-legal/">Aviso legal</a>
+      <a href="/es/recoveranything/terceros/">Licencias de terceros</a>
+      <a href="mailto:contacto@capas.dev">Contacto: contacto@capas.dev</a>
+      <a href="/es/">CAPAS</a>
+    </span>
+    <span class="copy">© 2026 @angelazo · Todos los derechos reservados</span>
+  </div>
+</footer>
+<script>
+(function(){var root=document.documentElement,TK="capas-theme",b=document.getElementById("themeBtn");
+try{var s=localStorage.getItem(TK);if(s)root.setAttribute("data-theme",s);}catch(e){}
+function cur(){return root.getAttribute("data-theme")||((window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches)?"dark":"light");}
+if(b)b.addEventListener("click",function(){var n=cur()==="dark"?"light":"dark";root.setAttribute("data-theme",n);try{localStorage.setItem(TK,n);}catch(e){}});}());
+</script>
+</body>
+</html>

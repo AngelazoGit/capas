@@ -34,3 +34,12 @@ node docs/tools/legal_recoveranything.js
 
 Contacto general del sitio: `contacto@capas.dev`. El soporte técnico del programa
 sigue siendo `recoveranything@capas.dev`.
+
+## SEO y guías
+
+Las guías (`/recoveranything/guides/…` y `/es/recoveranything/guias/…`) y el
+`docs/sitemap.xml` los genera `docs/tools/make_guias_recoveranything.js`, que
+`make_es_recoveranything.js` llama al terminar. El texto de las guías está en
+`docs/tools/src/recoveranything/guias/contenido-{es,en}.js`. Plan de palabras
+clave, títulos y datos estructurados: `docs/recoveranything/SEO.md`. Comprobación
+automática (necesita playwright): `node docs/tools/verificar_seo_ra.js`.

@@ -72,7 +72,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .bar nav a.nl{white-space:nowrap}
 .bar nav a.nl:hover{color:var(--ink)}
 .nl{display:none}
-@media(min-width:880px){.nl{display:inline}}
+@media(min-width:1160px){.nl{display:inline}}
 .bar nav a.nl.nl-x{display:inline}
 .bar nav a.nl.nl-x:first-child{margin-left:.5rem}
 @media(max-width:559px){.bar nav a.nl.nl-tab{display:none}}
@@ -289,3 +289,21 @@ section[id]{scroll-margin-top:64px}
   .bar .wrap{gap:.7rem}
   .bar nav{gap:.5rem;margin-left:auto}
 }
+/* Guías y migas de pan (SEO) */
+.crumbs{font-size:.8rem;color:var(--faint);margin-bottom:1rem;display:flex;flex-wrap:wrap;gap:.35rem}
+.crumbs a{color:var(--slate);text-decoration:none}
+.crumbs a:hover{color:var(--ink);text-decoration:underline}
+.doc.guide .appshot{margin:1.2rem 0 0}
+.doc.guide .appcap{margin:.4rem 0 1.2rem}
+.doc.guide .tblw{margin:1rem 0}
+.doc .note{margin:1rem 0}
+.doc .note a{color:var(--green-ink)}
+.doc a.btn{color:var(--slate);text-decoration:none}
+.doc a.btn-pri{color:#fff}
+.doc.guide .cta{margin:1.2rem 0 .4rem}
+.gcards{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:1.2rem 0}
+.gcard{display:block;border:1px solid var(--border);background:var(--panel);border-radius:12px;padding:.9rem 1rem;text-decoration:none;color:var(--ink)}
+.gcard b{display:block;font-size:1rem}
+.gcard span{display:block;font-size:.86rem;color:var(--slate);margin-top:.25rem}
+.gcard:hover{border-color:var(--green)}
+.doc .gcards a.gcard{color:var(--ink)}

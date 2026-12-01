@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Recuperar archivos borrados en Mac: Time Machine y más</title>
+<meta name="description" content="Archivos borrados en un Mac: Papelera, Time Machine, iCloud y cuándo se puede recuperar de discos externos, USB o tarjetas SD con RecoverAnything, sin conexión.">
+<link rel="canonical" href="https://capas.dev/es/recoveranything/guias/recuperar-archivos-borrados-mac/">
+<meta name="theme-color" content="#6d5cf5">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CAPAS">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="Recuperar archivos borrados en Mac: Time Machine y más">
+<meta property="og:description" content="Archivos borrados en un Mac: Papelera, Time Machine, iCloud y cuándo se puede recuperar de discos externos, USB o tarjetas SD con RecoverAnything, sin conexión.">
+<meta property="og:url" content="https://capas.dev/es/recoveranything/guias/recuperar-archivos-borrados-mac/">
+<meta property="og:image" content="https://capas.dev/recoveranything/og-es.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RecoverAnything — recuperación de archivos para Windows, macOS y Linux">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Recuperar archivos borrados en Mac: Time Machine y más">
+<meta name="twitter:description" content="Archivos borrados en un Mac: Papelera, Time Machine, iCloud y cuándo se puede recuperar de discos externos, USB o tarjetas SD con RecoverAnything, sin conexión.">
+<meta name="twitter:image" content="https://capas.dev/recoveranything/og-es.png">
+<link rel="alternate" hreflang="en" href="https://capas.dev/recoveranything/guides/recover-deleted-files-mac/">
+<link rel="alternate" hreflang="es" href="https://capas.dev/es/recoveranything/guias/recuperar-archivos-borrados-mac/">
+<link rel="alternate" hreflang="x-default" href="https://capas.dev/recoveranything/guides/recover-deleted-files-mac/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap"></noscript>
+<link rel="stylesheet" href="/recoveranything/ra.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Cómo recuperar archivos borrados en un Mac (macOS)","description":"Archivos borrados en un Mac: Papelera, Time Machine, iCloud y cuándo se puede recuperar de discos externos, USB o tarjetas SD con RecoverAnything, sin conexión.","inLanguage":"es","url":"https://capas.dev/es/recoveranything/guias/recuperar-archivos-borrados-mac/","mainEntityOfPage":"https://capas.dev/es/recoveranything/guias/recuperar-archivos-borrados-mac/","image":"https://capas.dev/recoveranything/og-es.png","datePublished":"2026-12-01","dateModified":"2026-12-01","author":{"@type":"Person","name":"@angelazo"},"about":{"@type":"SoftwareApplication","name":"RecoverAnything","url":"https://capas.dev/es/recoveranything/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"RecoverAnything","item":"https://capas.dev/es/recoveranything/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://capas.dev/es/recoveranything/guias/"},{"@type":"ListItem","position":3,"name":"Mac","item":"https://capas.dev/es/recoveranything/guias/recuperar-archivos-borrados-mac/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Se puede recuperar la Papelera de un Mac después de vaciarla?","acceptedAnswer":{"@type":"Answer","text":"Primero mira Time Machine e iCloud. En el SSD interno de un Mac moderno es muy improbable; en discos externos y tarjetas puede funcionar."}},{"@type":"Question","name":"¿Funciona en un Mac con Apple silicon?","acceptedAnswer":{"@type":"Answer","text":"El programa lee discos externos y tarjetas. El disco interno cifrado de estos Mac es el caso más difícil, y lo que ya se borró de verdad no suele recuperarse."}},{"@type":"Question","name":"¿Qué hago si el Mac me pide inicializar un disco?","acceptedAnswer":{"@type":"Answer","text":"Pulsa Ignorar y no lo inicialices: inicializar borra el índice del disco."}},{"@type":"Question","name":"¿Lee discos de Windows desde el Mac?","acceptedAnswer":{"@type":"Answer","text":"Sí: NTFS, FAT y exFAT, además de APFS, HFS+, ext4, XFS y Btrfs."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="wordmark" href="/es/recoveranything/" aria-label="RecoverAnything"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12.5" fill="none" stroke="#7c6cff" stroke-width="2.6" stroke-dasharray="58 21" stroke-linecap="round"/><path d="M11 9.5h7l4 4V23H11z" fill="#6d5cf5"/><path d="M18 9.5v4h4" fill="#a99bff"/><path d="M27 6l-.6 4.4-4.4-.6" fill="none" stroke="#7c6cff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nm">RECOVER<b>ANYTHING</b></span></a>
+    <nav aria-label="Principal">
+      <a class="nl nl-x" href="/es/">CAPAS</a>
+      <a class="nl nl-x nl-tab" href="/es/recoveranything/">RecoverAnything</a>
+      <a class="nl nl-g" href="/es/recoveranything/guias/">GUÍAS</a>
+      <a class="tbtn lang" id="langLink" href="/recoveranything/guides/recover-deleted-files-mac/" hreflang="en" lang="en" title="English" aria-label="English"><span>EN</span>/<span class="on">ES</span></a>
+      <button class="tbtn" id="themeBtn" type="button" aria-label="Cambiar tema claro/oscuro" title="Cambiar tema claro/oscuro">◐</button>
+      <a class="btn btn-pri btn-sm" href="/es/recoveranything/pro/">Avísame</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<article class="wrap doc guide">
+<nav class="crumbs" aria-label="Migas de pan"><a href="/es/recoveranything/">RecoverAnything</a> <span aria-hidden="true">›</span> <a href="/es/recoveranything/guias/">Guías</a> <span aria-hidden="true">›</span> <span aria-current="page">Mac</span></nav>
+<h1>Cómo recuperar archivos borrados en un Mac (macOS)</h1>
+<p><strong>En un Mac, lo más fiable suele ser una copia</strong>, no un programa de recuperación: la Papelera, Time Machine o iCloud. Y hay un límite importante: en el SSD interno de un Mac moderno, lo que se borró de verdad casi nunca se recupera. Sí tiene sentido para discos externos, USB y tarjetas SD.</p>
+<h2>Primero, mira estos sitios</h2>
+<ol>
+<li><strong>Papelera:</strong> clic derecho en el archivo y «Devolver» (Put Back).</li>
+<li><strong>Time Machine:</strong> abre Time Machine, ve a la carpeta donde estaba y pulsa «Restaurar». También guarda instantáneas locales en el propio Mac.</li>
+<li><strong>iCloud Drive:</strong> en icloud.com, Drive, «Eliminados recientemente» (hasta 30 días). <strong>Fotos:</strong> álbum «Eliminados recientemente» (30 días).</li>
+<li>Dropbox, Google Drive y OneDrive: su papelera en la web.</li>
+</ol>
+<h2>Qué se puede y qué no recuperar en un Mac</h2>
+<ul>
+<li><strong>Disco externo, USB o tarjeta SD</strong> (APFS, HFS+, exFAT, FAT): sí tiene sentido intentarlo.</li>
+<li><strong>SSD interno con chip T2 o Apple silicon:</strong> los datos van cifrados por hardware y el espacio libre se descarta; recuperar un borrado del disco interno suele ser inviable. RecoverAnything detecta si el origen es un SSD y si su espacio libre está a ceros, y te avisa para que no te hagas ilusiones.</li>
+<li>Si el Mac no arranca, mira las opciones de Time Machine o de un servicio especializado.</li>
+</ul>
+<h2>Con RecoverAnything en macOS</h2>
+<div class="note"><b>RecoverAnything llegará muy pronto y todavía no se puede descargar.</b> Los consejos de arriba sirven con cualquier programa de recuperación; los pasos de abajo muestran cómo lo hace RecoverAnything. <a href="/es/recoveranything/pro/">Avísame cuando salga</a>.</div>
+<ol>
+<li>Usa la versión de macOS (universal) en <strong>otro disco</strong>. La primera vez: clic derecho sobre la app y <em>Abrir</em>.</li>
+<li>Ejecútala como administrador (te ofrece reiniciarse así) y conecta el disco o la tarjeta. Si el Mac pide «Inicializar…», pulsa <strong>Ignorar</strong>.</li>
+<li>En <em>Recuperar</em>, elige el disco (aparece como <code>disk4</code>, por ejemplo) y una carpeta de destino en otro disco.</li>
+<li>Deja activados «Borrados con nombre» (HFS+, APFS) y «Buscar por contenido». Pulsa <em>Empezar la recuperación</em>.</li>
+<li>En <em>Resultados</em>, revisa y guarda los marcados.</li>
+</ol>
+<figure class="appshot"><div class="chrome" aria-hidden="true"><span class="d"></span><span class="d"></span><span class="d"></span><span class="lbl">RecoverAnything</span></div><img src="/recoveranything/app-home-es.png" alt="Pantalla de inicio de RecoverAnything en español con los discos detectados y acciones rápidas" width="1380" height="860" loading="lazy" decoding="async"></figure>
+<p class="appcap">La pantalla de inicio: recuperar todo, borrados con nombre, disco dañado o reparar.</p>
+<p>También abre imágenes de disco DMG y lee Pages, Numbers, Keynote, plist y otros formatos de Mac por contenido.</p>
+<h2>Para que no te vuelva a pasar</h2>
+<ul>
+<li>Conecta un disco a <strong>Time Machine</strong>: es la copia más sencilla en un Mac, y guarda versiones anteriores.</li>
+<li>Activa «Escritorio y Documentos» en iCloud Drive solo si entiendes que un borrado se sincroniza en todos tus dispositivos; su papelera guarda 30 días.</li>
+<li>Guarda una segunda copia fuera del Mac de lo que no puedas perder, y prueba a restaurarla alguna vez.</li>
+</ul>
+<h2>Preguntas frecuentes</h2>
+<h3>¿Se puede recuperar la Papelera de un Mac después de vaciarla?</h3>
+<p>Primero mira Time Machine e iCloud. En el SSD interno de un Mac moderno es muy improbable; en discos externos y tarjetas puede funcionar.</p>
+<h3>¿Funciona en un Mac con Apple silicon?</h3>
+<p>El programa lee discos externos y tarjetas. El disco interno cifrado de estos Mac es el caso más difícil, y lo que ya se borró de verdad no suele recuperarse.</p>
+<h3>¿Qué hago si el Mac me pide inicializar un disco?</h3>
+<p>Pulsa Ignorar y no lo inicialices: inicializar borra el índice del disco.</p>
+<h3>¿Lee discos de Windows desde el Mac?</h3>
+<p>Sí: NTFS, FAT y exFAT, además de APFS, HFS+, ext4, XFS y Btrfs.</p>
+<h2>Más guías</h2>
+<ul>
+<li><a href="/es/recoveranything/guias/recuperar-papelera-vaciada/">Cómo recuperar archivos de la papelera de reciclaje después de vaciarla</a></li>
+<li><a href="/es/recoveranything/guias/recuperar-archivos-borrados-windows/">Cómo recuperar archivos borrados en Windows 10 y Windows 11</a></li>
+<li><a href="/es/recoveranything/guias/recuperar-fotos-borradas/">Cómo recuperar fotos borradas del ordenador, la tarjeta SD o el móvil</a></li>
+<li><a href="/es/recoveranything/guias/">Todas las guías →</a></li>
+</ul>
+<hr>
+<div class="cta"><a class="btn btn-pri" href="/es/recoveranything/pro/">Disponible muy pronto · Avísame</a><a class="btn btn-am" href="/es/recoveranything/">Sobre RecoverAnything</a></div>
+<p class="small">La versión gratis llegará muy pronto: busca, previsualiza y verifica sin límites y guarda hasta 1 GB de cada disco, para uso personal.</p>
+<p class="small">Actualizado: <time datetime="2026-12-01">2026-12-01</time></p>
+</article>
+</main>
+<footer>
+  <div class="wrap">
+    <span class="flinks">
+      <a href="/es/recoveranything/guias/">Guías</a>
+      <a href="/es/recoveranything/terminos/">Términos</a>
+      <a href="/es/recoveranything/privacidad/">Privacidad</a>
+      <a href="/es/recoveranything/reembolsos/">Reembolsos</a>
+      <a href="/es/terminos/">Términos de venta</a>
+      <a href="/es/aviso-legal/">Aviso legal</a>
+      <a href="/es/recoveranything/terceros/">Licencias de terceros</a>
+      <a href="mailto:contacto@capas.dev">Contacto: contacto@capas.dev</a>
+      <a href="/es/">CAPAS</a>
+    </span>
+    <span class="copy">© 2026 @angelazo · Todos los derechos reservados</span>
+  </div>
+</footer>
+<script>
+(function(){var root=document.documentElement,TK="capas-theme",b=document.getElementById("themeBtn");
+try{var s=localStorage.getItem(TK);if(s)root.setAttribute("data-theme",s);}catch(e){}
+function cur(){return root.getAttribute("data-theme")||((window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches)?"dark":"light");}
+if(b)b.addEventListener("click",function(){var n=cur()==="dark"?"light":"dark";root.setAttribute("data-theme",n);try{localStorage.setItem(TK,n);}catch(e){}});}());
+</script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PhotoRec Alternative: Comparison on Public Forensic Images</title>
+<meta name="description" content="RecoverAnything vs PhotoRec 7.1 measured on public forensic images (NIST and Digital Corpora), with where each one wins and the limits of the test.">
+<link rel="canonical" href="https://capas.dev/recoveranything/guides/photorec-alternative/">
+<meta name="theme-color" content="#6d5cf5">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CAPAS">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:title" content="PhotoRec Alternative: Comparison on Public Forensic Images">
+<meta property="og:description" content="RecoverAnything vs PhotoRec 7.1 measured on public forensic images (NIST and Digital Corpora), with where each one wins and the limits of the test.">
+<meta property="og:url" content="https://capas.dev/recoveranything/guides/photorec-alternative/">
+<meta property="og:image" content="https://capas.dev/recoveranything/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RecoverAnything — file recovery for Windows, macOS and Linux">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PhotoRec Alternative: Comparison on Public Forensic Images">
+<meta name="twitter:description" content="RecoverAnything vs PhotoRec 7.1 measured on public forensic images (NIST and Digital Corpora), with where each one wins and the limits of the test.">
+<meta name="twitter:image" content="https://capas.dev/recoveranything/og.png">
+<link rel="alternate" hreflang="en" href="https://capas.dev/recoveranything/guides/photorec-alternative/">
+<link rel="alternate" hreflang="es" href="https://capas.dev/es/recoveranything/guias/alternativa-a-photorec/">
+<link rel="alternate" hreflang="x-default" href="https://capas.dev/recoveranything/guides/photorec-alternative/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap"></noscript>
+<link rel="stylesheet" href="/recoveranything/ra.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"PhotoRec alternative: what tests on public forensic images show","description":"RecoverAnything vs PhotoRec 7.1 measured on public forensic images (NIST and Digital Corpora), with where each one wins and the limits of the test.","inLanguage":"en","url":"https://capas.dev/recoveranything/guides/photorec-alternative/","mainEntityOfPage":"https://capas.dev/recoveranything/guides/photorec-alternative/","image":"https://capas.dev/recoveranything/og.png","datePublished":"2026-12-01","dateModified":"2026-12-01","author":{"@type":"Person","name":"@angelazo"},"about":{"@type":"SoftwareApplication","name":"RecoverAnything","url":"https://capas.dev/recoveranything/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"RecoverAnything","item":"https://capas.dev/recoveranything/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://capas.dev/recoveranything/guides/"},{"@type":"ListItem","position":3,"name":"PhotoRec alternative","item":"https://capas.dev/recoveranything/guides/photorec-alternative/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is RecoverAnything better than PhotoRec?","acceptedAnswer":{"@type":"Answer","text":"In the public tests it recovered more exact files in all three sets, but PhotoRec wins in specific cases and the tests are small. We do not present it as “better” in general."}},{"@type":"Question","name":"Why does PhotoRec score 0 on the deleted-files set?","acceptedAnswer":{"@type":"Answer","text":"Because those tests measure recovery by file-system metadata, which a carver is not designed for."}},{"@type":"Question","name":"Is it compared with Recuva, Disk Drill or EaseUS?","acceptedAnswer":{"@type":"Answer","text":"No. We only measured against PhotoRec and make no claims about other tools."}},{"@type":"Question","name":"Where is the full evaluation?","acceptedAnswer":{"@type":"Answer","text":"In the program's repository (docs/evaluacion.md), with the method and scripts."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="wordmark" href="/recoveranything/" aria-label="RecoverAnything"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12.5" fill="none" stroke="#7c6cff" stroke-width="2.6" stroke-dasharray="58 21" stroke-linecap="round"/><path d="M11 9.5h7l4 4V23H11z" fill="#6d5cf5"/><path d="M18 9.5v4h4" fill="#a99bff"/><path d="M27 6l-.6 4.4-4.4-.6" fill="none" stroke="#7c6cff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nm">RECOVER<b>ANYTHING</b></span></a>
+    <nav aria-label="Main">
+      <a class="nl nl-x" href="/">CAPAS</a>
+      <a class="nl nl-x nl-tab" href="/recoveranything/">RecoverAnything</a>
+      <a class="nl nl-g" href="/recoveranything/guides/">GUIDES</a>
+      <a class="tbtn lang" id="langLink" href="/es/recoveranything/guias/alternativa-a-photorec/" hreflang="es" lang="es" title="Español" aria-label="Español"><span class="on">EN</span>/<span>ES</span></a>
+      <button class="tbtn" id="themeBtn" type="button" aria-label="Toggle light/dark theme" title="Toggle light/dark theme">◐</button>
+      <a class="btn btn-pri btn-sm" href="/recoveranything/pro/">Notify me</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<article class="wrap doc guide">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/recoveranything/">RecoverAnything</a> <span aria-hidden="true">›</span> <a href="/recoveranything/guides/">Guides</a> <span aria-hidden="true">›</span> <span aria-current="page">PhotoRec alternative</span></nav>
+<h1>PhotoRec alternative: what tests on public forensic images show</h1>
+<p>PhotoRec is a well-known, free, open-source tool that <strong>carves files by their content</strong>. RecoverAnything does that too, but it also reads file-system metadata to bring back deleted files with their names and folders. This page summarizes a comparison the author measured on public forensic images, <strong>including where PhotoRec wins</strong>.</p>
+<h2>What was measured</h2>
+<p>Three public sets with known ground truth: the <em>nps-2009-canon2</em> camera SD card from Digital Corpora, the 30 <em>File Carving</em> images from NIST CFReDS, and the 78 <em>Deleted File Recovery</em> images from NIST. A file counts as recovered only if it comes out <strong>byte for byte identical</strong>. Same check for both tools (RecoverAnything 0.1.0 and PhotoRec 7.1).</p>
+<div class="tblw"><table class="tbl"><thead><tr><th>Set</th><th>Recoverable</th><th>RecoverAnything</th><th>PhotoRec 7.1</th><th>False positives (RA / PhotoRec)</th></tr></thead><tbody>
+<tr><td>Digital Corpora nps-2009-canon2 (SD card, FAT)</td><td class="n">37</td><td class="n">35 (94.6 %)</td><td class="n">31 (83.8 %)</td><td class="n">4 / 0</td></tr>
+<tr><td>NIST CFReDS File Carving (30 images)</td><td class="n">150</td><td class="n">84 (56.0 %)</td><td class="n">65 (43.3 %)</td><td class="n">8 / 75</td></tr>
+<tr><td>NIST CFReDS Deleted File Recovery (78 images)</td><td class="n">527</td><td class="n">397 (75.3 %)</td><td class="n">0 (0.0 %)</td><td class="n">150 / 65</td></tr>
+</tbody></table></div>
+<h2>How to read the numbers</h2>
+<ul>
+<li>The last set tests <strong>recovery by file-system metadata</strong>. PhotoRec, a carver, is not designed for that: the 0 is not a flaw, it is a different kind of tool.</li>
+<li><strong>PhotoRec still wins some cases</strong> in the carving set, such as chained nested videos (6 of 6 versus 4 of 6 in that category).</li>
+<li>Neither tool reassembles shuffled or braided fragments (0 of 60).</li>
+<li>RecoverAnything produces more false positives on the deleted-files set (150 versus 65), and labels each file Verified, Damaged or Partial so you know.</li>
+<li>Measured by the author, on small images. <strong>Your results will vary with your disk.</strong></li>
+</ul>
+<h2>When to use each</h2>
+<ul>
+<li><strong>RecoverAnything:</strong> if you want names and folders, a graphical interface, a check on every file and warnings (TRIM, overwritten data). It is read-only and never writes to the source disk. It is currently in “coming very soon” mode: it cannot be downloaded yet.</li>
+<li><strong>PhotoRec:</strong> free, command-line, long established in content carving, with cases where it wins. If you already use it and it works for you, keep going.</li>
+</ul>
+<p>We have not compared RecoverAnything with other programs (Recuva, Disk Drill, EaseUS…), so we make no claims about them.</p>
+<h2>Meanwhile</h2>
+<p>Whatever the tool, the essentials are the same: stop using the disk, do not format, and save what you recover on another disk. See our guides on <a href="/recoveranything/guides/recover-deleted-photos/">deleted photos</a> and <a href="/recoveranything/guides/recover-formatted-usb-or-sd-card/">formatted USB drives and SD cards</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>Is RecoverAnything better than PhotoRec?</h3>
+<p>In the public tests it recovered more exact files in all three sets, but PhotoRec wins in specific cases and the tests are small. We do not present it as “better” in general.</p>
+<h3>Why does PhotoRec score 0 on the deleted-files set?</h3>
+<p>Because those tests measure recovery by file-system metadata, which a carver is not designed for.</p>
+<h3>Is it compared with Recuva, Disk Drill or EaseUS?</h3>
+<p>No. We only measured against PhotoRec and make no claims about other tools.</p>
+<h3>Where is the full evaluation?</h3>
+<p>In the program's repository (docs/evaluacion.md), with the method and scripts.</p>
+<h2>More guides</h2>
+<ul>
+<li><a href="/recoveranything/guides/recover-deleted-photos/">How to recover deleted photos from a computer, SD card or phone</a></li>
+<li><a href="/recoveranything/guides/recover-formatted-usb-or-sd-card/">How to recover files from a formatted USB drive or SD card</a></li>
+<li><a href="/recoveranything/guides/disk-asks-to-format-raw/">Windows asks me to format the disk or USB drive (RAW): what to do without losing files</a></li>
+<li><a href="/recoveranything/guides/">All guides →</a></li>
+</ul>
+<hr>
+<div class="cta"><a class="btn btn-pri" href="/recoveranything/pro/">Coming very soon · Notify me</a><a class="btn btn-am" href="/recoveranything/">About RecoverAnything</a></div>
+<p class="small">The free version is coming very soon: it scans, previews and verifies without limits and saves up to 1 GB from each disk, for personal use.</p>
+<p class="small">Updated: <time datetime="2026-12-01">2026-12-01</time></p>
+</article>
+</main>
+<footer>
+  <div class="wrap">
+    <span class="flinks">
+      <a href="/recoveranything/guides/">Guides</a>
+      <a href="/recoveranything/terminos/">Terms</a>
+      <a href="/recoveranything/privacidad/">Privacy</a>
+      <a href="/recoveranything/reembolsos/">Refunds</a>
+      <a href="/terminos/">Sales terms</a>
+      <a href="/aviso-legal/">Legal notice</a>
+      <a href="/recoveranything/terceros/">Third-party licenses</a>
+      <a href="mailto:contacto@capas.dev">Contact: contacto@capas.dev</a>
+      <a href="/">CAPAS</a>
+    </span>
+    <span class="copy">© 2026 @angelazo · All rights reserved</span>
+  </div>
+</footer>
+<script>
+(function(){var root=document.documentElement,TK="capas-theme",b=document.getElementById("themeBtn");
+try{var s=localStorage.getItem(TK);if(s)root.setAttribute("data-theme",s);}catch(e){}
+function cur(){return root.getAttribute("data-theme")||((window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches)?"dark":"light");}
+if(b)b.addEventListener("click",function(){var n=cur()==="dark"?"light":"dark";root.setAttribute("data-theme",n);try{localStorage.setItem(TK,n);}catch(e){}});}());
+</script>
+</body>
+</html>

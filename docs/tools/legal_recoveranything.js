@@ -23,6 +23,7 @@ const path = require('path');
 
 const DOCS = path.join(__dirname, '..');
 const BASE = 'https://capas.dev';
+const { FONTS_TAGS } = require('./seo_ra.js');
 const CFG = require('./recoveranything_config.js'); // DESCARGAS_ACTIVAS / LISTA_ACTIVA
 
 // Mientras los textos sean una plantilla pendiente de revisión se muestra el aviso
@@ -221,9 +222,7 @@ ${PENDIENTE_REVISION ? '<meta name="robots" content="noindex,follow">\n' : ''}<l
 <link rel="alternate" hreflang="es" href="${BASE}/es${p}">
 <link rel="alternate" hreflang="x-default" href="${BASE}${p}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+${FONTS_TAGS}
 <link rel="stylesheet" href="/recoveranything/ra.css">
 </head>
 <body>
@@ -247,6 +246,7 @@ ${PENDIENTE_REVISION ? `<div class="banner" role="note">${t.banner}</div>\n` : '
 <footer>
   <div class="wrap">
     <span class="flinks">
+      <a href="${t.pre}/recoveranything/${lang === 'es' ? 'guias' : 'guides'}/">${lang === 'es' ? 'Guías' : 'Guides'}</a>
       <a href="${t.pre}/recoveranything/terminos/">${t.terms}</a>
       <a href="${t.pre}/recoveranything/privacidad/">${t.privacy}</a>
       <a href="${t.pre}/recoveranything/reembolsos/">${t.refunds}</a>

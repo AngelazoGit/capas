@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Recuperar archivos borrados en Windows 10 y 11: guía</title>
+<meta name="description" content="Archivos borrados en Windows: dónde mirar primero (papelera, versiones anteriores, OneDrive) y cómo recuperarlos de NTFS, FAT y exFAT con RecoverAnything.">
+<link rel="canonical" href="https://capas.dev/es/recoveranything/guias/recuperar-archivos-borrados-windows/">
+<meta name="theme-color" content="#6d5cf5">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CAPAS">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="Recuperar archivos borrados en Windows 10 y 11: guía">
+<meta property="og:description" content="Archivos borrados en Windows: dónde mirar primero (papelera, versiones anteriores, OneDrive) y cómo recuperarlos de NTFS, FAT y exFAT con RecoverAnything.">
+<meta property="og:url" content="https://capas.dev/es/recoveranything/guias/recuperar-archivos-borrados-windows/">
+<meta property="og:image" content="https://capas.dev/recoveranything/og-es.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RecoverAnything — recuperación de archivos para Windows, macOS y Linux">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Recuperar archivos borrados en Windows 10 y 11: guía">
+<meta name="twitter:description" content="Archivos borrados en Windows: dónde mirar primero (papelera, versiones anteriores, OneDrive) y cómo recuperarlos de NTFS, FAT y exFAT con RecoverAnything.">
+<meta name="twitter:image" content="https://capas.dev/recoveranything/og-es.png">
+<link rel="alternate" hreflang="en" href="https://capas.dev/recoveranything/guides/recover-deleted-files-windows/">
+<link rel="alternate" hreflang="es" href="https://capas.dev/es/recoveranything/guias/recuperar-archivos-borrados-windows/">
+<link rel="alternate" hreflang="x-default" href="https://capas.dev/recoveranything/guides/recover-deleted-files-windows/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap"></noscript>
+<link rel="stylesheet" href="/recoveranything/ra.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Cómo recuperar archivos borrados en Windows 10 y Windows 11","description":"Archivos borrados en Windows: dónde mirar primero (papelera, versiones anteriores, OneDrive) y cómo recuperarlos de NTFS, FAT y exFAT con RecoverAnything.","inLanguage":"es","url":"https://capas.dev/es/recoveranything/guias/recuperar-archivos-borrados-windows/","mainEntityOfPage":"https://capas.dev/es/recoveranything/guias/recuperar-archivos-borrados-windows/","image":"https://capas.dev/recoveranything/og-es.png","datePublished":"2026-12-01","dateModified":"2026-12-01","author":{"@type":"Person","name":"@angelazo"},"about":{"@type":"SoftwareApplication","name":"RecoverAnything","url":"https://capas.dev/es/recoveranything/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"RecoverAnything","item":"https://capas.dev/es/recoveranything/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://capas.dev/es/recoveranything/guias/"},{"@type":"ListItem","position":3,"name":"Windows","item":"https://capas.dev/es/recoveranything/guias/recuperar-archivos-borrados-windows/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Se pueden recuperar archivos borrados permanentemente en Windows?","acceptedAnswer":{"@type":"Answer","text":"Muchas veces sí, si el espacio no se reutilizó y no es un SSD con TRIM. Prueba primero copias y versiones anteriores."}},{"@type":"Question","name":"¿Funciona con unidades NTFS, FAT y exFAT?","acceptedAnswer":{"@type":"Answer","text":"Sí: recupera nombres y carpetas en NTFS, FAT12/16/32 y exFAT, y busca por contenido en cualquier otro caso."}},{"@type":"Question","name":"¿Tengo que ejecutarlo como administrador?","acceptedAnswer":{"@type":"Answer","text":"Para leer discos directamente, sí. Las imágenes de disco funcionan sin ello."}},{"@type":"Question","name":"¿Es seguro? ¿Escribe en mi disco?","acceptedAnswer":{"@type":"Answer","text":"No escribe en el origen. Se abre en solo lectura y se niega a guardar en el mismo disco."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="wordmark" href="/es/recoveranything/" aria-label="RecoverAnything"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12.5" fill="none" stroke="#7c6cff" stroke-width="2.6" stroke-dasharray="58 21" stroke-linecap="round"/><path d="M11 9.5h7l4 4V23H11z" fill="#6d5cf5"/><path d="M18 9.5v4h4" fill="#a99bff"/><path d="M27 6l-.6 4.4-4.4-.6" fill="none" stroke="#7c6cff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nm">RECOVER<b>ANYTHING</b></span></a>
+    <nav aria-label="Principal">
+      <a class="nl nl-x" href="/es/">CAPAS</a>
+      <a class="nl nl-x nl-tab" href="/es/recoveranything/">RecoverAnything</a>
+      <a class="nl nl-g" href="/es/recoveranything/guias/">GUÍAS</a>
+      <a class="tbtn lang" id="langLink" href="/recoveranything/guides/recover-deleted-files-windows/" hreflang="en" lang="en" title="English" aria-label="English"><span>EN</span>/<span class="on">ES</span></a>
+      <button class="tbtn" id="themeBtn" type="button" aria-label="Cambiar tema claro/oscuro" title="Cambiar tema claro/oscuro">◐</button>
+      <a class="btn btn-pri btn-sm" href="/es/recoveranything/pro/">Avísame</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<article class="wrap doc guide">
+<nav class="crumbs" aria-label="Migas de pan"><a href="/es/recoveranything/">RecoverAnything</a> <span aria-hidden="true">›</span> <a href="/es/recoveranything/guias/">Guías</a> <span aria-hidden="true">›</span> <span aria-current="page">Windows</span></nav>
+<h1>Cómo recuperar archivos borrados en Windows 10 y Windows 11</h1>
+<p><strong>Los archivos borrados en Windows muchas veces se pueden recuperar</strong>, pero el orden importa: primero lo fácil (la papelera, las versiones anteriores, la nube) y después un programa que lea el disco. Y cuanto antes, mejor, porque Windows sigue escribiendo en el disco mientras lo usas.</p>
+<h2>Qué hacer ahora</h2>
+<ul>
+<li>Deja de instalar programas y de guardar archivos en ese disco.</li>
+<li>Si es el disco del sistema, usa el ordenador lo mínimo. El mejor momento para recuperar es antes de seguir trabajando.</li>
+<li>No instales el programa de recuperación en el mismo disco: ponlo en otro (un USB, por ejemplo).</li>
+</ul>
+<h2>Dónde mirar primero</h2>
+<ol>
+<li><strong>Papelera de reciclaje:</strong> clic derecho en el archivo, <em>Restaurar</em>.</li>
+<li><strong>Versiones anteriores:</strong> clic derecho en la carpeta, <em>Propiedades</em>, pestaña <em>Versiones anteriores</em> (en Windows 11, «Mostrar más opciones» si hace falta).</li>
+<li><strong>Historial de archivos</strong> (si lo tenías activado) y la carpeta <strong>Windows.old</strong>, que queda tras una actualización grande.</li>
+<li><strong>OneDrive:</strong> su papelera en la web (30 días; 93 en cuentas de trabajo o escuela). Lo mismo para Dropbox, Google Drive…</li>
+</ol>
+<p>Microsoft ofrece además «Windows File Recovery», una herramienta gratuita de línea de comandos. Esta guía usa un programa con interfaz gráfica.</p>
+<h2>Con RecoverAnything en Windows</h2>
+<div class="note"><b>RecoverAnything llegará muy pronto y todavía no se puede descargar.</b> Los consejos de arriba sirven con cualquier programa de recuperación; los pasos de abajo muestran cómo lo hace RecoverAnything. <a href="/es/recoveranything/pro/">Avísame cuando salga</a>.</div>
+<ol>
+<li>Descomprime el programa en otro disco y ejecútalo como administrador (acepta cuando te ofrezca reiniciarse así).</li>
+<li>En <em>Recuperar</em>, elige la unidad (por ejemplo, C: o una letra de disco externo) y una carpeta en otro disco.</li>
+<li>Marca las categorías y deja activados «Borrados con nombre» (NTFS, FAT12/16/32, exFAT) y «Buscar por contenido».</li>
+<li>Pulsa <em>Empezar la recuperación</em>. Los archivos borrados vuelven con su nombre y carpeta cuando el sistema conserva el registro; lo demás sale por contenido.</li>
+<li>En <em>Resultados</em>, filtra por «Validados» y guarda lo que necesites.</li>
+</ol>
+<figure class="appshot"><div class="chrome" aria-hidden="true"><span class="d"></span><span class="d"></span><span class="d"></span><span class="lbl">RecoverAnything</span></div><img src="/recoveranything/app-recover-es.png" alt="Pantalla Recuperar de RecoverAnything en Windows con la lista de discos, el destino y las categorías de archivos" width="1380" height="860" loading="lazy" decoding="async"></figure>
+<p class="appcap">Recuperar: origen, un destino en otro disco y qué buscar.</p>
+<p>El programa recupera además los elementos de la papelera con su ruta original, y lee las copias de sombra de Windows (VSS).</p>
+<h2>Límites que conviene conocer</h2>
+<ul>
+<li><strong>SSD y TRIM:</strong> Windows envía TRIM al borrar en SSD y el SSD puede vaciar los bloques libres. Si es así, ningún programa lo recupera.</li>
+<li><strong>Cuanto más uses el disco, menos recuperas.</strong></li>
+<li>BitLocker se detecta, pero no se descifra.</li>
+</ul>
+<h2>Para que no te vuelva a pasar</h2>
+<ul>
+<li>Activa el <strong>Historial de archivos</strong> con un disco externo, o usa OneDrive u otra nube con versiones.</li>
+<li>Guarda una segunda copia fuera del ordenador de lo que no puedas perder. Una copia que nunca has probado a restaurar no es una copia fiable.</li>
+<li>Antes de «limpiar» un disco o formatear, mira dos veces qué unidad es.</li>
+</ul>
+<h2>Preguntas frecuentes</h2>
+<h3>¿Se pueden recuperar archivos borrados permanentemente en Windows?</h3>
+<p>Muchas veces sí, si el espacio no se reutilizó y no es un SSD con TRIM. Prueba primero copias y versiones anteriores.</p>
+<h3>¿Funciona con unidades NTFS, FAT y exFAT?</h3>
+<p>Sí: recupera nombres y carpetas en NTFS, FAT12/16/32 y exFAT, y busca por contenido en cualquier otro caso.</p>
+<h3>¿Tengo que ejecutarlo como administrador?</h3>
+<p>Para leer discos directamente, sí. Las imágenes de disco funcionan sin ello.</p>
+<h3>¿Es seguro? ¿Escribe en mi disco?</h3>
+<p>No escribe en el origen. Se abre en solo lectura y se niega a guardar en el mismo disco.</p>
+<h2>Más guías</h2>
+<ul>
+<li><a href="/es/recoveranything/guias/recuperar-papelera-vaciada/">Cómo recuperar archivos de la papelera de reciclaje después de vaciarla</a></li>
+<li><a href="/es/recoveranything/guias/disco-pide-formatear-raw/">Windows me pide formatear el disco o el USB (RAW): qué hacer sin perder los archivos</a></li>
+<li><a href="/es/recoveranything/guias/recuperar-archivos-borrados-mac/">Cómo recuperar archivos borrados en un Mac (macOS)</a></li>
+<li><a href="/es/recoveranything/guias/">Todas las guías →</a></li>
+</ul>
+<hr>
+<div class="cta"><a class="btn btn-pri" href="/es/recoveranything/pro/">Disponible muy pronto · Avísame</a><a class="btn btn-am" href="/es/recoveranything/">Sobre RecoverAnything</a></div>
+<p class="small">La versión gratis llegará muy pronto: busca, previsualiza y verifica sin límites y guarda hasta 1 GB de cada disco, para uso personal.</p>
+<p class="small">Actualizado: <time datetime="2026-12-01">2026-12-01</time></p>
+</article>
+</main>
+<footer>
+  <div class="wrap">
+    <span class="flinks">
+      <a href="/es/recoveranything/guias/">Guías</a>
+      <a href="/es/recoveranything/terminos/">Términos</a>
+      <a href="/es/recoveranything/privacidad/">Privacidad</a>
+      <a href="/es/recoveranything/reembolsos/">Reembolsos</a>
+      <a href="/es/terminos/">Términos de venta</a>
+      <a href="/es/aviso-legal/">Aviso legal</a>
+      <a href="/es/recoveranything/terceros/">Licencias de terceros</a>
+      <a href="mailto:contacto@capas.dev">Contacto: contacto@capas.dev</a>
+      <a href="/es/">CAPAS</a>
+    </span>
+    <span class="copy">© 2026 @angelazo · Todos los derechos reservados</span>
+  </div>
+</footer>
+<script>
+(function(){var root=document.documentElement,TK="capas-theme",b=document.getElementById("themeBtn");
+try{var s=localStorage.getItem(TK);if(s)root.setAttribute("data-theme",s);}catch(e){}
+function cur(){return root.getAttribute("data-theme")||((window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches)?"dark":"light");}
+if(b)b.addEventListener("click",function(){var n=cur()==="dark"?"light":"dark";root.setAttribute("data-theme",n);try{localStorage.setItem(TK,n);}catch(e){}});}());
+</script>
+</body>
+</html>

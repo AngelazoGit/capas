@@ -1,27 +1,113 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>https://capas.dev/</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>1.0</priority>
+  <url><loc>https://capas.dev/</loc><lastmod>2026-11-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://capas.dev/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://capas.dev/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capas.dev/"/>
   </url>
-  <url><loc>https://capas.dev/es/</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.9</priority>
+  <url><loc>https://capas.dev/es/</loc><lastmod>2026-11-29</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://capas.dev/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://capas.dev/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capas.dev/"/>
   </url>
-  <url><loc>https://capas.dev/recoveranything/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+  <url><loc>https://capas.dev/recoveranything/</loc><lastmod>2026-12-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://capas.dev/recoveranything/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://capas.dev/es/recoveranything/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capas.dev/recoveranything/"/>
   </url>
-  <url><loc>https://capas.dev/es/recoveranything/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+  <url><loc>https://capas.dev/es/recoveranything/</loc><lastmod>2026-12-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://capas.dev/recoveranything/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://capas.dev/es/recoveranything/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capas.dev/recoveranything/"/>
   </url>
-  <url><loc>https://capas.dev/recoveranything/pro/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
+  <url><loc>https://capas.dev/recoveranything/pro/</loc><lastmod>2026-12-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://capas.dev/recoveranything/pro/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://capas.dev/es/recoveranything/pro/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capas.dev/recoveranything/pro/"/>
   </url>
-  <url><loc>https://capas.dev/es/recoveranything/pro/</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.5</priority>
+  <url><loc>https://capas.dev/es/recoveranything/pro/</loc><lastmod>2026-12-01</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://capas.dev/recoveranything/pro/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://capas.dev/es/recoveranything/pro/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capas.dev/recoveranything/pro/"/>
+  </url>
+  <url><loc>https://capas.dev/recoveranything/guides/</loc><lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capas.dev/recoveranything/guides/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://capas.dev/es/recoveranything/guias/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capas.dev/recoveranything/guides/"/>
+  </url>
+  <url><loc>https://capas.dev/es/recoveranything/guias/</loc><lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capas.dev/recoveranything/guides/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://capas.dev/es/recoveranything/guias/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capas.dev/recoveranything/guides/"/>
+  </url>
+  <url><loc>https://capas.dev/recoveranything/guides/recover-deleted-photos/</loc><lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capas.dev/recoveranything/guides/recover-deleted-photos/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://capas.dev/es/recoveranything/guias/recuperar-fotos-borradas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capas.dev/recoveranything/guides/recover-deleted-photos/"/>
+  </url>
+  <url><loc>https://capas.dev/es/recoveranything/guias/recuperar-fotos-borradas/</loc><lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capas.dev/recoveranything/guides/recover-deleted-photos/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://capas.dev/es/recoveranything/guias/recuperar-fotos-borradas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capas.dev/recoveranything/guides/recover-deleted-photos/"/>
+  </url>
+  <url><loc>https://capas.dev/recoveranything/guides/recover-formatted-usb-or-sd-card/</loc><lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capas.dev/recoveranything/guides/recover-formatted-usb-or-sd-card/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://capas.dev/es/recoveranything/guias/recuperar-usb-o-tarjeta-sd-formateada/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capas.dev/recoveranything/guides/recover-formatted-usb-or-sd-card/"/>
+  </url>
+  <url><loc>https://capas.dev/es/recoveranything/guias/recuperar-usb-o-tarjeta-sd-formateada/</loc><lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capas.dev/recoveranything/guides/recover-formatted-usb-or-sd-card/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://capas.dev/es/recoveranything/guias/recuperar-usb-o-tarjeta-sd-formateada/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capas.dev/recoveranything/guides/recover-formatted-usb-or-sd-card/"/>
+  </url>
+  <url><loc>https://capas.dev/recoveranything/guides/disk-asks-to-format-raw/</loc><lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capas.dev/recoveranything/guides/disk-asks-to-format-raw/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://capas.dev/es/recoveranything/guias/disco-pide-formatear-raw/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capas.dev/recoveranything/guides/disk-asks-to-format-raw/"/>
+  </url>
+  <url><loc>https://capas.dev/es/recoveranything/guias/disco-pide-formatear-raw/</loc><lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capas.dev/recoveranything/guides/disk-asks-to-format-raw/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://capas.dev/es/recoveranything/guias/disco-pide-formatear-raw/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capas.dev/recoveranything/guides/disk-asks-to-format-raw/"/>
+  </url>
+  <url><loc>https://capas.dev/recoveranything/guides/recover-emptied-recycle-bin/</loc><lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capas.dev/recoveranything/guides/recover-emptied-recycle-bin/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://capas.dev/es/recoveranything/guias/recuperar-papelera-vaciada/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capas.dev/recoveranything/guides/recover-emptied-recycle-bin/"/>
+  </url>
+  <url><loc>https://capas.dev/es/recoveranything/guias/recuperar-papelera-vaciada/</loc><lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capas.dev/recoveranything/guides/recover-emptied-recycle-bin/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://capas.dev/es/recoveranything/guias/recuperar-papelera-vaciada/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capas.dev/recoveranything/guides/recover-emptied-recycle-bin/"/>
+  </url>
+  <url><loc>https://capas.dev/recoveranything/guides/recover-deleted-files-windows/</loc><lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capas.dev/recoveranything/guides/recover-deleted-files-windows/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://capas.dev/es/recoveranything/guias/recuperar-archivos-borrados-windows/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capas.dev/recoveranything/guides/recover-deleted-files-windows/"/>
+  </url>
+  <url><loc>https://capas.dev/es/recoveranything/guias/recuperar-archivos-borrados-windows/</loc><lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capas.dev/recoveranything/guides/recover-deleted-files-windows/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://capas.dev/es/recoveranything/guias/recuperar-archivos-borrados-windows/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capas.dev/recoveranything/guides/recover-deleted-files-windows/"/>
+  </url>
+  <url><loc>https://capas.dev/recoveranything/guides/recover-deleted-files-mac/</loc><lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capas.dev/recoveranything/guides/recover-deleted-files-mac/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://capas.dev/es/recoveranything/guias/recuperar-archivos-borrados-mac/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capas.dev/recoveranything/guides/recover-deleted-files-mac/"/>
+  </url>
+  <url><loc>https://capas.dev/es/recoveranything/guias/recuperar-archivos-borrados-mac/</loc><lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capas.dev/recoveranything/guides/recover-deleted-files-mac/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://capas.dev/es/recoveranything/guias/recuperar-archivos-borrados-mac/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capas.dev/recoveranything/guides/recover-deleted-files-mac/"/>
+  </url>
+  <url><loc>https://capas.dev/recoveranything/guides/photorec-alternative/</loc><lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capas.dev/recoveranything/guides/photorec-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://capas.dev/es/recoveranything/guias/alternativa-a-photorec/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capas.dev/recoveranything/guides/photorec-alternative/"/>
+  </url>
+  <url><loc>https://capas.dev/es/recoveranything/guias/alternativa-a-photorec/</loc><lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capas.dev/recoveranything/guides/photorec-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://capas.dev/es/recoveranything/guias/alternativa-a-photorec/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capas.dev/recoveranything/guides/photorec-alternative/"/>
   </url>
 </urlset>
