@@ -1,9 +1,9 @@
 {
   "beta": {
-    "version": "1.0.0-beta.6",
-    "fecha": "2026-12-01",
-    "notas_es": "Ya se puede pegar (Ctrl+V) en todos los campos, también la clave de licencia, y funcionan los botones «Copiar».",
-    "notas_en": "Pasting (Ctrl+V) now works in every field, including the license key, and the “Copy” buttons work.",
+    "version": "1.0.0-beta.7",
+    "fecha": "2026-12-02",
+    "notas_es": "Pide administrador al abrir, marca el disco del sistema y los discos en caja USB, estima el tiempo antes de empezar, muestra el avance real al leer la MFT, añade miniaturas y filtro por fecha en Resultados y el informe para el cliente (plan Técnico). La licencia se conserva entre versiones y hay botón «Pegar».",
+    "notas_en": "Asks for administrator rights on start, marks the system disk and USB-enclosure disks, estimates the time before starting, shows real progress while reading the MFT, adds thumbnails and a date filter in Results and the client report (Technician plan). The license carries over between versions and there is a “Paste” button.",
     "descarga": null
   }
 }
