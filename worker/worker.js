@@ -6,11 +6,22 @@
 // con Resend. Idempotente: cada pedido conserva su misma clave aunque el webhook
 // se reintente. Nada de esto expone la clave privada: vive solo como secreto.
 //
-// Secretos (Settings → Variables → Encrypt): CAPAS_PRIVATE_KEY, LS_WEBHOOK_SECRET,
-// RESEND_API_KEY. Variables normales: FROM_EMAIL (opcional), STUDIO_VARIANT_ID /
-// PRO_VARIANT_ID (opcional). Binding KV: CAPAS_KEYS. Secreto opcional: ADMIN_SECRET.
+// Secretos (Settings → Variables → Encrypt): CAPAS_PRIVATE_KEY, STRIPE_WEBHOOK_SECRET
+// (o LS_WEBHOOK_SECRET), RESEND_API_KEY. Variables normales: FROM_EMAIL (opcional),
+// VENDEDOR_NOMBRE / VENDEDOR_NIF / VENDEDOR_DIRECCION (opcionales: identidad del vendedor
+// en el correo de confirmación; vacías = solo «@angelazo»). Binding KV: CAPAS_KEYS.
+// Secreto opcional: ADMIN_SECRET.
+//
+// Datos personales (RGPD): por pedido se guarda en KV solo {clave, edición, correo,
+// fecha, si aceptó los términos y la entrega inmediata}, para poder reenviar la clave y
+// probar el consentimiento; caduca sola a los RETENCION_DIAS (plazo mercantil, 6 años).
+// En los registros no se escribe nunca el correo ni la clave. Política publicada:
+// https://capas.dev/privacidad/ (apartado 2.4).
 
 const subtle = globalThis.crypto.subtle;
+// Conservación de cada pedido en KV (días). Ver docs/tools/legal_recoveranything.js
+// (política de privacidad, apartado 2.4): «lo borra solo a los 6 años».
+const RETENCION_DIAS = 6 * 365;
 const enc = (s) => new TextEncoder().encode(s);
 const hexToBytes = (h) => new Uint8Array(h.trim().match(/.{2}/g).map((x) => parseInt(x, 16)));
 const B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
@@ -82,7 +93,37 @@ function edicionDesde(session) {
   return importeDe(session) >= 3800 ? 'studio' : 'pro';
 }
 
-function emailHtml(token, edicion) {
+const escHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+// ¿Aceptó el comprador los términos en el pago? (Payment Link con «Require customers to
+// accept your terms of service»: Stripe lo devuelve en consent.terms_of_service.)
+const consintio = (s) => s?.consent?.terms_of_service === 'accepted';
+
+// Resumen de la compra para el correo: es la confirmación en soporte duradero que exige
+// la ley de consumidores (TRLGDCU arts. 98.7 y 103 m), con la constancia del consentimiento.
+function resumenCompra(env, session, rec) {
+  const cents = importeDe(session);
+  const moneda = String(session?.currency || 'usd').toUpperCase();
+  const importe = cents ? `${(cents / 100).toFixed(2)} ${moneda}` : '—';
+  const fecha = new Date((Number(session?.created) || Math.floor(rec.ts / 1000)) * 1000).toISOString().slice(0, 10);
+  const pedido = String(session?.payment_intent || session?.id || '');
+  const ed = rec.edicion === 'studio' ? 'Studio' : 'Pro';
+  const vendedor = [env.VENDEDOR_NOMBRE || '@angelazo', env.VENDEDOR_NIF, env.VENDEDOR_DIRECCION].filter(Boolean).map(escHtml).join(' · ');
+  const ok = rec.consentimiento;
+  return `<hr style="border:none;border-top:1px solid #e4e4ea;margin:18px 0">
+    <p style="color:#555;font-size:13px"><b>Purchase confirmation · Confirmación de la compra</b><br>
+    CAPAS ${ed} · ${escHtml(importe)} · ${fecha} · ${escHtml(pedido)}<br>
+    Seller / Vendedor: ${vendedor} · <a href="https://capas.dev/aviso-legal/">capas.dev/aviso-legal</a>${env.MERCHANT_OF_RECORD === 'stripe' ? '<br>Payment processed by Stripe as reseller (merchant of record). / Pago procesado por Stripe como revendedor.' : ''}</p>
+    <p style="color:#555;font-size:13px">${ok
+      ? 'You accepted the <a href="https://capas.dev/terminos/">sales terms</a> and expressly consented to immediate delivery of this digital content, acknowledging that you thereby lose the 14-day right of withdrawal. The legal guarantee of conformity still applies.'
+      : 'Sales terms: <a href="https://capas.dev/terminos/">capas.dev/terminos</a>. You may withdraw from this purchase within 14 days by writing to contacto@capas.dev. The legal guarantee of conformity applies.'}
+    <br>${ok
+      ? 'Aceptaste los <a href="https://capas.dev/es/terminos/">términos de venta</a> y consentiste expresamente la entrega inmediata de este contenido digital, reconociendo que así pierdes el derecho de desistimiento de 14 días. Mantienes la garantía legal de conformidad.'
+      : 'Términos de venta: <a href="https://capas.dev/es/terminos/">capas.dev/es/terminos</a>. Puedes desistir de esta compra en 14 días escribiendo a contacto@capas.dev. Tienes la garantía legal de conformidad.'}
+    <br>Privacy / Privacidad: <a href="https://capas.dev/privacidad/">capas.dev/privacidad</a></p>`;
+}
+
+function emailHtml(token, edicion, resumen = '') {
   const ed = edicion === 'studio' ? 'Studio' : 'Pro';
   return `<div style="font-family:system-ui,sans-serif;max-width:580px;margin:0 auto;color:#1a1b1f">
     <h2 style="font-family:Georgia,serif">Your CAPAS ${ed} license · Tu licencia CAPAS ${ed}</h2>
@@ -94,17 +135,18 @@ function emailHtml(token, edicion) {
     <p style="color:#73767f;font-size:13px">It works offline — no account needed. Keep this email to re-activate on another computer.</p>
     <hr style="border:none;border-top:1px solid #e4e4ea;margin:18px 0">
     <p style="color:#555"><b>Español:</b> ¡Gracias por tu compra! <b>1.</b> Descarga CAPAS (gratis) en <a href="https://capas.dev">capas.dev</a> → <b>Download</b>. <b>2.</b> Ábrelo → <b>Parámetros</b> → <b>Activar con clave</b> y pega la clave de arriba (o guárdala en un archivo <code>capas.lic</code> junto a <code>capas.exe</code>). Funciona sin conexión; guarda este email para reactivar en otro equipo.</p>
+    ${resumen}
     <hr style="border:none;border-top:1px solid #e4e4ea">
     <p style="color:#73767f;font-size:12px">CAPAS · capas.dev</p>
   </div>`;
 }
 
-async function enviarEmail(env, to, token, edicion) {
+async function enviarEmail(env, to, token, edicion, resumen) {
   const from = env.FROM_EMAIL || 'CAPAS <keys@capas.dev>';
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ from, to: [to], subject: `Your CAPAS ${edicion === 'studio' ? 'Studio' : 'Pro'} license key`, html: emailHtml(token, edicion) }),
+    body: JSON.stringify({ from, to: [to], subject: `Your CAPAS ${edicion === 'studio' ? 'Studio' : 'Pro'} license key`, html: emailHtml(token, edicion, resumen) }),
   });
   if (!r.ok) throw new Error(`Resend ${r.status}: ${await r.text()}`);
 }
@@ -152,14 +194,14 @@ export default {
     if (!rec) {
       const edicion = edicionDesde(session);
       const token = await firmarClave(env.CAPAS_PRIVATE_KEY, edicion, 0);
-      rec = { token, edicion, email, ts: Date.now() };
-      await env.CAPAS_KEYS.put(clave, JSON.stringify(rec));
+      rec = { token, edicion, email, ts: Date.now(), consentimiento: consintio(session) };
+      await env.CAPAS_KEYS.put(clave, JSON.stringify(rec), { expirationTtl: RETENCION_DIAS * 86400 });
     }
 
-    // Enviar (o reenviar) el email. Si falla, 500 → Lemon Squeezy reintenta
+    // Enviar (o reenviar) el email. Si falla, 500 → Stripe reintenta
     // y reutiliza la misma clave almacenada.
     try {
-      await enviarEmail(env, rec.email, rec.token, rec.edicion);
+      await enviarEmail(env, rec.email, rec.token, rec.edicion, resumenCompra(env, session, rec));
     } catch (e) {
       return new Response(`email failed: ${e.message}`, { status: 500 });
     }

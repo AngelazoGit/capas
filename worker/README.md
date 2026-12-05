@@ -15,7 +15,28 @@ Flujo:  Stripe (venta) → webhook `checkout.session.completed` → este Worker 
     reutilizar ese mismo secreto cambiándole el valor al `whsec_...`.)
   - `RESEND_API_KEY` = API key de Resend.
   - `ADMIN_SECRET` (opcional) = para el endpoint de reenvío `/lookup`.
-- **Variables** (opcionales): `FROM_EMAIL` (por defecto `CAPAS <keys@capas.dev>`).
+- **Variables** (opcionales): `FROM_EMAIL` (por defecto `CAPAS <keys@capas.dev>`);
+  `VENDEDOR_NOMBRE`, `VENDEDOR_NIF`, `VENDEDOR_DIRECCION` (identidad del vendedor en la
+  confirmación de compra; vacías = solo `@angelazo`; la ley de consumidores pide nombre y
+  dirección del vendedor: ver la sección de abajo); `MERCHANT_OF_RECORD` = `stripe` si se
+  vende con Stripe Managed Payments (el correo lo dice).
+
+## Consumidores y datos personales (RGPD / TRLGDCU)
+- El correo de la clave incluye la **confirmación de la compra** en soporte duradero:
+  producto, importe, fecha, pedido (`pi_…`), vendedor, enlaces a términos y privacidad y,
+  si la sesión trae `consent.terms_of_service = "accepted"`, la constancia de que el
+  comprador **aceptó los términos y la entrega inmediata con pérdida del desistimiento**
+  (art. 103 m TRLGDCU). Si no lo trae, el correo le recuerda que puede desistir en 14 días.
+- Para que el consentimiento exista, en **cada Payment Link** de Stripe: *Advanced options →
+  Require customers to accept your terms of service* (URL de términos en *Settings → Public
+  details*: `https://capas.dev/terminos/`) y un **Custom text** encima del botón de pagar:
+  «Al pagar aceptas los Términos de venta y consientes expresamente que la licencia se te
+  entregue de inmediato, reconociendo que pierdes el derecho de desistimiento de 14 días.
+  Mantienes la garantía legal.» (y en inglés).
+- KV guarda por pedido `{token, edicion, email, ts, consentimiento}` y **caduca a los 6 años**
+  (`RETENCION_DIAS`). Política publicada: https://capas.dev/privacidad/ (apartado 2.4).
+  Si alguien pide la supresión: `npx wrangler kv key delete --binding CAPAS_KEYS order:<cs_…>`
+  (los datos fiscales los conserva Stripe).
 
 ## Edición Pro vs Studio
 El Worker la decide así:
