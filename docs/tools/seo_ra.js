@@ -3,13 +3,11 @@
 const BASE = 'https://capas.dev';
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-// La hoja de Google Fonts no debe bloquear el pintado: se carga con media="print" y
-// pasa a "all" al terminar (con <noscript> de respaldo). Con font-display=swap el
-// texto se ve ya con la fuente del sistema.
-const FONTS_URL = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap';
-const FONTS_TAGS = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' +
-  '<link rel="stylesheet" href="' + FONTS_URL + '" media="print" onload="this.media=\'all\'">\n' +
-  '<noscript><link rel="stylesheet" href="' + FONTS_URL + '"></noscript>';
+// Fuentes alojadas en el propio capas.dev (docs/fonts/, ver docs/tools/fuentes_locales.js).
+// Antes se cargaban de Google Fonts, lo que enviaba la IP de cada visitante a Google
+// (RGPD: transferencia sin necesidad). No se debe volver a enlazar ningún CDN de fuentes.
+const FONTS_URL = '/fonts/fonts.css';
+const FONTS_TAGS = '<link rel="stylesheet" href="' + FONTS_URL + '">';
 
 // Rutas públicas fijas (indexables) de RecoverAnything: [ruta en inglés, ruta en español, lastmod]
 const FECHA = '2026-12-01';

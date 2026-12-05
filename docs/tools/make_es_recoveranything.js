@@ -109,6 +109,8 @@ function seoEnPagina(a) {
         if (o) { a.setAttribute('href', o); return; }
         const h = a.getAttribute('href');
         if (h === '/') { a.setAttribute('href', '/es/'); return; }
+        // páginas legales de todo el sitio (aviso legal, términos de venta, privacidad y cookies)
+        if (/^\/(aviso-legal|terminos|privacidad)\/(#[\w-]*)?$/.test(h)) { a.setAttribute('href', '/es' + h); return; }
         if (h.startsWith('/recoveranything/') && !/^\/recoveranything\/(descargar|api|clave|comprar)/.test(h) && !/\.[a-z0-9]+(\?|$)/i.test(h)) a.setAttribute('href', '/es' + h);
       });
       // el interruptor de idioma marca ES

@@ -37,7 +37,7 @@ const T = {
     freeSoon: 'The free version is coming very soon: it scans, previews and verifies without limits and saves up to 1 GB from each disk, for personal use.',
     idxTitle: 'Guides to Recover Deleted Files, Photos and Disks', idxDesc: 'Step-by-step guides to recover deleted photos, files from a formatted USB or SD card, a disk that asks to be formatted and an emptied Recycle Bin.',
     idxH1: 'Guides to recover deleted files', idxLead: 'Pick your situation. Each guide says what to do first, what not to do, where to look before using any program, and how to recover your files with RecoverAnything, with its honest limits (SSD, TRIM, overwritten data).',
-    copy: '© 2026 @angelazo · All rights reserved', terms: 'Terms', privacy: 'Privacy', refunds: 'Refunds', notice: 'Legal notice', third: 'Third-party licenses', contact: 'Contact', sales: 'Sales terms' },
+    copy: '© 2026 @angelazo · All rights reserved', terms: 'Terms', privacy: 'Privacy', refunds: 'Refunds', notice: 'Legal notice', webprivacy: 'Website privacy &amp; cookies', third: 'Third-party licenses', contact: 'Contact', sales: 'Sales terms' },
   es: { pre: '/es', dir: 'guias', nav: 'Principal', capas: 'CAPAS', guides: 'Guías', home: 'RecoverAnything', skip: 'Saltar al contenido', theme: 'Cambiar tema claro/oscuro',
     dl: 'Descargar', notify: 'Avísame', crumbs: 'Migas de pan', faq: 'Preguntas frecuentes', more: 'Más guías', all: 'Todas las guías →',
     back: 'Sobre RecoverAnything', ogLocale: 'es_ES', ogAlt: 'en_US', ogImg: '/recoveranything/og-es.png', ogAltText: 'RecoverAnything — recuperación de archivos para Windows, macOS y Linux',
@@ -47,7 +47,7 @@ const T = {
     freeSoon: 'La versión gratis llegará muy pronto: busca, previsualiza y verifica sin límites y guarda hasta 1 GB de cada disco, para uso personal.',
     idxTitle: 'Guías para recuperar archivos borrados, fotos y discos', idxDesc: 'Guías paso a paso para recuperar fotos borradas, archivos de un USB o tarjeta SD formateada, un disco que pide formatear y una papelera vaciada.',
     idxH1: 'Guías para recuperar archivos borrados', idxLead: 'Elige tu situación. Cada guía te dice qué hacer primero, qué no hacer, dónde mirar antes de usar ningún programa y cómo recuperar tus archivos con RecoverAnything, con sus límites sin rodeos (SSD, TRIM, datos sobrescritos).',
-    copy: '© 2026 @angelazo · Todos los derechos reservados', terms: 'Términos', privacy: 'Privacidad', refunds: 'Reembolsos', notice: 'Aviso legal', third: 'Licencias de terceros', contact: 'Contacto', sales: 'Términos de venta' },
+    copy: '© 2026 @angelazo · Todos los derechos reservados', terms: 'Términos', privacy: 'Privacidad', refunds: 'Reembolsos', notice: 'Aviso legal', webprivacy: 'Privacidad web y cookies', third: 'Licencias de terceros', contact: 'Contacto', sales: 'Términos de venta' },
 };
 const IMG = {
   recover: { en: 'app-recover.png', es: 'app-recover-es.png', w: 1380, h: 860 },
@@ -146,6 +146,7 @@ ${bodyInner}
       <a href="${t.pre}/recoveranything/reembolsos/">${t.refunds}</a>
       <a href="${t.pre}/terminos/">${t.sales}</a>
       <a href="${t.pre}/aviso-legal/">${t.notice}</a>
+      <a href="${t.pre}/privacidad/">${t.webprivacy}</a>
       <a href="${t.pre}/recoveranything/terceros/">${t.third}</a>
       <a href="mailto:contacto@capas.dev">${t.contact}: contacto@capas.dev</a>
       <a href="${t.pre || ''}/">CAPAS</a>
