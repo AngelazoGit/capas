@@ -298,7 +298,7 @@ photorec: {
 <li>El último conjunto prueba la <strong>recuperación por metadatos</strong> del sistema de archivos. PhotoRec, un tallador, no está pensado para eso: el 0 no es un fallo suyo, es otro tipo de herramienta.</li>
 <li><strong>PhotoRec aún gana en algunos casos</strong> del conjunto de tallado, como vídeos anidados encadenados (6 de 6 frente a 4 de 6 en esa categoría).</li>
 <li>Ninguna de las dos reensambla fragmentos desordenados o trenzados (0 de 60).</li>
-<li>RecoverAnything da más falsos positivos en el conjunto de borrados (150 frente a 65), y marca cada archivo como Verificado, Dañado o Parcial para que lo sepas.</li>
+<li>RecoverAnything da más falsos positivos en el conjunto de borrados (150 frente a 65), y marca cada archivo como Validado, Dañado o Parcial para que lo sepas.</li>
 <li>Medido por el autor, con imágenes pequeñas. <strong>Tus resultados dependerán de tu disco.</strong></li>
 </ul>` },
     { h2: 'Cuándo usar cada una', html: `<ul>

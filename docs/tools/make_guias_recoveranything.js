@@ -177,7 +177,7 @@ function guidePage(lang, id) {
   const faq = g.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }));
   const ld = [
     { '@context': 'https://schema.org', '@type': 'Article', headline: g.h1, description: g.desc, inLanguage: lang, url: abs(p),
-      mainEntityOfPage: abs(p), image: BASE + t.ogImg, datePublished: FICHA.updated, dateModified: FICHA.updated, author: person,
+      mainEntityOfPage: abs(p), image: BASE + t.ogImg, datePublished: '2026-12-01', dateModified: FICHA.updated, author: person,
       about: { '@type': 'SoftwareApplication', name: 'RecoverAnything', url: abs(mainUrl(lang)) } },
     crumbLd(lang, crumbs),
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq },

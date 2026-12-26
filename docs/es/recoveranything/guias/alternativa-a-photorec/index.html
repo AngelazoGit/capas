@@ -26,9 +26,10 @@
 <link rel="alternate" hreflang="es" href="https://capas.dev/es/recoveranything/guias/alternativa-a-photorec/">
 <link rel="alternate" hreflang="x-default" href="https://capas.dev/recoveranything/guides/photorec-alternative/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/recoveranything/ra.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Alternativa a PhotoRec: qué dicen las pruebas con imágenes forenses públicas","description":"RecoverAnything frente a PhotoRec 7.1 medido en imágenes forenses públicas (NIST y Digital Corpora), con dónde gana cada uno y los límites de la prueba.","inLanguage":"es","url":"https://capas.dev/es/recoveranything/guias/alternativa-a-photorec/","mainEntityOfPage":"https://capas.dev/es/recoveranything/guias/alternativa-a-photorec/","image":"https://capas.dev/recoveranything/og-es.png","datePublished":"2026-12-01","dateModified":"2026-12-01","author":{"@type":"Person","name":"@angelazo"},"about":{"@type":"SoftwareApplication","name":"RecoverAnything","url":"https://capas.dev/es/recoveranything/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Alternativa a PhotoRec: qué dicen las pruebas con imágenes forenses públicas","description":"RecoverAnything frente a PhotoRec 7.1 medido en imágenes forenses públicas (NIST y Digital Corpora), con dónde gana cada uno y los límites de la prueba.","inLanguage":"es","url":"https://capas.dev/es/recoveranything/guias/alternativa-a-photorec/","mainEntityOfPage":"https://capas.dev/es/recoveranything/guias/alternativa-a-photorec/","image":"https://capas.dev/recoveranything/og-es.png","datePublished":"2026-12-01","dateModified":"2026-12-26","author":{"@type":"Person","name":"@angelazo"},"about":{"@type":"SoftwareApplication","name":"RecoverAnything","url":"https://capas.dev/es/recoveranything/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"RecoverAnything","item":"https://capas.dev/es/recoveranything/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://capas.dev/es/recoveranything/guias/"},{"@type":"ListItem","position":3,"name":"Alternativa a PhotoRec","item":"https://capas.dev/es/recoveranything/guias/alternativa-a-photorec/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Es RecoverAnything mejor que PhotoRec?","acceptedAnswer":{"@type":"Answer","text":"En las pruebas públicas recuperó más archivos exactos en los tres conjuntos, pero PhotoRec gana en casos concretos y las pruebas son pequeñas. No lo presentamos como «mejor» en general."}},{"@type":"Question","name":"¿Por qué PhotoRec saca 0 en el conjunto de borrados?","acceptedAnswer":{"@type":"Answer","text":"Porque esas pruebas miden recuperación por metadatos del sistema de archivos, para la que un tallador no está diseñado."}},{"@type":"Question","name":"¿Se compara con Recuva, Disk Drill o EaseUS?","acceptedAnswer":{"@type":"Answer","text":"No. Solo hemos medido contra PhotoRec y no hacemos afirmaciones sobre otras herramientas."}},{"@type":"Question","name":"¿Dónde está la evaluación completa?","acceptedAnswer":{"@type":"Answer","text":"Está en el repositorio del programa (docs/evaluacion.md), con el método y los scripts."}}]}</script>
 </head>
@@ -64,7 +65,7 @@
 <li>El último conjunto prueba la <strong>recuperación por metadatos</strong> del sistema de archivos. PhotoRec, un tallador, no está pensado para eso: el 0 no es un fallo suyo, es otro tipo de herramienta.</li>
 <li><strong>PhotoRec aún gana en algunos casos</strong> del conjunto de tallado, como vídeos anidados encadenados (6 de 6 frente a 4 de 6 en esa categoría).</li>
 <li>Ninguna de las dos reensambla fragmentos desordenados o trenzados (0 de 60).</li>
-<li>RecoverAnything da más falsos positivos en el conjunto de borrados (150 frente a 65), y marca cada archivo como Verificado, Dañado o Parcial para que lo sepas.</li>
+<li>RecoverAnything da más falsos positivos en el conjunto de borrados (150 frente a 65), y marca cada archivo como Validado, Dañado o Parcial para que lo sepas.</li>
 <li>Medido por el autor, con imágenes pequeñas. <strong>Tus resultados dependerán de tu disco.</strong></li>
 </ul>
 <h2>Cuándo usar cada una</h2>
@@ -94,7 +95,7 @@
 <hr>
 <div class="cta"><a class="btn btn-pri" href="/es/recoveranything/pro/">Disponible muy pronto · Avísame</a><a class="btn btn-am" href="/es/recoveranything/">Sobre RecoverAnything</a></div>
 <p class="small">La versión gratis llegará muy pronto: busca, previsualiza y verifica sin límites y guarda hasta 1 GB de cada disco, para uso personal.</p>
-<p class="small">Actualizado: <time datetime="2026-12-01">2026-12-01</time></p>
+<p class="small">Actualizado: <time datetime="2026-12-26">2026-12-26</time></p>
 </article>
 </main>
 <footer>
