@@ -1,0 +1,4 @@
+# Solo scripts de capas.dev: bloquea la analítica que Cloudflare añade por su cuenta
+# (static.cloudflareinsights.com), porque la política de privacidad dice que no hay.
+/*
+  Content-Security-Policy: script-src 'self' 'unsafe-inline'
